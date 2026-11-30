@@ -7,7 +7,8 @@
 > 课程项目。重点是**数据预处理与整合**：每一个主要的清洗 / 聚合 / 匹配决定都当作实验变量，
 > 衡量它如何改变后续结果。
 >
-> **报告草稿（IEEE 格式，PDF）：[`report/main.pdf`](report/main.pdf)。**
+> **最终报告：** IEEE 格式，10 页，14 个月（另在 Overleaf 上撰写）。
+> [`report/main.pdf`](report/main.pdf) 是早期的三个月草稿。
 > **后续研究数据**（整个 `data/` 文件夹，约 13 GB，截至 2026-10-01）：[Google Drive](https://drive.google.com/drive/folders/1PbwMZtaP58idOqs0kwuPo_p8RRdwfTlG?usp=sharing)；
 > 每个文件夹的内容和放置位置见 [`docs/findings_and_next.md`](docs/findings_and_next.md) 第 5 节。
 > 研究计划：[`docs/PROPOSAL.md`](docs/PROPOSAL.md)。目前的发现与后续工作：
@@ -17,17 +18,17 @@
 > [`docs/processing.zh.md`](docs/processing.zh.md)（每个处理步骤做什么）和
 > [`docs/database_description.zh.md`](docs/database_description.zh.md)（处理后的表）。
 
-## 当前进度（2026-10-01）
+## 当前进度（2026-11-30）
 
 - **数据：已齐全。** 分析需要的所有来源，加上可选的扩展数据，都已下载了 2024-01 至 2025-12
   （原始月度打包文件约 53 GB），每个都配有官方数据字典。
   清单见 [`docs/raw_data.zh.md`](docs/raw_data.zh.md) 的"数据清单"一节。
-- **流程：三个月已端到端跑通**（2024-05、2025-07、2025-08；主要来源 S1–S6、S8）：
-  L1 → L2（按来源清洗）→ L3（探测器 × 15 分钟分析表）→ EDA、RQ1、RQ2、RQ3。
-  报告草稿（[`report/main.pdf`](report/main.pdf)，6 页）由这些结果写成。
-- **下一步：** 审核 [`docs/cleaning.md`](docs/cleaning.md) 中标为 "pending review" 的决定，
-  验证各个假设（S13 交通消息、逐次黑雨分析）；见
-  [`docs/findings_and_next.md`](docs/findings_and_next.md)。
+- **流程：14 个雨季月份**（2024 和 2025 年的 4–10 月）：L1 → L2（按来源清洗）→ L3（探测器 × 15 分钟表，
+  `python -m src.pipeline <months>`）。清洗规则在三个月（2024-05、2025-07、2025-08）上制定，预处理消融也在这三个月上运行。
+- **预测（RQ3）：** 路段（S11）提前 15–30 分钟，LightGBM 和 Graph WaveNet，
+  [`src/analysis/forecast_s11.py`](src/analysis/forecast_s11.py)；说明和结果见
+  [`docs/forecast_s11.md`](docs/forecast_s11.md)。预测查看器：`src/analysis/viewer_s11.py`。
+- **事故：** 降雨与交通消息（S13）中每小时事故数，[`src/analysis/accidents.py`](src/analysis/accidents.py)。
 
 ## 研究问题
 
