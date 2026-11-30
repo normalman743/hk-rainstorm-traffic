@@ -1,0 +1,825 @@
+{
+ "horizon_minutes": 15,
+ "train_months": [
+  "202404",
+  "202405",
+  "202406",
+  "202407",
+  "202408",
+  "202409",
+  "202410",
+  "202504",
+  "202505",
+  "202506",
+  "202507",
+  "202508"
+ ],
+ "validation_months": [
+  "202509",
+  "202510"
+ ],
+ "train_rows": 8784976,
+ "validation_rows": 7124253,
+ "segments": 4374,
+ "features": [
+  "spd_0",
+  "spd_1",
+  "spd_2",
+  "spd_3",
+  "spd_4",
+  "spd_5",
+  "spd_6",
+  "spd_7",
+  "last_snap",
+  "spd_trend",
+  "spd_min_1h",
+  "spd_std_1h",
+  "normal_target",
+  "normal_now",
+  "dev_0",
+  "dev_last",
+  "spd_yday",
+  "spd_lastweek",
+  "s7_target",
+  "s7_area",
+  "s7_next",
+  "s7_lead",
+  "s7_now",
+  "s7_sum_2h",
+  "s7_past_1h",
+  "s7_trend",
+  "s7_terr_max",
+  "nb_dev_mean",
+  "nb_dev_min",
+  "nb_cong_share",
+  "slot_of_day",
+  "tod_sin",
+  "tod_cos",
+  "day_type",
+  "holiday",
+  "next_rest",
+  "prev_rest",
+  "rest_run",
+  "is_peak",
+  "slow_prior",
+  "ref7_target",
+  "ref7_now",
+  "dev_ref7",
+  "terr_dev_mean",
+  "terr_cong_share",
+  "warn_level",
+  "warn_minutes",
+  "slow_run",
+  "freeflow",
+  "dev_free",
+  "sun_elev",
+  "last_age",
+  "n_snap_0",
+  "slots_seen",
+  "snap_2",
+  "snap_3",
+  "snap_ewm",
+  "snap_accel",
+  "dev_ewm",
+  "dev_1",
+  "dev_2",
+  "dev_3",
+  "dev_4",
+  "dev_5",
+  "dev_6",
+  "dev_7",
+  "dev_yday",
+  "dev_lastweek",
+  "road_dev_mean",
+  "road_dev_min",
+  "road_n",
+  "road_trend",
+  "dry_spread",
+  "s7_wet_minutes_3h",
+  "s7_rain_24h",
+  "rain_x_peak",
+  "nb_trend",
+  "yday_change",
+  "lastweek_change",
+  "ref7_min",
+  "ref7_range",
+  "snap_cv_1h",
+  "snap_ac1_1h",
+  "var_rise",
+  "area_cong_share",
+  "area_cong_growth",
+  "area_n",
+  "dn1_dev_min",
+  "dn1_dev_mean",
+  "dn3_dev_min",
+  "dn3_dev_mean",
+  "dn_cong_share",
+  "dn_cong_dist",
+  "dn1_trend",
+  "dn_n",
+  "up1_dev_min",
+  "up1_dev_mean"
+ ],
+ "scores": {
+  "all": {
+   "slots": 7124253,
+   "mae_kmh": {
+    "model": 2.506102834139504,
+    "persistence": 3.0834051161591516,
+    "normal": 3.609371678684925,
+    "ref7": 3.306428456687
+   },
+   "mae_pct_of_normal": {
+    "model": 5.770061206278414,
+    "persistence": 7.097967302826655,
+    "normal": 8.037882200606141
+   },
+   "interval_80_coverage": 0.7965475117180707,
+   "share_width_le_20pct": 0.6872025740803983,
+   "median_width_pct": 12.357215315641687,
+   "slow_or_congested_share": 0.09889429811097387,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 444844,
+     "precision": 0.78272607925475,
+     "recall": 0.49420479513106275
+    },
+    "0.7": {
+     "alerts": 285608,
+     "precision": 0.883669224951682,
+     "recall": 0.3582197380448174
+    },
+    "0.8": {
+     "alerts": 208512,
+     "precision": 0.9289297498465316,
+     "recall": 0.2749181035216905
+    },
+    "0.9": {
+     "alerts": 120145,
+     "precision": 0.9692454950268425,
+     "recall": 0.1652832738152688
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.6858121125120065,
+    "precision": 0.9905818765389952
+   }
+  },
+  "storm days": {
+   "slots": 3135058,
+   "mae_kmh": {
+    "model": 2.514612250391856,
+    "persistence": 3.0996787227890095,
+    "normal": 3.672862518127754,
+    "ref7": 3.2877783166066483
+   },
+   "mae_pct_of_normal": {
+    "model": 5.785501284629701,
+    "persistence": 7.136056218142817,
+    "normal": 8.098978214415208
+   },
+   "interval_80_coverage": 0.8001950841100867,
+   "share_width_le_20pct": 0.6853295856089425,
+   "median_width_pct": 12.608638639292668,
+   "slow_or_congested_share": 0.0993640309046914,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 194040,
+     "precision": 0.7794733044733044,
+     "recall": 0.4855318575207376
+    },
+    "0.7": {
+     "alerts": 123430,
+     "precision": 0.8828971886899457,
+     "recall": 0.3498292200621485
+    },
+    "0.8": {
+     "alerts": 89081,
+     "precision": 0.928458369349244,
+     "recall": 0.2655050206733609
+    },
+    "0.9": {
+     "alerts": 50250,
+     "precision": 0.9699104477611941,
+     "recall": 0.156456252086597
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.6738433547321931,
+    "precision": 0.9902539031250562
+   }
+  },
+  "wet at T": {
+   "slots": 1465537,
+   "mae_kmh": {
+    "model": 2.5672478228013245,
+    "persistence": 3.125995302850433,
+    "normal": 3.8369215768977827,
+    "ref7": 3.4605133228358835
+   },
+   "mae_pct_of_normal": {
+    "model": 5.78126182025594,
+    "persistence": 7.039752910159508,
+    "normal": 8.292868852068095
+   },
+   "interval_80_coverage": 0.7938291561386713,
+   "share_width_le_20pct": 0.6932585120675903,
+   "median_width_pct": 12.67905281438752,
+   "slow_or_congested_share": 0.10354361575313349,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 94346,
+     "precision": 0.7675789116655715,
+     "recall": 0.47722854488062366
+    },
+    "0.7": {
+     "alerts": 59328,
+     "precision": 0.8755562297734628,
+     "recall": 0.34231319235306135
+    },
+    "0.8": {
+     "alerts": 42824,
+     "precision": 0.9249486269381655,
+     "recall": 0.2610265771316731
+    },
+    "0.9": {
+     "alerts": 24601,
+     "precision": 0.9694321369050038,
+     "recall": 0.15716290931616442
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.6486509723057146,
+    "precision": 0.9893585462991599
+   }
+  },
+  "changing (>=15% of normal)": {
+   "slots": 883779,
+   "mae_kmh": {
+    "model": 7.046974566276198,
+    "persistence": 10.306713979002698,
+    "normal": 6.6353684363204,
+    "ref7": 6.355427912321747
+   },
+   "mae_pct_of_normal": {
+    "model": 19.616861942631054,
+    "persistence": 28.53273138705718,
+    "normal": 18.614536788124155
+   },
+   "interval_80_coverage": 0.5230538403831727,
+   "share_width_le_20pct": 0.13793267321355226,
+   "median_width_pct": 34.22330869625243,
+   "slow_or_congested_share": 0.2997140687886904,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 138127,
+     "precision": 0.5438328494791026,
+     "recall": 0.28359149957905627
+    },
+    "0.7": {
+     "alerts": 73428,
+     "precision": 0.6546549000381326,
+     "recall": 0.18147772018378064
+    },
+    "0.8": {
+     "alerts": 43965,
+     "precision": 0.7293983850790401,
+     "recall": 0.12106568610055081
+    },
+    "0.9": {
+     "alerts": 15852,
+     "precision": 0.81630078223568,
+     "recall": 0.04885212604905599
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.21831475968539646,
+    "precision": 0.8251080635631434
+   }
+  }
+ },
+ "by_group_storm_days": {
+  "slow road (<40)": {
+   "slots": 278423,
+   "mae_kmh": {
+    "model": 2.3691564076888514,
+    "persistence": 2.9451061020861746,
+    "normal": 2.976563628549146,
+    "ref7": 3.1673878417662777
+   },
+   "mae_pct_of_normal": {
+    "model": 11.848972974258402,
+    "persistence": 14.620965415956313,
+    "normal": 15.236190943779635
+   },
+   "interval_80_coverage": 0.7948014352262565,
+   "share_width_le_20pct": 0.06420087420938644,
+   "median_width_pct": 35.14611862068745,
+   "slow_or_congested_share": 0.21038850956997088,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 32046,
+     "precision": 0.6969044498533359,
+     "recall": 0.3812588558649299
+    },
+    "0.7": {
+     "alerts": 14742,
+     "precision": 0.8215981549314882,
+     "recall": 0.2067705754818444
+    },
+    "0.8": {
+     "alerts": 7601,
+     "precision": 0.8821207735824234,
+     "recall": 0.11446472164842857
+    },
+    "0.9": {
+     "alerts": 2196,
+     "precision": 0.9394353369763205,
+     "recall": 0.035218601157450874
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.18926956465521885,
+    "precision": 0.9784617720173824
+   }
+  },
+  "mid (40-70)": {
+   "slots": 1744005,
+   "mae_kmh": {
+    "model": 2.5262342622238303,
+    "persistence": 3.14106290782332,
+    "normal": 3.505578134553919,
+    "ref7": 3.195686860640428
+   },
+   "mae_pct_of_normal": {
+    "model": 6.146675968309437,
+    "persistence": 7.6367211561379555,
+    "normal": 8.378828057030965
+   },
+   "interval_80_coverage": 0.8027677672942451,
+   "share_width_le_20pct": 0.6487481400569379,
+   "median_width_pct": 15.07727306535853,
+   "slow_or_congested_share": 0.10361782219661067,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 108667,
+     "precision": 0.7923656675899767,
+     "recall": 0.4764761219633667
+    },
+    "0.7": {
+     "alerts": 71572,
+     "precision": 0.8880707539261163,
+     "recall": 0.35172929002268827
+    },
+    "0.8": {
+     "alerts": 52443,
+     "precision": 0.929103979558759,
+     "recall": 0.26963090033755743
+    },
+    "0.9": {
+     "alerts": 28820,
+     "precision": 0.9671755725190839,
+     "recall": 0.15424713629572243
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.6487768096995135,
+    "precision": 0.9883699965531565
+   }
+  },
+  "fast road (>=70)": {
+   "slots": 1112630,
+   "mae_kmh": {
+    "model": 2.532793860943322,
+    "persistence": 3.073490634343778,
+    "normal": 4.1093152716107895,
+    "ref7": 3.4622545008177954
+   },
+   "mae_pct_of_normal": {
+    "model": 3.702058961078862,
+    "persistence": 4.478269686437723,
+    "normal": 5.874317990873755
+   },
+   "interval_80_coverage": 0.797512200821477,
+   "share_width_le_20pct": 0.8980999973036858,
+   "median_width_pct": 7.898171005818194,
+   "slow_or_congested_share": 0.06491376288613465,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 53327,
+     "precision": 0.8028203349147711,
+     "recall": 0.5927587400484596
+    },
+    "0.7": {
+     "alerts": 37116,
+     "precision": 0.8972680245716134,
+     "recall": 0.46110072689511944
+    },
+    "0.8": {
+     "alerts": 29037,
+     "precision": 0.9394221166098427,
+     "recall": 0.377680858428522
+    },
+    "0.9": {
+     "alerts": 19234,
+     "precision": 0.9774877820526151,
+     "recall": 0.26031152647975075
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.8343932843802522,
+    "precision": 0.9932193056439721
+   }
+  }
+ },
+ "gain_rank": {
+  "dev_ewm": [
+   1,
+   0.3495
+  ],
+  "dev_0": [
+   2,
+   0.2107
+  ],
+  "slow_prior": [
+   3,
+   0.1045
+  ],
+  "dev_last": [
+   4,
+   0.0586
+  ],
+  "ref7_min": [
+   5,
+   0.0374
+  ],
+  "dry_spread": [
+   6,
+   0.026
+  ],
+  "snap_cv_1h": [
+   7,
+   0.0178
+  ],
+  "dev_free": [
+   8,
+   0.017
+  ],
+  "dev_lastweek": [
+   9,
+   0.0166
+  ],
+  "dev_1": [
+   10,
+   0.0145
+  ],
+  "dev_yday": [
+   11,
+   0.0137
+  ],
+  "slow_run": [
+   12,
+   0.0132
+  ],
+  "snap_ac1_1h": [
+   13,
+   0.0106
+  ],
+  "s7_area": [
+   14,
+   0.008
+  ],
+  "spd_min_1h": [
+   15,
+   0.0076
+  ],
+  "s7_now": [
+   16,
+   0.0049
+  ],
+  "dev_2": [
+   17,
+   0.0039
+  ],
+  "freeflow": [
+   18,
+   0.003
+  ],
+  "area_cong_share": [
+   19,
+   0.003
+  ],
+  "area_n": [
+   20,
+   0.003
+  ],
+  "dev_4": [
+   21,
+   0.0029
+  ],
+  "dev_7": [
+   22,
+   0.0029
+  ],
+  "road_dev_min": [
+   23,
+   0.0028
+  ],
+  "lastweek_change": [
+   24,
+   0.0028
+  ],
+  "normal_target": [
+   25,
+   0.0027
+  ],
+  "dev_5": [
+   26,
+   0.0027
+  ],
+  "road_n": [
+   27,
+   0.0026
+  ],
+  "ref7_range": [
+   28,
+   0.0026
+  ],
+  "slot_of_day": [
+   29,
+   0.0025
+  ],
+  "spd_std_1h": [
+   30,
+   0.0022
+  ],
+  "dev_3": [
+   31,
+   0.0022
+  ],
+  "s7_target": [
+   32,
+   0.0021
+  ],
+  "dev_ref7": [
+   33,
+   0.0019
+  ],
+  "terr_dev_mean": [
+   34,
+   0.0018
+  ],
+  "dn1_dev_mean": [
+   35,
+   0.0018
+  ],
+  "last_snap": [
+   36,
+   0.0016
+  ],
+  "terr_cong_share": [
+   37,
+   0.0016
+  ],
+  "dev_6": [
+   38,
+   0.0016
+  ],
+  "dn1_dev_min": [
+   39,
+   0.0016
+  ],
+  "snap_accel": [
+   40,
+   0.0015
+  ],
+  "yday_change": [
+   41,
+   0.0015
+  ],
+  "normal_now": [
+   42,
+   0.0014
+  ],
+  "nb_dev_min": [
+   43,
+   0.0013
+  ],
+  "spd_lastweek": [
+   44,
+   0.0012
+  ],
+  "sun_elev": [
+   45,
+   0.0012
+  ],
+  "up1_dev_mean": [
+   46,
+   0.0012
+  ],
+  "snap_ewm": [
+   47,
+   0.0011
+  ],
+  "var_rise": [
+   48,
+   0.0011
+  ],
+  "spd_trend": [
+   49,
+   0.001
+  ],
+  "spd_yday": [
+   50,
+   0.001
+  ],
+  "tod_sin": [
+   51,
+   0.001
+  ],
+  "day_type": [
+   52,
+   0.001
+  ],
+  "ref7_target": [
+   53,
+   0.0009
+  ],
+  "road_dev_mean": [
+   54,
+   0.0009
+  ],
+  "up1_dev_min": [
+   55,
+   0.0009
+  ],
+  "spd_1": [
+   56,
+   0.0007
+  ],
+  "nb_dev_mean": [
+   57,
+   0.0007
+  ],
+  "dn3_dev_min": [
+   58,
+   0.0007
+  ],
+  "spd_4": [
+   59,
+   0.0006
+  ],
+  "tod_cos": [
+   60,
+   0.0006
+  ],
+  "s7_rain_24h": [
+   61,
+   0.0006
+  ],
+  "dn_cong_dist": [
+   62,
+   0.0006
+  ],
+  "spd_0": [
+   63,
+   0.0005
+  ],
+  "spd_2": [
+   64,
+   0.0005
+  ],
+  "spd_3": [
+   65,
+   0.0005
+  ],
+  "spd_5": [
+   66,
+   0.0005
+  ],
+  "spd_7": [
+   67,
+   0.0005
+  ],
+  "s7_past_1h": [
+   68,
+   0.0005
+  ],
+  "snap_2": [
+   69,
+   0.0005
+  ],
+  "area_cong_growth": [
+   70,
+   0.0005
+  ],
+  "dn_cong_share": [
+   71,
+   0.0005
+  ],
+  "spd_6": [
+   72,
+   0.0004
+  ],
+  "s7_sum_2h": [
+   73,
+   0.0004
+  ],
+  "s7_terr_max": [
+   74,
+   0.0004
+  ],
+  "holiday": [
+   75,
+   0.0004
+  ],
+  "ref7_now": [
+   76,
+   0.0004
+  ],
+  "snap_3": [
+   77,
+   0.0004
+  ],
+  "road_trend": [
+   78,
+   0.0004
+  ],
+  "rain_x_peak": [
+   79,
+   0.0004
+  ],
+  "nb_trend": [
+   80,
+   0.0004
+  ],
+  "dn1_trend": [
+   81,
+   0.0004
+  ],
+  "warn_minutes": [
+   82,
+   0.0003
+  ],
+  "s7_wet_minutes_3h": [
+   83,
+   0.0003
+  ],
+  "dn_n": [
+   84,
+   0.0003
+  ],
+  "s7_trend": [
+   85,
+   0.0002
+  ],
+  "rest_run": [
+   86,
+   0.0002
+  ],
+  "is_peak": [
+   87,
+   0.0002
+  ],
+  "last_age": [
+   88,
+   0.0002
+  ],
+  "dn3_dev_mean": [
+   89,
+   0.0002
+  ],
+  "s7_next": [
+   90,
+   0.0001
+  ],
+  "s7_lead": [
+   91,
+   0.0001
+  ],
+  "nb_cong_share": [
+   92,
+   0.0001
+  ],
+  "next_rest": [
+   93,
+   0.0001
+  ],
+  "prev_rest": [
+   94,
+   0.0001
+  ],
+  "warn_level": [
+   95,
+   0.0001
+  ],
+  "n_snap_0": [
+   96,
+   0.0001
+  ],
+  "slots_seen": [
+   97,
+   0.0
+  ]
+ }
+}

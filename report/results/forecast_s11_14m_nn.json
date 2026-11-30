@@ -1,0 +1,39 @@
+{
+ "gwn": {
+  "early_stop_mae_ratio": 0.05733253061771393,
+  "15 min": {
+   "mae_kmh": 2.3812756538391113,
+   "mae_persistence_kmh": 3.0038001537323,
+   "onsets": 38952,
+   "onset_recall_at_p80": 0.011732388580817417,
+   "onset_recall_at_p50": 0.060715752721298005,
+   "onset_ap": 0.09094899151525951
+  },
+  "30 min": {
+   "mae_kmh": 2.5897719860076904,
+   "mae_persistence_kmh": 3.4632961750030518,
+   "onsets": 55623,
+   "onset_recall_at_p80": 0.0,
+   "onset_recall_at_p50": 0.06828110673642199,
+   "onset_ap": 0.10038599335528818
+  },
+  "test": {
+   "15 min": {
+    "mae_kmh": 2.410407543182373,
+    "mae_persistence_kmh": 3.0827553272247314,
+    "onsets": 61917,
+    "onset_recall_at_p80": 0.015569229775344412,
+    "onset_recall_at_p50": 0.07057835489445548,
+    "onset_ap": 0.11878715471747169
+   },
+   "30 min": {
+    "mae_kmh": 2.600471019744873,
+    "mae_persistence_kmh": 3.566843271255493,
+    "onsets": 87182,
+    "onset_recall_at_p80": 0.007719483379596706,
+    "onset_recall_at_p50": 0.09654515840425776,
+    "onset_ap": 0.14763154891215408
+   }
+  }
+ }
+}

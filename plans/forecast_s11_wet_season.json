@@ -1,0 +1,14 @@
+[
+ {
+  "url": "https://resource.data.one.gov.hk/td/traffic-detectors/irnAvgSpeed-all.xml",
+  "range": ["2024-04", "2024-10"],
+  "dictionary": [],
+  "schema": []
+ },
+ {
+  "url": "https://resource.data.one.gov.hk/td/traffic-detectors/irnAvgSpeed-all.xml",
+  "range": ["2025-04", "2025-10"],
+  "dictionary": [],
+  "schema": []
+ }
+]

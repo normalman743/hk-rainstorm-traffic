@@ -1,0 +1,753 @@
+{
+ "horizon_minutes": 30,
+ "train_months": [
+  "202404",
+  "202405",
+  "202406",
+  "202407",
+  "202408",
+  "202409",
+  "202410",
+  "202504",
+  "202505",
+  "202506",
+  "202507"
+ ],
+ "validation_months": [
+  "202508"
+ ],
+ "train_rows": 7937552,
+ "validation_rows": 5649495,
+ "segments": 4374,
+ "features": [
+  "spd_0",
+  "spd_1",
+  "spd_2",
+  "spd_3",
+  "spd_4",
+  "spd_5",
+  "spd_6",
+  "spd_7",
+  "last_snap",
+  "spd_trend",
+  "spd_min_1h",
+  "spd_std_1h",
+  "normal_target",
+  "normal_now",
+  "dev_0",
+  "dev_last",
+  "spd_yday",
+  "spd_lastweek",
+  "nb_dev_mean",
+  "nb_dev_min",
+  "nb_cong_share",
+  "slot_of_day",
+  "tod_sin",
+  "tod_cos",
+  "day_type",
+  "holiday",
+  "next_rest",
+  "prev_rest",
+  "rest_run",
+  "is_peak",
+  "slow_prior",
+  "ref7_target",
+  "ref7_now",
+  "dev_ref7",
+  "terr_dev_mean",
+  "terr_cong_share",
+  "slow_run",
+  "freeflow",
+  "dev_free",
+  "sun_elev",
+  "last_age",
+  "n_snap_0",
+  "slots_seen",
+  "snap_2",
+  "snap_3",
+  "snap_ewm",
+  "snap_accel",
+  "dev_ewm",
+  "dev_1",
+  "dev_2",
+  "dev_3",
+  "dev_4",
+  "dev_5",
+  "dev_6",
+  "dev_7",
+  "dev_yday",
+  "dev_lastweek",
+  "road_dev_mean",
+  "road_dev_min",
+  "road_n",
+  "road_trend",
+  "dry_spread",
+  "nb_trend",
+  "yday_change",
+  "lastweek_change",
+  "ref7_min",
+  "ref7_range",
+  "snap_cv_1h",
+  "snap_ac1_1h",
+  "var_rise",
+  "area_cong_share",
+  "area_cong_growth",
+  "area_n",
+  "dn1_dev_min",
+  "dn1_dev_mean",
+  "dn3_dev_min",
+  "dn3_dev_mean",
+  "dn_cong_share",
+  "dn_cong_dist",
+  "dn1_trend",
+  "dn_n",
+  "up1_dev_min",
+  "up1_dev_mean"
+ ],
+ "scores": {
+  "all": {
+   "slots": 5649495,
+   "mae_kmh": {
+    "model": 2.724705475992483,
+    "persistence": 3.463083475042584,
+    "normal": 3.7837707301349215,
+    "ref7": 3.483647240093009
+   },
+   "mae_pct_of_normal": {
+    "model": 6.41347795077979,
+    "persistence": 8.179371562194907,
+    "normal": 8.438059249087368
+   },
+   "interval_80_coverage": 0.7949622045864276,
+   "share_width_le_20pct": 0.6673736325105164,
+   "median_width_pct": 13.457407851910375,
+   "slow_or_congested_share": 0.09155331582734386,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 242509,
+     "precision": 0.7621366629692093,
+     "recall": 0.35733619472961736
+    },
+    "0.7": {
+     "alerts": 135878,
+     "precision": 0.8829391071402287,
+     "recall": 0.2319509695879976
+    },
+    "0.8": {
+     "alerts": 95835,
+     "precision": 0.9330098606980748,
+     "recall": 0.17287280320167045
+    },
+    "0.9": {
+     "alerts": 58745,
+     "precision": 0.9733764575708571,
+     "recall": 0.11055236548537402
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.6500947429814523,
+    "precision": 0.9867413872111225
+   }
+  },
+  "storm days": {
+   "slots": 4398344,
+   "mae_kmh": {
+    "model": 2.7714839175855657,
+    "persistence": 3.500776282260967,
+    "normal": 3.8871085208971934,
+    "ref7": 3.5276765758030373
+   },
+   "mae_pct_of_normal": {
+    "model": 6.515985815480745,
+    "persistence": 8.250433825730505,
+    "normal": 8.650316230859632
+   },
+   "interval_80_coverage": 0.7913744354693494,
+   "share_width_le_20pct": 0.6655598106923879,
+   "median_width_pct": 13.636373712978644,
+   "slow_or_congested_share": 0.0937057219717239,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 189868,
+     "precision": 0.7609655128826343,
+     "recall": 0.3505592624044644
+    },
+    "0.7": {
+     "alerts": 105573,
+     "precision": 0.8819016225739535,
+     "recall": 0.22590076428484776
+    },
+    "0.8": {
+     "alerts": 74692,
+     "precision": 0.9321480212070905,
+     "recall": 0.16892878806259856
+    },
+    "0.9": {
+     "alerts": 46348,
+     "precision": 0.9725770259773885,
+     "recall": 0.10937037486352057
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.6415444085319384,
+    "precision": 0.9854943752651296
+   }
+  },
+  "wet at T": {
+   "slots": 2205555,
+   "mae_kmh": {
+    "model": 2.981214413362367,
+    "persistence": 3.625055631239046,
+    "normal": 4.377170401730009,
+    "ref7": 3.9606033847996542
+   },
+   "mae_pct_of_normal": {
+    "model": 6.83769013958479,
+    "persistence": 8.282838692328175,
+    "normal": 9.518924743093864
+   },
+   "interval_80_coverage": 0.7774859389133347,
+   "share_width_le_20pct": 0.6614307963301754,
+   "median_width_pct": 14.141363544840946,
+   "slow_or_congested_share": 0.10841352856763944,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 102870,
+     "precision": 0.7635267813745504,
+     "recall": 0.3284820502526013
+    },
+    "0.7": {
+     "alerts": 56293,
+     "precision": 0.884976817721564,
+     "recall": 0.20834587975509386
+    },
+    "0.8": {
+     "alerts": 39501,
+     "precision": 0.9337991443254601,
+     "recall": 0.15426243768610526
+    },
+    "0.9": {
+     "alerts": 23983,
+     "precision": 0.9721886336154776,
+     "recall": 0.09751078992271404
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.5997914357157269,
+    "precision": 0.9790939871023144
+   }
+  },
+  "changing (>=15% of normal)": {
+   "slots": 819504,
+   "mae_kmh": {
+    "model": 6.617076048648682,
+    "persistence": 10.717878985476741,
+    "normal": 6.4619705714408875,
+    "ref7": 6.377649743058781
+   },
+   "mae_pct_of_normal": {
+    "model": 19.350351217795907,
+    "persistence": 30.9640231136048,
+    "normal": 19.107197181930534
+   },
+   "interval_80_coverage": 0.5726671254807786,
+   "share_width_le_20pct": 0.132587516351354,
+   "median_width_pct": 36.46758062926182,
+   "slow_or_congested_share": 0.2647735703547512,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 80230,
+     "precision": 0.5268602767044747,
+     "recall": 0.19480788817557135
+    },
+    "0.7": {
+     "alerts": 30390,
+     "precision": 0.6486344192168476,
+     "recall": 0.09084582663157943
+    },
+    "0.8": {
+     "alerts": 14627,
+     "precision": 0.7220209202160388,
+     "recall": 0.04867201578003807
+    },
+    "0.9": {
+     "alerts": 4760,
+     "precision": 0.7915966386554621,
+     "recall": 0.017365415723812463
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.20177570823327282,
+    "precision": 0.803859551513099
+   }
+  }
+ },
+ "by_group_storm_days": {
+  "slow road (<40)": {
+   "slots": 391081,
+   "mae_kmh": {
+    "model": 2.745010642665875,
+    "persistence": 3.5671562947527087,
+    "normal": 3.1473889051735937,
+    "ref7": 3.2778224328083527
+   },
+   "mae_pct_of_normal": {
+    "model": 13.988872592596682,
+    "persistence": 18.014784504231645,
+    "normal": 16.141993103251085
+   },
+   "interval_80_coverage": 0.7834847512407915,
+   "share_width_le_20pct": 0.03141548681730895,
+   "median_width_pct": 40.095012735604044,
+   "slow_or_congested_share": 0.21548988572699773,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 31021,
+     "precision": 0.695303181715612,
+     "recall": 0.2559389610081401
+    },
+    "0.7": {
+     "alerts": 10620,
+     "precision": 0.8167608286252354,
+     "recall": 0.10292616939981489
+    },
+    "0.8": {
+     "alerts": 4875,
+     "precision": 0.886974358974359,
+     "recall": 0.05130882597242328
+    },
+    "0.9": {
+     "alerts": 815,
+     "precision": 0.9153374233128835,
+     "recall": 0.008852077746398653
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.10186380826478403,
+    "precision": 0.9708562391746366
+   }
+  },
+  "mid (40-70)": {
+   "slots": 2448950,
+   "mae_kmh": {
+    "model": 2.745227904439618,
+    "persistence": 3.49416987581637,
+    "normal": 3.589450296287371,
+    "ref7": 3.431116977153207
+   },
+   "mae_pct_of_normal": {
+    "model": 6.78925608640337,
+    "persistence": 8.623908410408323,
+    "normal": 8.752522153247495
+   },
+   "interval_80_coverage": 0.794161171114151,
+   "share_width_le_20pct": 0.6276685926621614,
+   "median_width_pct": 15.851218664010014,
+   "slow_or_congested_share": 0.08908511811184384,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 95690,
+     "precision": 0.746389382380604,
+     "recall": 0.3273760685719524
+    },
+    "0.7": {
+     "alerts": 51856,
+     "precision": 0.8637380438136377,
+     "recall": 0.20530332546467123
+    },
+    "0.8": {
+     "alerts": 34513,
+     "precision": 0.9154521484657955,
+     "recall": 0.14482157999679143
+    },
+    "0.9": {
+     "alerts": 18331,
+     "precision": 0.9614314549124434,
+     "recall": 0.08078289368138794
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.6267469731925928,
+    "precision": 0.9843100923073715
+   }
+  },
+  "fast road (>=70)": {
+   "slots": 1558310,
+   "mae_kmh": {
+    "model": 2.819387226119911,
+    "persistence": 3.4944949580852707,
+    "normal": 4.540512116794104,
+    "ref7": 3.7421146980259965
+   },
+   "mae_pct_of_normal": {
+    "model": 4.211097733844082,
+    "persistence": 5.212992235770288,
+    "normal": 6.609517333543899
+   },
+   "interval_80_coverage": 0.7889745942719998,
+   "share_width_le_20pct": 0.8842560209457682,
+   "median_width_pct": 8.887935872323672,
+   "slow_or_congested_share": 0.07040190976121567,
+   "confident_slow": {
+    "0.5": {
+     "alerts": 63156,
+     "precision": 0.8152986256254354,
+     "recall": 0.4693459000255223
+    },
+    "0.7": {
+     "alerts": 43097,
+     "precision": 0.9198088033969882,
+     "recall": 0.361331899223393
+    },
+    "0.8": {
+     "alerts": 35304,
+     "precision": 0.9547076818490823,
+     "recall": 0.3072246326612462
+    },
+    "0.9": {
+     "alerts": 27202,
+     "precision": 0.9818028086170134,
+     "recall": 0.24343712400189593
+    }
+   },
+   "confident_normal_0.95": {
+    "share": 0.8002412870353139,
+    "precision": 0.9874196486996241
+   }
+  }
+ },
+ "gain_rank": {
+  "dev_0": [
+   1,
+   0.2267
+  ],
+  "slow_prior": [
+   2,
+   0.2016
+  ],
+  "dev_ewm": [
+   3,
+   0.173
+  ],
+  "ref7_min": [
+   4,
+   0.0658
+  ],
+  "dev_last": [
+   5,
+   0.0425
+  ],
+  "dev_yday": [
+   6,
+   0.0281
+  ],
+  "dry_spread": [
+   7,
+   0.0263
+  ],
+  "dev_free": [
+   8,
+   0.0191
+  ],
+  "dev_lastweek": [
+   9,
+   0.0191
+  ],
+  "slow_run": [
+   10,
+   0.0163
+  ],
+  "dev_1": [
+   11,
+   0.0151
+  ],
+  "spd_min_1h": [
+   12,
+   0.0111
+  ],
+  "snap_cv_1h": [
+   13,
+   0.0104
+  ],
+  "terr_dev_mean": [
+   14,
+   0.0083
+  ],
+  "snap_ac1_1h": [
+   15,
+   0.0073
+  ],
+  "dev_2": [
+   16,
+   0.006
+  ],
+  "ref7_range": [
+   17,
+   0.0057
+  ],
+  "dev_3": [
+   18,
+   0.0052
+  ],
+  "dev_6": [
+   19,
+   0.0051
+  ],
+  "road_dev_min": [
+   20,
+   0.0049
+  ],
+  "dev_4": [
+   21,
+   0.0047
+  ],
+  "area_n": [
+   22,
+   0.0047
+  ],
+  "slot_of_day": [
+   23,
+   0.0046
+  ],
+  "area_cong_share": [
+   24,
+   0.0045
+  ],
+  "terr_cong_share": [
+   25,
+   0.0044
+  ],
+  "freeflow": [
+   26,
+   0.0043
+  ],
+  "spd_std_1h": [
+   27,
+   0.0039
+  ],
+  "dev_7": [
+   28,
+   0.0037
+  ],
+  "lastweek_change": [
+   29,
+   0.0035
+  ],
+  "normal_target": [
+   30,
+   0.0033
+  ],
+  "dev_5": [
+   31,
+   0.0033
+  ],
+  "sun_elev": [
+   32,
+   0.0032
+  ],
+  "road_n": [
+   33,
+   0.0031
+  ],
+  "dev_ref7": [
+   34,
+   0.0029
+  ],
+  "road_dev_mean": [
+   35,
+   0.0025
+  ],
+  "day_type": [
+   36,
+   0.0021
+  ],
+  "yday_change": [
+   37,
+   0.0021
+  ],
+  "last_snap": [
+   38,
+   0.002
+  ],
+  "dn1_dev_mean": [
+   39,
+   0.002
+  ],
+  "normal_now": [
+   40,
+   0.0019
+  ],
+  "tod_sin": [
+   41,
+   0.0017
+  ],
+  "ref7_target": [
+   42,
+   0.0016
+  ],
+  "spd_yday": [
+   43,
+   0.0015
+  ],
+  "nb_dev_min": [
+   44,
+   0.0015
+  ],
+  "up1_dev_mean": [
+   45,
+   0.0015
+  ],
+  "spd_lastweek": [
+   46,
+   0.0014
+  ],
+  "spd_3": [
+   47,
+   0.0012
+  ],
+  "spd_trend": [
+   48,
+   0.0012
+  ],
+  "nb_dev_mean": [
+   49,
+   0.0012
+  ],
+  "tod_cos": [
+   50,
+   0.0012
+  ],
+  "var_rise": [
+   51,
+   0.0012
+  ],
+  "dn1_dev_min": [
+   52,
+   0.0012
+  ],
+  "spd_1": [
+   53,
+   0.0011
+  ],
+  "spd_7": [
+   54,
+   0.0011
+  ],
+  "spd_6": [
+   55,
+   0.0009
+  ],
+  "ref7_now": [
+   56,
+   0.0009
+  ],
+  "up1_dev_min": [
+   57,
+   0.0009
+  ],
+  "spd_4": [
+   58,
+   0.0008
+  ],
+  "spd_5": [
+   59,
+   0.0008
+  ],
+  "is_peak": [
+   60,
+   0.0008
+  ],
+  "snap_ewm": [
+   61,
+   0.0008
+  ],
+  "snap_accel": [
+   62,
+   0.0008
+  ],
+  "road_trend": [
+   63,
+   0.0008
+  ],
+  "dn3_dev_min": [
+   64,
+   0.0008
+  ],
+  "spd_0": [
+   65,
+   0.0007
+  ],
+  "area_cong_growth": [
+   66,
+   0.0007
+  ],
+  "dn_n": [
+   67,
+   0.0007
+  ],
+  "spd_2": [
+   68,
+   0.0006
+  ],
+  "holiday": [
+   69,
+   0.0006
+  ],
+  "rest_run": [
+   70,
+   0.0006
+  ],
+  "snap_2": [
+   71,
+   0.0006
+  ],
+  "dn3_dev_mean": [
+   72,
+   0.0006
+  ],
+  "next_rest": [
+   73,
+   0.0005
+  ],
+  "n_snap_0": [
+   74,
+   0.0005
+  ],
+  "snap_3": [
+   75,
+   0.0005
+  ],
+  "dn_cong_dist": [
+   76,
+   0.0005
+  ],
+  "prev_rest": [
+   77,
+   0.0004
+  ],
+  "nb_trend": [
+   78,
+   0.0004
+  ],
+  "dn_cong_share": [
+   79,
+   0.0004
+  ],
+  "dn1_trend": [
+   80,
+   0.0004
+  ],
+  "last_age": [
+   81,
+   0.0003
+  ],
+  "nb_cong_share": [
+   82,
+   0.0001
+  ],
+  "slots_seen": [
+   83,
+   0.0
+  ]
+ }
+}

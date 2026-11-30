@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>S11 车速预测查看器（离线）</title>
+<!-- Built by `python -m src.analysis.viewer_s11 offline` from src/analysis/viewer_template.html. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px/1.4 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color: #222; background: #f6f6f4; }
+  header { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 8px 12px; background: #fff; border-bottom: 1px solid #ddd; }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; }
+  select, button { font: inherit; padding: 2px 6px; }
+  #slider { width: 320px; }
+  #time { font-variant-numeric: tabular-nums; min-width: 190px; }
+  .warn { padding: 1px 8px; border-radius: 3px; font-weight: 600; }
+  .w0 { background: #eee; color: #777; } .w1 { background: #f5b301; } .w2 { background: #d62828; color: #fff; } .w3 { background: #111; color: #fff; }
+  main { display: grid; grid-template-columns: 1fr 1fr 360px; gap: 8px; padding: 8px; height: calc(100vh - 54px); }
+  .mapbox { display: flex; flex-direction: column; background: #fff; border: 1px solid #ddd; min-height: 0; min-width: 0; }
+  .mapbox .bar { padding: 4px 8px; border-bottom: 1px solid #eee; display: flex; gap: 8px; align-items: center; }
+  .map { flex: 1; position: relative; min-height: 0; background: #dfe8ef; cursor: grab; }
+  .map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .legend { padding: 3px 8px; font-size: 11px; color: #555; border-top: 1px solid #eee; min-height: 22px; }
+  .legend i { display: inline-block; width: 18px; height: 6px; margin: 0 3px 1px 8px; vertical-align: middle; }
+  aside { overflow: auto; background: #fff; border: 1px solid #ddd; padding: 8px 10px; }
+  aside h2 { font-size: 13px; margin: 10px 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  td, th { padding: 2px 4px; text-align: right; border-bottom: 1px solid #f0f0f0; }
+  td:first-child, th:first-child { text-align: left; }
+  tr.best td { font-weight: 600; }
+  #days td, #days th { padding: 1px 3px; font-size: 11px; white-space: nowrap; }
+  #days tr { cursor: pointer; } #days tr:hover { background: #f3f7ff; } #days tr.sel { background: #e3edff; }
+  .note { color: #777; font-size: 11px; }
+  #chart { width: 100%; height: 230px; }
+  #loading { position: fixed; top: 60px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 4px 12px; border-radius: 4px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>S11 车速预测查看器</h1>
+  <label>日期 <select id="day"></select></label>
+  <label>提前 <select id="h"><option value="15">15 分钟</option><option value="30">30 分钟</option></select></label>
+  <button id="play">▶</button>
+  <input id="slider" type="range" min="0" max="71" value="0">
+  <span id="time"></span>
+  <span id="warn" class="warn w0">无警告</span>
+  <button id="home" title="回到全港">全港</button>
+</header>
+<div id="loading">读取中…</div>
+<main>
+  <div class="mapbox"><div class="bar">左图 <select id="modeL"></select></div><div id="mapL" class="map"><canvas></canvas></div><div class="legend" id="legL"></div></div>
+  <div class="mapbox"><div class="bar">右图 <select id="modeR"></select></div><div id="mapR" class="map"><canvas></canvas></div><div class="legend" id="legR"></div></div>
+  <aside>
+    <h2>这一天（<span id="dayname"></span>）</h2>
+    <div id="summary"></div>
+    <h2>路段 <span id="segname" class="note">点地图上的路段</span></h2>
+    <svg id="chart"></svg>
+    <div class="note" id="chartnote"></div>
+    <h2>各天 <span class="note">点一行切换日期；MAE km/h，提前 <span class="hlabel"></span> 分钟</span></h2>
+    <table id="days"></table>
+    <p class="note">操作：拖动地图平移，滚轮缩放，点路段看曲线；← → 逐个时段，空格播放。
+    网址后加 <code>#day=2025-08-05&amp;t=10&amp;h=30&amp;L=actual&amp;R=on_lgb&amp;seg=编号</code> 可直接打开到某一天某个时段（t：0 = 06:00，每格 15 分钟）。</p>
+    <p class="note">说明：所有方法在同一批行上比较（真实值和各方法都有值的路段×时段）。拥堵起始 = 预测时“正常”（≥85% 正常车速）而目标时段“拥堵”（&lt;70%）。
+    报警：LightGBM 用 P(拥堵) ≥ <span id="alertp"></span>；GWN 用预测车速 &lt;70% 正常车速（两者标准不同，只能粗看）。命中 = 报警且真的拥堵起始。
+    非暴雨日只抽了约 20% 的日子。2025-08 是验证月（LightGBM 只用训练月训练），2025-09~10 是测试月（LightGBM 加上 2025-08 训练）；GWN 都只用训练月训练。</p>
+  </aside>
+</main>
+<script>
+/*__META__*/
+const DAYDATA = {};
+function viewerDay(date, b64) { DAYDATA[date] = b64; }
+</script>
+<!--__DAYS__-->
+<script>
+const MODES = {
+  actual: "真实车速", lgb: "LightGBM 预测", gwn: "GWN 预测", nr: "LightGBM（去掉雨量）", pers: "持续法（车速不变）",
+  err_lgb: "LightGBM 误差", err_gwn: "GWN 误差", err_pers: "持续法误差", rainfx: "雨量输入的作用（有雨量 − 无雨量）",
+  width: "不确定性（80% 区间宽度）", pc: "P(拥堵)", on_lgb: "拥堵起始：LightGBM", on_gwn: "拥堵起始：GWN", rain: "雨量（S7 雷达）"
+};
+const METHODS = ["LightGBM", "LightGBM no rain", "GWN", "persistence", "average"];
+const MNAME = {"LightGBM": "LightGBM", "LightGBM no rain": "LGB 无雨量", "GWN": "GWN", "persistence": "持续法", "average": "平均法"};
+const NS = META.segments.length, T = META.slots, F = {};
+META.fields.forEach((f, i) => F[f] = i);
+let DAY = null, sel = null, timer = null;
+const CACHE = new Map();
+const $ = id => document.getElementById(id);
+
+// Data layout per day: uint8 [field][segment][slot], 255 = no value.
+function get(field, t, n) { const v = DAY.arr[(F[field] * NS + n) * T + t]; return v === 255 ? NaN : v; }
+function hf(f) { return `${f}_${$("h").value}`; }
+
+function ratioColor(r) {
+  if (!isFinite(r)) return null;
+  return r < 0.5 ? "#7f0000" : r < 0.7 ? "#e03131" : r < 0.85 ? "#f59f00" : "#2f9e44";
+}
+function divColor(d, s) {  // signed km/h: + = predicted faster than actual
+  if (!isFinite(d)) return null;
+  const x = Math.max(-1, Math.min(1, d / s));
+  if (Math.abs(x) < 0.15) return "#d9d9d9";
+  return x > 0 ? (x > 0.6 ? "#b2182b" : "#ef8a62") : (x < -0.6 ? "#2166ac" : "#67a9cf");
+}
+function seqColor(x, stops) { if (!isFinite(x)) return null; for (const [lim, c] of stops) if (x < lim) return c; return stops[stops.length - 1][1]; }
+
+function style(mode, t, n) {
+  const nor = get("normal", t, n), act = get("actual", t, n);
+  const pred = {lgb: hf("q50"), gwn: hf("gwn"), nr: hf("nr_q50"), pers: hf("pers")};
+  switch (mode) {
+    case "actual": return ratioColor(act / nor);
+    case "lgb": case "gwn": case "nr": case "pers": return ratioColor(get(pred[mode], t, n) / nor);
+    case "err_lgb": return divColor(get(hf("q50"), t, n) - act, 20);
+    case "err_gwn": return divColor(get(hf("gwn"), t, n) - act, 20);
+    case "err_pers": return divColor(get(hf("pers"), t, n) - act, 20);
+    case "rainfx": return divColor(get(hf("q50"), t, n) - get(hf("nr_q50"), t, n), 6);
+    case "width": return seqColor((get(hf("q90"), t, n) - get(hf("q10"), t, n)) / nor, [[0.1, "#edf8e9"], [0.2, "#bae4b3"], [0.35, "#74c476"], [0.6, "#31a354"], [9, "#006d2c"]]);
+    case "pc": return seqColor(get(hf("pc"), t, n) / 250, [[0.1, "#e8e8e8"], [0.3, "#fdd49e"], [0.5, "#fc8d59"], [0.8, "#d7301f"], [9, "#7f0000"]]);
+    case "rain": return seqColor(get("rain", t, n), [[0.1, null], [1, "#c6dbef"], [5, "#6baed6"], [10, "#2171b5"], [30, "#08306b"], [999, "#54278f"]]);
+    case "on_lgb": case "on_gwn": {
+      const now = get(hf("pers"), t, n) / nor >= META.slow;
+      if (!now || !isFinite(act)) return null;
+      const onset = act / nor < META.congested;
+      const alert = mode === "on_lgb" ? get(hf("pc"), t, n) / 250 >= META.alert_p : get(hf("gwn"), t, n) / nor < META.congested;
+      return onset && alert ? "#d62828" : onset ? "#7b2cbf" : alert ? "#f77f00" : "#c3c9ce";
+    }
+  }
+}
+const LEGENDS = {
+  ratio: [["#2f9e44", "≥85% 正常"], ["#f59f00", "70–85%"], ["#e03131", "50–70%"], ["#7f0000", "<50%"]],
+  err: [["#2166ac", "预测偏慢 >12"], ["#67a9cf", "偏慢"], ["#d9d9d9", "|误差|<3"], ["#ef8a62", "偏快"], ["#b2182b", "预测偏快 >12 km/h"]],
+  rainfx: [["#2166ac", "雨量让预测更慢 >3.6"], ["#67a9cf", "更慢"], ["#d9d9d9", "差别 <1"], ["#ef8a62", "更快"], ["#b2182b", "更快 >3.6 km/h"]],
+  width: [["#edf8e9", "<10% 正常车速"], ["#bae4b3", "10–20%"], ["#74c476", "20–35%"], ["#31a354", "35–60%"], ["#006d2c", ">60%"]],
+  pc: [["#e8e8e8", "<0.1"], ["#fdd49e", "0.1–0.3"], ["#fc8d59", "0.3–0.5"], ["#d7301f", "0.5–0.8"], ["#7f0000", "≥0.8"]],
+  rain: [["#c6dbef", "0.1–1 mm/30分钟"], ["#6baed6", "1–5"], ["#2171b5", "5–10"], ["#08306b", "10–30"], ["#54278f", "≥30"]],
+  onset: [["#d62828", "拥堵起始，已报警"], ["#7b2cbf", "拥堵起始，漏报"], ["#f77f00", "误报"], ["#c3c9ce", "现在正常，未报警"]],
+};
+function legendFor(mode) {
+  return mode.startsWith("err") ? LEGENDS.err : mode.startsWith("on_") ? LEGENDS.onset : LEGENDS[mode] || LEGENDS.ratio;
+}
+
+// --- Map: own canvas renderer (planar lon / lat), segments batched by colour ---------------------
+const LAT0 = 22.35, KX = Math.cos(LAT0 * Math.PI / 180);
+const PATHS = [], PTS = [];
+let BOUNDS = [Infinity, Infinity, -Infinity, -Infinity];
+GEO.forEach(g => {
+  const p = new Path2D(), pts = [];
+  for (const line of g.lines) {
+    line.forEach(([lat, lon], k) => {
+      const x = lon * KX, y = -lat;
+      k ? p.lineTo(x, y) : p.moveTo(x, y);
+      pts.push(x, y, k);
+      BOUNDS = [Math.min(BOUNDS[0], x), Math.min(BOUNDS[1], y), Math.max(BOUNDS[2], x), Math.max(BOUNDS[3], y)];
+    });
+  }
+  PATHS.push(p); PTS.push(pts);
+});
+// base map: district polygons (their union is the land)
+const LAND = new Path2D();
+for (const d of BASE) for (const ring of d.rings) ring.forEach(([lat, lon], k) => k ? LAND.lineTo(lon * KX, -lat) : LAND.moveTo(lon * KX, -lat));
+const view = {s: 1, tx: 0, ty: 0};
+const sides = ["L", "R"], cv = {}, ctx = {};
+let frame = 0;
+function home() {
+  const el = $("mapL"), w = el.clientWidth, h = el.clientHeight;
+  const s = 0.95 * Math.min(w / (BOUNDS[2] - BOUNDS[0]), h / (BOUNDS[3] - BOUNDS[1]));
+  view.s = s; view.tx = w / 2 - s * (BOUNDS[0] + BOUNDS[2]) / 2; view.ty = h / 2 - s * (BOUNDS[1] + BOUNDS[3]) / 2;
+  redraw();
+}
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  for (const side of sides) {
+    const el = $("map" + side), c = cv[side];
+    c.width = Math.round(el.clientWidth * dpr); c.height = Math.round(el.clientHeight * dpr);
+  }
+  redraw();
+}
+function redraw() { if (!frame) frame = requestAnimationFrame(() => { frame = 0; draw(); }); }
+
+function paint(side) {
+  const c = cv[side], g = ctx[side], dpr = window.devicePixelRatio || 1, mode = $("mode" + side).value, t = +$("slider").value;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, c.width, c.height);
+  g.setTransform(dpr * view.s, 0, 0, dpr * view.s, dpr * view.tx, dpr * view.ty);
+  g.lineCap = "round"; g.lineJoin = "round";
+  g.fillStyle = "#fbfbf8"; g.fill(LAND);
+  g.strokeStyle = "#c8ccd0"; g.lineWidth = 0.8 / view.s; g.stroke(LAND);
+  const groups = new Map(), empty = [];
+  for (let n = 0; n < NS; n++) {
+    const col = DAY ? style(mode, t, n) : null;
+    if (!col) { empty.push(n); continue; }
+    if (!groups.has(col)) groups.set(col, []);
+    groups.get(col).push(n);
+  }
+  const px = 1 / view.s, width = Math.max(1.6, Math.min(4, view.s / 2500));
+  const stroke = (ids, color, w, alpha) => {
+    if (!ids.length) return;
+    const p = new Path2D();
+    for (const n of ids) p.addPath(PATHS[n]);
+    g.globalAlpha = alpha; g.strokeStyle = color; g.lineWidth = w * px; g.stroke(p);
+  };
+  stroke(empty, "#b8b8b8", 1, 0.5);
+  // pale colours first so the strong ones stay on top
+  const order = [...groups.keys()].sort((a, b) => (a === "#c3c9ce" || a === "#d9d9d9" || a === "#e8e8e8" ? -1 : 0) - (b === "#c3c9ce" || b === "#d9d9d9" || b === "#e8e8e8" ? -1 : 0));
+  for (const col of order) stroke(groups.get(col), col, width, 0.95);
+  if (sel !== null) { stroke([sel], "#000", width + 4, 1); stroke([sel], style(mode, t, sel) || "#888", width + 1, 1); }
+  g.globalAlpha = 1;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.font = "11px -apple-system, 'PingFang SC', sans-serif"; g.fillStyle = "rgba(90,100,110,0.55)"; g.textAlign = "center";
+  for (const d of BASE) g.fillText(d.name, view.s * d.label[1] * KX + view.tx, view.s * -d.label[0] + view.ty);
+  $("leg" + side).innerHTML = legendFor(mode).map(([c, s]) => `<i style="background:${c}"></i>${s}`).join("") + `<i style="background:#b8b8b8;height:2px"></i>无值`;
+}
+
+function nearest(side, mx, my) {
+  const x = (mx - view.tx) / view.s, y = (my - view.ty) / view.s, lim = 8 / view.s;
+  let best = null, bd = lim * lim;
+  for (let n = 0; n < NS; n++) {
+    const p = PTS[n];
+    for (let k = 3; k < p.length; k += 3) {
+      if (!p[k + 2]) continue;
+      const ax = p[k - 3], ay = p[k - 2], bx = p[k], by = p[k + 1], dx = bx - ax, dy = by - ay;
+      const u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+      const ex = ax + u * dx - x, ey = ay + u * dy - y, d = ex * ex + ey * ey;
+      if (d < bd) { bd = d; best = n; }
+    }
+  }
+  return best;
+}
+function attach(side) {
+  const el = $("map" + side);
+  cv[side] = el.querySelector("canvas"); ctx[side] = cv[side].getContext("2d");
+  let drag = null;
+  el.addEventListener("mousedown", e => { drag = {x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty, moved: false}; el.style.cursor = "grabbing"; });
+  window.addEventListener("mousemove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+    view.tx = drag.tx + dx; view.ty = drag.ty + dy; redraw();
+  });
+  window.addEventListener("mouseup", e => {
+    if (!drag) return;
+    el.style.cursor = "grab";
+    if (!drag.moved && e.target === cv[side]) {
+      const r = el.getBoundingClientRect(), n = nearest(side, e.clientX - r.left, e.clientY - r.top);
+      if (n !== null) selectSeg(n);
+    }
+    drag = null;
+  });
+  el.addEventListener("wheel", e => {
+    e.preventDefault();
+    const r = el.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    const f = Math.exp(-e.deltaY * 0.0015), s = Math.max(200, Math.min(200000, view.s * f)), k = s / view.s;
+    view.tx = mx - k * (mx - view.tx); view.ty = my - k * (my - view.ty); view.s = s; redraw();
+  }, {passive: false});
+}
+
+function draw() {
+  for (const side of sides) paint(side);
+  if (!DAY) return;
+  const t = +$("slider").value, h = +$("h").value;
+  $("time").textContent = `目标 ${slotTime(t)}–${slotTime(t + 1)}　预测于 ${slotTime(t - h / 15 + 1)}`;
+  const w = DAY.info.warn[t];
+  $("warn").className = "warn w" + w;
+  $("warn").textContent = ["无暴雨警告", "黄雨", "红雨", "黑雨"][w];
+  drawChart();
+}
+function slotTime(t) { const m = 360 + 15 * t; return `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; }
+
+function summary() {
+  const d = DAY.info, rows = [];
+  for (const h of [15, 30]) {
+    const s = d["h" + h];
+    const best = Math.min(...METHODS.map(m => s.mae[m]));
+    rows.push(`<tr><th>提前 ${h} 分钟</th><th>MAE</th><th>报警</th><th>命中</th></tr>`);
+    for (const m of METHODS) {
+      const a = s.alerts[m], hit = s.hits[m];
+      rows.push(`<tr class="${s.mae[m] === best ? "best" : ""}"><td>${MNAME[m]}</td><td>${s.mae[m].toFixed(2)}</td><td>${a ?? ""}</td><td>${hit ?? ""}</td></tr>`);
+    }
+    rows.push(`<tr><td class="note" colspan="4">拥堵起始 ${s.onsets} 个，${s.rows.toLocaleString()} 行</td></tr>`);
+  }
+  $("summary").innerHTML = `<div class="note">${d.split === "validation" ? "验证月：LightGBM 只用训练月训练" : "测试月：LightGBM 用训练月 + 2025-08 训练"}；GWN 只用训练月训练</div><div class="note">${d.storm ? "暴雨日" : "普通日（抽样）"}；雷达雨量均值 ${d.rain_mean} mm/30分钟，最大 ${d.rain_max}；最高警告 ${["无", "黄", "红", "黑"][Math.max(...d.warn)]}</div><table>${rows.join("")}</table>`;
+  $("dayname").textContent = d.date;
+}
+function daysTable() {
+  const h = $("h").value;
+  document.querySelectorAll(".hlabel").forEach(e => e.textContent = h);
+  const head = `<tr><th>日期</th><th>雨</th><th>LGB</th><th>GWN</th><th>无雨</th><th>持续</th><th>起始</th><th>LGB中</th><th>GWN中</th></tr>`;
+  $("days").innerHTML = head + META.days.map((d, i) => {
+    const s = d["h" + h], w = Math.max(...d.warn);
+    return `<tr data-i="${i}" class="${DAY && DAY.info === d ? "sel" : ""}"><td>${d.date.slice(5)}${d.storm ? " ☔" : ""}${w ? ` <span class="warn w${w}" style="padding:0 3px">${"黄红黑"[w - 1]}</span>` : ""}</td>
+      <td>${d.rain_mean}</td><td>${s.mae.LightGBM.toFixed(2)}</td><td>${s.mae.GWN.toFixed(2)}</td><td>${s.mae["LightGBM no rain"].toFixed(2)}</td>
+      <td>${s.mae.persistence.toFixed(2)}</td><td>${s.onsets}</td><td>${s.hits.LightGBM}</td><td>${s.hits.GWN}</td></tr>`;
+  }).join("");
+  document.querySelectorAll("#days tr[data-i]").forEach(tr => tr.onclick = () => { $("day").value = tr.dataset.i; loadDay(); });
+}
+
+function loadScript(src) {
+  return new Promise((ok, err) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => err(new Error("无法读取 " + src)); document.head.appendChild(s); });
+}
+async function dayArray(date) {
+  if (CACHE.has(date)) return CACHE.get(date);
+  if (!DAYDATA[date]) await loadScript(`data/${date}.js`);   // folder version: one script per day
+  const bin = atob(DAYDATA[date]), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const arr = new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+  if (!INLINE) delete DAYDATA[date];
+  CACHE.set(date, arr);
+  if (CACHE.size > 8) CACHE.delete(CACHE.keys().next().value);
+  return arr;
+}
+async function loadDay() {
+  const d = META.days[+$("day").value];
+  $("loading").style.display = "block";
+  try { DAY = {info: d, arr: await dayArray(d.date)}; }
+  catch (e) { alert(e.message); }
+  $("loading").style.display = "none";
+  summary(); daysTable(); draw();
+}
+
+function selectSeg(n) { sel = n; $("segname").textContent = `${GEO[n].road || "（无路名）"} #${META.segments[n]}`; redraw(); }
+function drawChart() {
+  const svg = $("chart");
+  if (sel === null || !DAY) { svg.innerHTML = ""; return; }
+  const W = svg.clientWidth, H = 230, pad = {l: 30, r: 6, t: 8, b: 18}, cur = +$("slider").value;
+  const series = {actual: [], q10: [], q50: [], q90: [], gwn: [], nr: [], pers: [], normal: [], pc: [], rain: []};
+  for (let t = 0; t < T; t++) {
+    series.actual.push(get("actual", t, sel)); series.normal.push(get("normal", t, sel));
+    for (const [k, f] of [["q10", "q10"], ["q50", "q50"], ["q90", "q90"], ["gwn", "gwn"], ["nr", "nr_q50"], ["pers", "pers"], ["pc", "pc"]]) series[k].push(get(hf(f), t, sel));
+    series.rain.push(get("rain", t, sel));
+  }
+  const all = [].concat(series.actual, series.q10, series.q90, series.gwn, series.normal).filter(isFinite);
+  if (!all.length) { svg.innerHTML = `<text x="10" y="20" font-size="12">这一天这个路段没有数据</text>`; $("chartnote").innerHTML = ""; return; }
+  const ymax = Math.max(...all) * 1.05, x = t => pad.l + (W - pad.l - pad.r) * t / (T - 1), y = v => pad.t + (H - pad.t - pad.b) * (1 - v / ymax);
+  const path = a => { let s = "", up = false; a.forEach((v, t) => { if (isFinite(v)) { s += (up ? "L" : "M") + x(t).toFixed(1) + "," + y(v).toFixed(1); up = true; } else up = false; }); return s; };
+  let band = "";
+  for (let t = 0; t < T; t++) if (isFinite(series.q10[t]) && isFinite(series.q90[t])) band += `<rect x="${x(t) - (W / T) / 2}" y="${y(series.q90[t])}" width="${W / T}" height="${Math.max(0, y(series.q10[t]) - y(series.q90[t]))}" fill="#9ecae1" opacity="0.35"/>`;
+  let rain = "";
+  const rmax = Math.max(10, ...series.rain.filter(isFinite));
+  series.rain.forEach((r, t) => { if (r > 0) rain += `<rect x="${x(t) - 2}" y="${H - pad.b - 30 * r / rmax}" width="4" height="${30 * r / rmax}" fill="#2171b5" opacity="0.5"/>`; });
+  let pcs = "";
+  series.pc.forEach((p, t) => { if (p / 250 >= META.alert_p) pcs += `<circle cx="${x(t)}" cy="${pad.t + 3}" r="2.5" fill="#d62828"/>`; });
+  const ticks = [0, 12, 24, 36, 48, 60, 71].map(t => `<text x="${x(t)}" y="${H - 4}" font-size="10" text-anchor="middle" fill="#777">${slotTime(t)}</text>`).join("");
+  const yt = [0, 0.25, 0.5, 0.75, 1].map(f => `<text x="${pad.l - 3}" y="${y(ymax * f) + 3}" font-size="10" text-anchor="end" fill="#777">${Math.round(ymax * f)}</text>`).join("");
+  svg.innerHTML = `${rain}${band}
+    <line x1="${x(cur)}" x2="${x(cur)}" y1="${pad.t}" y2="${H - pad.b}" stroke="#999" stroke-dasharray="3,3"/>
+    <path d="${path(series.normal)}" stroke="#999" fill="none" stroke-dasharray="2,2"/>
+    <path d="${path(series.pers)}" stroke="#bbb" fill="none"/>
+    <path d="${path(series.nr)}" stroke="#74c476" fill="none"/>
+    <path d="${path(series.gwn)}" stroke="#9467bd" fill="none" stroke-width="1.5"/>
+    <path d="${path(series.q50)}" stroke="#1f77b4" fill="none" stroke-width="1.8"/>
+    <path d="${path(series.actual)}" stroke="#111" fill="none" stroke-width="2"/>
+    ${pcs}${ticks}${yt}`;
+  $("chartnote").innerHTML = `<span style="color:#111">━ 真实</span>　<span style="color:#1f77b4">━ LightGBM（浅蓝带 10–90%）</span>　<span style="color:#9467bd">━ GWN</span>　<span style="color:#74c476">━ 无雨量</span>　<span style="color:#aaa">━ 持续法　┅ 正常车速</span>　<span style="color:#d62828">● P(拥堵)≥${META.alert_p}</span>　<span style="color:#2171b5">▮ 雨量</span>；km/h，提前 ${$("h").value} 分钟`;
+}
+
+(async () => {
+  $("alertp").textContent = META.alert_p;
+  for (const side of sides) $("mode" + side).innerHTML = Object.entries(MODES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  $("modeL").value = "actual"; $("modeR").value = "lgb";
+  $("day").innerHTML = META.days.map((d, i) => { const w = Math.max(...d.warn); return `<option value="${i}">${d.date}${d.storm ? " ☔" : ""}${w ? " " + "黄红黑"[w - 1] + "雨" : ""} 雨 ${d.rain_mean}${d.split === "validation" ? "（验证月）" : ""}</option>`; }).join("");
+  $("day").value = META.days.reduce((b, d, i) => d.rain_mean > META.days[b].rain_mean ? i : b, 0);
+  const q = new URLSearchParams(location.hash.slice(1));
+  const qi = META.days.findIndex(d => d.date === q.get("day"));
+  if (qi >= 0) $("day").value = qi;
+  if (q.get("h")) $("h").value = q.get("h");
+  if (MODES[q.get("L")]) $("modeL").value = q.get("L");
+  if (MODES[q.get("R")]) $("modeR").value = q.get("R");
+  sides.forEach(attach);
+  window.addEventListener("resize", resize);
+  ["modeL", "modeR"].forEach(id => $(id).onchange = redraw);
+  $("h").onchange = () => { daysTable(); redraw(); };
+  $("day").onchange = loadDay;
+  $("slider").oninput = redraw;
+  $("home").onclick = home;
+  $("play").onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶"; return; }
+    $("play").textContent = "⏸";
+    timer = setInterval(() => { const s = $("slider"); s.value = (+s.value + 1) % T; redraw(); }, 500);
+  };
+  document.addEventListener("keydown", e => {
+    if (e.target.tagName === "SELECT") return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const s = $("slider"); s.value = Math.max(0, Math.min(T - 1, +s.value + (e.key === "ArrowRight" ? 1 : -1))); redraw(); }
+    if (e.key === " ") { e.preventDefault(); $("play").click(); }
+  });
+  resize(); home();
+  await loadDay();
+  const wt = DAY ? DAY.info.warn.findIndex(w => w > 0) : -1;
+  if (q.get("t")) $("slider").value = q.get("t");
+  else if (wt >= 0) $("slider").value = wt;
+  const qs = META.segments.indexOf(+q.get("seg"));
+  if (qs >= 0) selectSeg(qs); else redraw();
+})();
+</script>
+</body>
+</html>

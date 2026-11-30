@@ -1,0 +1,155 @@
+{
+ "horizon_minutes": 15,
+ "onsets": 61990,
+ "normal_now_slots": 6412236,
+ "base_rate": 0.009667454535360208,
+ "intercept": -5.829454093877809,
+ "terms": [
+  {
+   "term": "slow_prior",
+   "coef_per_sd": 0.8026755023125283,
+   "odds_ratio_per_sd": 2.231503341060849
+  },
+  {
+   "term": "dev_0",
+   "coef_per_sd": -0.5801469937060821,
+   "odds_ratio_per_sd": 0.5598160710780787
+  },
+  {
+   "term": "dip",
+   "coef_per_sd": -0.35253649669875176,
+   "odds_ratio_per_sd": 0.7029029157066097
+  },
+  {
+   "term": "snap_ac1_1h",
+   "coef_per_sd": 0.27195336536970954,
+   "odds_ratio_per_sd": 1.3125257907288557
+  },
+  {
+   "term": "dn1_dev_min",
+   "coef_per_sd": -0.19189997474768808,
+   "odds_ratio_per_sd": 0.8253894241481944
+  },
+  {
+   "term": "area_cong_share",
+   "coef_per_sd": 0.14113970703304163,
+   "odds_ratio_per_sd": 1.1515855213433932
+  },
+  {
+   "term": "snap_cv_1h",
+   "coef_per_sd": 0.11623480296213062,
+   "odds_ratio_per_sd": 1.1232595858496615
+  },
+  {
+   "term": "var_rise",
+   "coef_per_sd": 0.10438309180709952,
+   "odds_ratio_per_sd": 1.1100256151915242
+  },
+  {
+   "term": "is_peak",
+   "coef_per_sd": 0.06605087116980632,
+   "odds_ratio_per_sd": 1.0682810604909565
+  },
+  {
+   "term": "dark",
+   "coef_per_sd": -0.06001923925150394,
+   "odds_ratio_per_sd": 0.9417464149138249
+  },
+  {
+   "term": "nb_trend_abs",
+   "coef_per_sd": 0.05620049361648826,
+   "odds_ratio_per_sd": 1.057809746578926
+  },
+  {
+   "term": "nb_trend",
+   "coef_per_sd": 0.052062208321708235,
+   "odds_ratio_per_sd": 1.0534412732886933
+  },
+  {
+   "term": "rain_area",
+   "coef_per_sd": 0.04916328673147561,
+   "odds_ratio_per_sd": 1.0503918517899715
+  },
+  {
+   "term": "lastweek_change",
+   "coef_per_sd": -0.04648617890722093,
+   "odds_ratio_per_sd": 0.9545777537864977
+  },
+  {
+   "term": "rain_now",
+   "coef_per_sd": 0.04012578336040462,
+   "odds_ratio_per_sd": 1.0409416991030265
+  },
+  {
+   "term": "nb_dev_min",
+   "coef_per_sd": -0.03841470803531682,
+   "odds_ratio_per_sd": 0.9623137788724775
+  },
+  {
+   "term": "area_cong_growth",
+   "coef_per_sd": -0.026990894397751652,
+   "odds_ratio_per_sd": 0.9733701046049978
+  },
+  {
+   "term": "rain_target",
+   "coef_per_sd": 0.026140186716770028,
+   "odds_ratio_per_sd": 1.0264848379267546
+  },
+  {
+   "term": "dn_congested_within_1km",
+   "coef_per_sd": -0.025339082908212865,
+   "odds_ratio_per_sd": 0.9749792571698269
+  },
+  {
+   "term": "yday_change",
+   "coef_per_sd": -0.024277002617587973,
+   "odds_ratio_per_sd": 0.9760153135127555
+  },
+  {
+   "term": "rest_day",
+   "coef_per_sd": -0.02253749777155439,
+   "odds_ratio_per_sd": 0.9777145743881981
+  },
+  {
+   "term": "warn_new",
+   "coef_per_sd": 0.02171478290069599,
+   "odds_ratio_per_sd": 1.0219522646386467
+  },
+  {
+   "term": "dn1_trend",
+   "coef_per_sd": 0.018162591589878152,
+   "odds_ratio_per_sd": 1.0183285345857005
+  },
+  {
+   "term": "heavy_x_prior",
+   "coef_per_sd": -0.015115802599332224,
+   "odds_ratio_per_sd": 0.9849978676848632
+  }
+ ],
+ "methods": {
+  "LightGBM P(congested)": {
+   "recall_at_p80": 0.032714954024842716,
+   "alerts_at_p80": 2535,
+   "recall_at_p50": 0.1582029359574125,
+   "ap": 0.25250159060014865
+  },
+  "formula (logistic)": {
+   "recall_at_p80": 0.0,
+   "alerts_at_p80": 0,
+   "recall_at_p50": 0.0410227456041297,
+   "ap": 0.14154172793876604
+  },
+  "average: slow_prior": {
+   "recall_at_p80": 0.0,
+   "alerts_at_p80": 0,
+   "recall_at_p50": 0.0,
+   "ap": 0.060758426819484304
+  },
+  "average: 7-day min": {
+   "recall_at_p80": 0.0,
+   "alerts_at_p80": 0,
+   "recall_at_p50": 0.0,
+   "ap": 0.05824351482393147
+  }
+ }
+}
