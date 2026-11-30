@@ -6,7 +6,8 @@ Which Hong Kong roads are most sensitive to rainstorms? Integrating HKO rainfall
 > major cleaning / aggregation / matching decision is treated as an experimental
 > variable, and we measure how it changes the downstream results.
 >
-> **Report draft (IEEE, PDF): [`report/main.pdf`](report/main.pdf).**
+> **Final report:** IEEE, 10 pages, 14 months (written separately on Overleaf).
+> [`report/main.pdf`](report/main.pdf) is the earlier three-month draft.
 > **Research data** (the whole `data/` folder, ~13 GB, as of 2026-10-01): [Google Drive](https://drive.google.com/drive/folders/1PbwMZtaP58idOqs0kwuPo_p8RRdwfTlG?usp=sharing);
 > what each folder holds and where to put it: [`docs/findings_and_next.md`](docs/findings_and_next.md) §5.
 > Research plan: [`docs/PROPOSAL.md`](docs/PROPOSAL.md). Findings so far and next steps
@@ -18,17 +19,19 @@ Which Hong Kong roads are most sensitive to rainstorms? Integrating HKO rainfall
 > Chinese versions: [`README.zh.md`](README.zh.md), [`docs/raw_data.zh.md`](docs/raw_data.zh.md),
 > [`docs/processing.zh.md`](docs/processing.zh.md), [`docs/database_description.zh.md`](docs/database_description.zh.md).
 
-## Status (2026-10-01)
+## Status (2026-11-30)
 
 - **Data: complete.** Every source the analysis needs, plus optional extensions, is downloaded
   for 2024-01 .. 2025-12 (~53 GB of raw monthly bundles), each with its official data dictionary.
   Inventory: [`docs/raw_data.md`](docs/raw_data.md#inventory-on-disk-2026-09-29).
-- **Pipeline: end to end for three months** (2024-05, 2025-07, 2025-08; main sources S1–S6, S8):
-  L1 → L2 (cleaned per source) → L3 (detector × 15 min analysis table) → EDA, RQ1, RQ2, RQ3.
-  The report draft ([`report/main.pdf`](report/main.pdf), 6 pages) is built from the results.
-- **Next:** review the decisions marked "pending review" in [`docs/cleaning.md`](docs/cleaning.md),
-  and verify the hypotheses (traffic news S13, per-episode Black Rainstorm analysis); see
-  [`docs/findings_and_next.md`](docs/findings_and_next.md).
+- **Pipeline: 14 wet-season months** (April–October 2024 and 2025): L1 → L2 (cleaned per source)
+  → L3 (detector × 15 min table, `python -m src.pipeline <months>`). The cleaning rules were developed on three
+  months (2024-05, 2025-07, 2025-08), where the preprocessing ablation also runs.
+- **Forecasting (RQ3):** road segments (S11) 15–30 min ahead with LightGBM and Graph WaveNet,
+  [`src/analysis/forecast_s11.py`](src/analysis/forecast_s11.py); notes and results in
+  [`docs/forecast_s11.md`](docs/forecast_s11.md). Forecast viewer: `src/analysis/viewer_s11.py`.
+- **Accidents:** rain and hourly accident counts from traffic news (S13),
+  [`src/analysis/accidents.py`](src/analysis/accidents.py).
 
 ## Research questions
 
