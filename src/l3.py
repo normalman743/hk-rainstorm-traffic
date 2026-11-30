@@ -40,8 +40,9 @@ Steps and their options (docs/PROPOSAL.md P1-P10; P9 and P11 are applied by the 
                   `high` of all districts
     P8 rain_lag   0: the hour the slot is in; 1: the hour before
     P10 baseline  season: per detector x season x day_type x slot_of_day, the seasons being
-                  2024-05 and 2025-07 + 2025-08 (both school summer holidays; a month alone has
-                  only 4-5 Saturdays); month: per month; all: the three months together
+                  Apr-Jun, Jul-Aug (school summer holidays) and Sep-Oct of each year (a month
+                  alone has only 4-5 Saturdays; for the three original months: 2024-05 and
+                  2025-07 + 2025-08); month: per month; all: all months together
 
 Rows are left out (counted): a slot in which no lane has a vehicle (vol_weighted and slowest:
 no speed), a slot with no rain period (after 22:45 on a month's last day: that bulletin is
@@ -53,6 +54,7 @@ from __future__ import annotations
 
 import csv
 import dataclasses
+import os
 import sys
 import time as clock
 from dataclasses import dataclass
@@ -64,7 +66,11 @@ from src.clean.l2_s1 import CHECKS_DIR, L2_DIR
 from src.config import INTERIM_DIR, ROOT
 
 L3_DIR = INTERIM_DIR / "l3"
-MONTHS = ["202405", "202507", "202508"]
+# Study months; L3_MONTHS="202404,202405,..." builds other months (src.pipeline).
+MONTHS = os.environ.get("L3_MONTHS", "202405,202507,202508").split(",")
+# Days left out (user decision 2026-11-25), as in data/cleaning/l2_s3.py EXCLUDED_DAYS:
+# 2025-09-19, S3 bulletins missing for 5 hours.
+EXCLUDED_DAYS = ["2025-09-19"]
 SPEED_MAX = 130
 Z_MAX = 5
 BASE_MIN = 3
@@ -102,9 +108,31 @@ def _check(o: Options) -> None:
             raise ValueError(f"{f}={getattr(o, f)!r}, not one of {allowed}")
 
 
+def _l2_view(con: duckdb.DuckDBPyConnection) -> None:
+    """View `l2` with the columns this module reads (time, detector_id, direction, lane_id,
+    speed, volume, occupancy, valid), from either L2 S1 format:
+    - src.clean.l2_s1: typed, `time` already re-dated (D3), `valid` kept;
+    - data/cleaning/l2_s1.py: L1 strings, valid = N rows already removed, midnight not
+      re-dated. Here the 00:00:00 and 00:00:30 periods, which carry the previous day's date
+      (D3), get one day added; lanes are told apart by `lane_position`."""
+    src = f"read_parquet('{L2_DIR / 's1'}/*.parquet', union_by_name = true)"
+    cols = {r[0] for r in con.sql(f"describe select * from {src}").fetchall()}
+    if "time" in cols:
+        con.sql(f"create or replace view l2 as select * from {src}")
+        return
+    con.sql(f"""create or replace view l2 as
+        select detector_id, direction, cast(lane_position as varchar) as lane_id,
+               strptime(date || ' ' || period_from, '%Y-%m-%d %H:%M:%S')
+                   + case when period_from in ('00:00:00', '00:00:30') then interval 1 day
+                          else interval 0 day end as time,
+               cast(speed as double) as speed, cast(volume as double) as volume,
+               cast(occupancy as double) as occupancy, true as valid
+        from {src}""")
+
+
 def _readings(con: duckdb.DuckDBPyConnection, o: Options, counts: list) -> None:
     """View `r`: the L2 S1 lane readings that P1 and P2 keep."""
-    con.sql(f"create or replace view l2 as select * from read_parquet('{L2_DIR / 's1'}/*.parquet')")
+    _l2_view(con)
     where = []
     if o.valid == "drop":
         where.append("valid")
@@ -226,11 +254,15 @@ def _episodes(s4: pd.DataFrame) -> pd.DataFrame:
 
 def _context(con: duckdb.DuckDBPyConnection, o: Options, counts: list) -> None:
     """Joins S2, S3, S4, S5, S6 onto `det`: table `ctx`."""
-    months = f"strftime(slot, '%Y%m') not in {tuple(MONTHS)}"
+    months = "strftime(slot, '%Y%m') not in (" + ", ".join(f"'{m}'" for m in MONTHS) + ")"
     out = con.sql(f"select count(*) from det where {months}").fetchone()[0]
     counts.append(("L3", "slots left out: outside the three months (the first files of a month hold "
                          "the last minutes of the day before)", out))
     con.sql(f"delete from det where {months}")
+    excluded = "cast(slot as date) in (" + ", ".join(f"DATE '{d}'" for d in EXCLUDED_DAYS) + ")"
+    counts.append(("L3", f"slots left out: excluded days {EXCLUDED_DAYS}",
+                   con.sql(f"select count(*) from det where {excluded}").fetchone()[0]))
+    con.sql(f"delete from det where {excluded}")
     s4 = _episodes(con.sql(f"select * from read_parquet('{L2_DIR / 's4' / 'rainstorm.parquet'}')").df())
     con.register("s4_df", s4)
     con.sql("create or replace table s4 as select * from s4_df")
@@ -302,7 +334,13 @@ def _context(con: duckdb.DuckDBPyConnection, o: Options, counts: list) -> None:
 
 def _baseline(con: duckdb.DuckDBPyConnection, o: Options, counts: list) -> None:
     con.sql("alter table ctx add column season varchar")
-    con.sql("update ctx set season = case when month = '202405' then '2024-05' else '2025-07/08' end")
+    # Seasons within a year: Apr-Jun, Jul-Aug (school summer holidays), Sep-Oct; other months alone.
+    # For the three original months this gives the same groups as before (2024-05; 2025-07 + 08).
+    con.sql("""update ctx set season = substr(month, 1, 4) || '-' || case
+                   when substr(month, 5, 2) in ('04', '05', '06') then 'Apr-Jun'
+                   when substr(month, 5, 2) in ('07', '08') then 'Jul-Aug'
+                   when substr(month, 5, 2) in ('09', '10') then 'Sep-Oct'
+                   else substr(month, 5, 2) end""")
     by = "detector_id, day_type, slot_of_day" + {"season": ", season", "month": ", month", "all": ""}[o.baseline]
     con.sql(f"""create or replace table base as
         select {by}, median(speed) as base_speed, median(flow) as base_flow,

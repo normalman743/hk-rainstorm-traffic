@@ -1,0 +1,44 @@
+{
+ "territory_all": {
+  "slots": 3941,
+  "mae_persistence": 0.03376786297417419,
+  "mae_model": 0.027101829422077308,
+  "corr_persistence": 0.6281051013712321,
+  "corr_model": 0.7154668097310711
+ },
+ "territory_warning": {
+  "slots": 503,
+  "mae_persistence": 0.1160843406233144,
+  "mae_model": 0.09227788587904236,
+  "corr_persistence": 0.2871148162102967,
+  "corr_model": 0.4349454855935461
+ },
+ "territory_red_black": {
+  "slots": 201,
+  "mae_persistence": 0.1378445248311444,
+  "mae_model": 0.11170574620016724,
+  "corr_persistence": 0.31170027471114864,
+  "corr_model": 0.4906915069541303
+ },
+ "district_all": {
+  "slots": 73248,
+  "mae_persistence": 0.062185674662217756,
+  "mae_model": 0.05384558724948364,
+  "corr_persistence": 0.4804049493683854,
+  "corr_model": 0.6149548409052611
+ },
+ "district_warning": {
+  "slots": 9258,
+  "mae_persistence": 0.1870533911701969,
+  "mae_model": 0.14655997997980968,
+  "corr_persistence": 0.3418060661097428,
+  "corr_model": 0.5020701129833139
+ },
+ "district_red_black": {
+  "slots": 3670,
+  "mae_persistence": 0.2182484159538699,
+  "mae_model": 0.17123856144367233,
+  "corr_persistence": 0.35987904016819455,
+  "corr_model": 0.543992899827113
+ }
+}

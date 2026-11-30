@@ -1,0 +1,40 @@
+{
+ "gru": {
+  "early_stop_mae_ratio": 0.05939825251698494,
+  "15 min": {
+   "mae_kmh": 2.604987144470215,
+   "mae_persistence_kmh": 3.0213723182678223,
+   "onsets": 41245,
+   "onset_recall_at_p80": 0.0003879258091889926,
+   "onset_recall_at_p50": 0.030427930658261607,
+   "onset_ap": 0.0654916057964097
+  },
+  "30 min": {
+   "mae_kmh": 2.862696886062622,
+   "mae_persistence_kmh": 3.493386745452881,
+   "onsets": 59412,
+   "onset_recall_at_p80": 0.0,
+   "onset_recall_at_p50": 0.035430552750286136,
+   "onset_ap": 0.0821626022326451
+  }
+ },
+ "gwn": {
+  "early_stop_mae_ratio": 0.056261096149683,
+  "15 min": {
+   "mae_kmh": 2.4579782485961914,
+   "mae_persistence_kmh": 3.0213723182678223,
+   "onsets": 41245,
+   "onset_recall_at_p80": 4.849072614862408e-05,
+   "onset_recall_at_p50": 0.06340162443932598,
+   "onset_ap": 0.09117299839949017
+  },
+  "30 min": {
+   "mae_kmh": 2.68424654006958,
+   "mae_persistence_kmh": 3.493386745452881,
+   "onsets": 59412,
+   "onset_recall_at_p80": 0.0,
+   "onset_recall_at_p50": 0.07449673466639736,
+   "onset_ap": 0.10998756238991039
+  }
+ }
+}

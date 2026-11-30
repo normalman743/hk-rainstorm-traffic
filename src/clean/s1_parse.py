@@ -146,11 +146,17 @@ def _select(source: str) -> tuple[dict[str, list[dict]], list[str]]:
         c = checks[(r["bundle"], r["index"])]
         if c["complete"] != "True":
             held = {(c["date"], p) for p in c["periods"].split(";")} if c["periods"] else set()
-            if not held or not held <= complete_periods:
-                raise ValueError(f"truncated {r['bundle']}:{r['index']} {r['member']} holds periods "
-                                 f"not in any complete file: {sorted(held - complete_periods)}")
-            skipped.append(f"{r['bundle']}:{r['index']} {r['member']}: truncated, periods "
-                           f"{c['periods']} are in complete files")
+            lost = sorted(held - complete_periods)
+            if lost:
+                # A truncated file cannot be trusted; its periods that no complete file has are
+                # left missing (first seen in 2024-08: 2 periods). Recorded, not an error.
+                print(f"s1_parse: truncated {r['bundle']}:{r['index']} {r['member']}: "
+                      f"{len(lost)} periods only in this file, left missing: {lost}", flush=True)
+                skipped.append(f"{r['bundle']}:{r['index']} {r['member']}: truncated, "
+                               f"{len(lost)} periods left missing: {lost}")
+            else:
+                skipped.append(f"{r['bundle']}:{r['index']} {r['member']}: truncated, periods "
+                               f"{c['periods']} are in complete files")
             continue
         todo[r["bundle"]].append(r)
     return todo, skipped

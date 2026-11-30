@@ -9,8 +9,8 @@ sources). The previous version is in git history; numbers below come from
 
 ## 1. Problem and why it matters
 
-Heavy rain is a recurring disruption in Hong Kong; 2025 had four Black Rainstorm episodes, the
-first time under the current warning system. That rain slows traffic is known. What a traffic
+Heavy rain is a recurring disruption in Hong Kong; 2025 had a record five Black Rainstorm
+Warnings (HKO, The Year's Weather 2025). That rain slows traffic is known. What a traffic
 manager or a commuter needs is **where** the effect is worst and **whether it can be
 anticipated**. Both answers depend on joining data that were never designed to be joined:
 30-second lane readings from ~790 road detectors, an hourly rainfall *range* per district
@@ -18,7 +18,19 @@ published inside a weather bulletin, and warning signals issued for the whole te
 that join and the cleaning around it are done is the subject of the project, as the course
 asks: we measure how each preprocessing choice changes the answers.
 
-## 2. Data (three months: 2024-05, 2025-07, 2025-08)
+
+## 2. Research questions
+
+- **RQ1 – Sensitivity.** Which detectors and districts lose most speed, relative to their own
+  dry-weather normal, under rainstorms, and is this a stable property of the road or an effect
+  of how much rain fell there?
+- **RQ2 – Prediction.** Can rain, warning and road features predict the 15-min speed ratio in
+  unseen storms better than a time-only baseline? Which information helps: local rain or the
+  warning level?
+
+
+
+## 3. Data (three months: 2024-05, 2025-07, 2025-08)
 
 | ID | Source | Resolution | Used for |
 |----|--------|-----------|----------|
@@ -31,7 +43,7 @@ asks: we measure how each preprocessing choice changes the answers.
 | S8 | HKO daily rainfall | per day | checks |
 
 The three months hold 41 Amber (76 h), 18 Red (28 h) and 5 Black (21 h) signals, including all
-four 2025 Black episodes, and Typhoon Wipha (signal 10). Optional sources (radar nowcast,
+five 2025 Black warnings, and Typhoon Wipha (signal 10). Optional sources (radar nowcast,
 segment speeds, traffic news, road network) are downloaded but set aside for now.
 
 **What the raw data are like** (details in `docs/raw_data.md`): the archive stored a copy of
@@ -40,17 +52,6 @@ copies are stored several times, midnight periods carry yesterday's date and thr
 truncated. With volume 0 the reported speed is the speed limit, not a measurement (20 % of
 readings). `valid = N` readings (2.9 %) look normal. Speed 0 with volume > 0 is physically
 impossible (0.17 %). District rainfall is a range, and a district without rain is not listed.
-
-## 3. Research questions
-
-- **RQ1 – Sensitivity.** Which detectors and districts lose most speed, relative to their own
-  dry-weather normal, under rainstorms, and is this a stable property of the road or an effect
-  of how much rain fell there?
-- **RQ2 – Prediction.** Can rain, warning and road features predict the 15-min speed ratio in
-  unseen storms better than a time-only baseline? Which information helps: local rain or the
-  warning level?
-- **RQ3 – Preprocessing impact (course focus).** How much does each preprocessing choice change
-  the RQ1 ranking and the RQ2 accuracy?
 
 ## 4. Pipeline and method
 

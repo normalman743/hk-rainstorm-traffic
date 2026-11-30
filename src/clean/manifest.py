@@ -95,7 +95,12 @@ def build(months: list[str], workers: int, only: list[str] | None = None) -> Non
             with zipfile.ZipFile(b) as z:
                 for i, info in enumerate(z.infolist()):
                     if info.is_dir():
-                        raise ValueError(f"{b}: unexpected directory member {info.filename}")
+                        # A folder entry holds no data (first seen in S7 2024-04). Skipped and
+                        # logged; `index` stays the position in the zip, so parsers are unaffected.
+                        if info.file_size:
+                            raise ValueError(f"{b}: directory member with data {info.filename}")
+                        print(f"manifest: {b.name}: skipped directory entry {info.filename}", flush=True)
+                        continue
                     member = info.filename.rsplit("/", 1)[-1]
                     rows[name].append({"bundle": b.name, "index": i, "member": member,
                                        "fetch_time": member[:13], "size": info.file_size,

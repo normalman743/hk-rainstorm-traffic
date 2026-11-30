@@ -9,7 +9,7 @@
 ```
 data/raw/                     下载的原始文件（src.download、hkgovdata 的 plan）
   └─ L1  src.clean.*_parse    data/interim/l1/<来源>/          每个文件原样保存，全部是字符串
-      └─ L2  src.clean.l2_*   data/interim/l2/<来源>/          定类型并清洗，只做主要来源
+      └─ L2  src.clean.l2_*   data/interim/l2/<来源>/          来源级类型转换与清洗，具体范围见下文
           └─ L3  src.l3       data/interim/l3/<名称>.parquet   探测器 × 15 分钟的分析表
               └─ src.analysis.*   report/figures/*.pdf、report/results/*.json|csv
 ```
@@ -39,7 +39,18 @@ data/raw/                     下载的原始文件（src.download、hkgovdata �
 | `l2_ref` | `s2/detectors.parquet`（790）、`s4/rainstorm.parquet`（974）、`s5/tc.parquet`（1,262）、`s6/holidays.parquet`（170）、`s8/daily.parquet`（49,491） | D2 用 S2 的 2025-10 版本，D3，D11 S2 区名 → S3 区名；D20 `24:00`；S5 用 D17、D18、D22；假期每个日期取最新版本；S8 用 D19 |
 
 被规则修改或生成的行，在 `l2_rule` 里记下规则编号。缺失的 30 秒时段在 L2 不补：它们就是不存在的行。
-可选来源（S7、S9–S14）还没有 L2。
+2026-11-16 已为现有 L1 范围的可选来源补充来源级 L2；规则、数量、隔离记录及独立审核入口见
+[`cleaning.md`](cleaning.md#optional-sources-executed-update-2026-11-16)。
+
+- `src.clean.l2_s7`：`l2/s7/` 的预报数据，已核验的损坏行单独隔离。
+- `src.clean.l2_optional_traffic`：`l2/s9/`、逐版本 `l2/s10/`、在线车速 `l2/s11/`；
+  冗余副本、冲突读数及离线值均保留独立审计记录。
+- `src.clean.l2_network`：逐版本 `l2/s14/`；S12 的 `l2/s12/core/<图层>/` 和
+  `l2/s12/attributes/<图层>/` 分别保存要素与有值属性，不填造源空值。
+- `src.clean.l2_s13`：`l2/s13/` 保存消息版本，`l2/s13_fetches/` 保存全部抓取历史。
+
+这些新增来源尚未集成进既有 L3。类型/结构核验及可逆缺失表达不等于完成语义冲突解决、
+空间匹配、版本适用性选择或预测时特征可用性验证。原主要来源的待审规则也没有因此自动通过。
 
 ## L3：分析表（`src.l3`）
 

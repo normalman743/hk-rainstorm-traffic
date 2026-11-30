@@ -10,6 +10,10 @@
 
 ---
 
+2026-11-16 更新：现有 L1 范围的 S7、S9–S14 已有来源级 L2，含审计、隔离及版本/缺项记录；
+尚未接入 L3。规则和逐来源输出字段说明见 [cleaning.md](cleaning.md#optional-sources-executed-update-2026-11-16)
+及其链接。S12 使用逐图层 core 与稀疏属性表，没有把可选空值填成完整宽表。
+
 ## 1. 数据来源清单
 
 "已下载"指下载到 `data/raw/` 的数据（清单、位置和数据字典见
@@ -26,13 +30,13 @@
 | S5 | [热带气旋警告信号数据库](https://www.hko.gov.hk/en/wxinfo/climat/warndb/warndb1.shtml)，`tc.dat`（天文台） | 直接下载（`src.download warnings`） | 每次事件 | 1946 年至今 | 排除台风时段 | **必需**；L1、L2 |
 | S6 | [香港公众假期](https://data.gov.hk/en-data/dataset/hk-dpo-statistic-cal)，`en.json`（1823） | 直接下载 + 历史存档（`src.download holidays`） | 每年 | 各存档版本合起来覆盖 2018–2027 | 工作日 / 周末 / 假期 | **必需**；L1、L2 |
 | S8 | [逐日总雨量](https://data.gov.hk/en-data/dataset/hk-hko-rss-daily-total-rainfall)，`daily_HKO_RF_ALL.csv`（天文台） | 直接下载（`src.download static`） | 每天 | 1884 年至今 | 按日核对 | 辅助；L1、L2 |
-| S9 | [智能灯柱交通探测器](https://data.gov.hk/en-data/dataset/hk-td-tis_33-traffic-data-traffic-detectors-installed-at-smart-lampposts)，`rawSpeedVol_SLP-all.xml`（运输署） | 历史存档（`hkgovdata.download`） | 30 秒时段 | 2024-01 至 2025-12 | 额外的探测器（格式与 S1 相同） | 可选；L1 |
-| S10 | 智能灯柱探测器位置，CSV（运输署） | 历史存档（`hkgovdata.download`） | 按版本 | 2023-12、2024-01 | S9 探测器的属性 | 可选；L1 |
-| S11 | 路网路段车速（处理后数据），`irnAvgSpeed-all.xml`（运输署） | 历史存档（`hkgovdata.download`） | 约 1 分钟 | 2024-01 至 2025-12 | 运输署自己算的路段车速，用于交叉核对 | 可选；L1 |
-| S14 | [路网路段](https://static.data.gov.hk/td/traffic-data-strategic-major-roads/info/speed_segments_info.csv)，`speed_segments_info.csv`（运输署） | 历史存档（`hkgovdata.download`、`src.download static-history`） | 按版本 | 6 个版本，2021-08 至 2023-09 | S11 的路段 → 路线编号 | 可选；L1 |
-| S12 | [第二代道路网络](https://data.gov.hk/en-data/dataset/hk-td-tis_15-road-network-v2)，`RdNet_IRNP.gdb.zip`（运输署） | 历史存档（`hkgovdata.download`） | 按版本 | 2024-01 至 2025-12（34 个版本） | S11 路段的几何（`ROUTE_ID`） | 可选；L1 |
-| S13 | [特别交通消息（第二代）](https://data.gov.hk/en-data/dataset/hk-td-tis_19-special-traffic-news-v2)，`trafficnews.xml`（运输署） | 历史存档（`hkgovdata.download`） | 每条消息的每次更新 | 2024-01 至 2025-12 | 把事故 / 封路标记为干扰因素 | 可选；L1 |
-| S7 | [格点雨量临近预报](https://data.weather.gov.hk/weatherAPI/hko_data/F3/Gridded_rainfall_nowcast.csv)，CSV（天文台） | 历史存档（`hkgovdata.download`） | 约每 15 分钟 | 2024-01 至 2025-12（存档自约 2022 年 7 月起） | 局部（约 2 公里）雨量的代理变量 | 可选；L1 |
+| S9 | [智能灯柱交通探测器](https://data.gov.hk/en-data/dataset/hk-td-tis_33-traffic-data-traffic-detectors-installed-at-smart-lampposts)，`rawSpeedVol_SLP-all.xml`（运输署） | 历史存档（`hkgovdata.download`） | 30 秒时段 | 2024-01 至 2025-12 | 额外的探测器（格式与 S1 相同） | 可选；L1、来源级 L2 |
+| S10 | 智能灯柱探测器位置，CSV（运输署） | 历史存档（`hkgovdata.download`） | 按版本 | 2023-12、2024-01 | S9 探测器的属性 | 可选；L1、来源级 L2 |
+| S11 | 路网路段车速（处理后数据），`irnAvgSpeed-all.xml`（运输署） | 历史存档（`hkgovdata.download`） | 约 1 分钟 | 2024-01 至 2025-12 | 运输署自己算的路段车速，用于交叉核对 | 可选；L1、来源级 L2 |
+| S14 | [路网路段](https://static.data.gov.hk/td/traffic-data-strategic-major-roads/info/speed_segments_info.csv)，`speed_segments_info.csv`（运输署） | 历史存档（`hkgovdata.download`、`src.download static-history`） | 按版本 | 6 个版本，2021-08 至 2023-09 | S11 的路段 → 路线编号 | 可选；L1、来源级 L2 |
+| S12 | [第二代道路网络](https://data.gov.hk/en-data/dataset/hk-td-tis_15-road-network-v2)，`RdNet_IRNP.gdb.zip`（运输署） | 历史存档（`hkgovdata.download`） | 按版本 | 2024-01 至 2025-12（34 个版本） | S11 路段的几何（`ROUTE_ID`） | 可选；L1、来源级 L2 |
+| S13 | [特别交通消息（第二代）](https://data.gov.hk/en-data/dataset/hk-td-tis_19-special-traffic-news-v2)，`trafficnews.xml`（运输署） | 历史存档（`hkgovdata.download`） | 每条消息的每次更新 | 2024-01 至 2025-12 | 把事故 / 封路标记为干扰因素 | 可选；L1、来源级 L2 |
+| S7 | [格点雨量临近预报](https://data.weather.gov.hk/weatherAPI/hko_data/F3/Gridded_rainfall_nowcast.csv)，CSV（天文台） | 历史存档（`hkgovdata.download`） | 约每 15 分钟 | 2024-01 至 2025-12（存档自约 2022 年 7 月起） | 局部（约 2 公里）雨量的代理变量 | 可选；L1、来源级 L2 |
 
 ### 考虑过但不使用的来源
 
@@ -184,4 +188,4 @@ l3 slot ──detector_id = AID_ID_Number──▶ l2/s2 detectors   （每个 S
 | S4 / S5 | 有 `24:00` 结束时间；`UUUU` 之后是临时记录 | `24:00` = 第二天 00:00（D20）；`provisional` 保留为一列 |
 | S3 | 存档时间 ≠ 公告时间（20:02 存档的文件里是 19:02 的公告）；有些公告很晚才发（01:46） | 时段取自雨量句子，按公告自己的时间定日期；同一时段的多份公告必须一致（D10） |
 | S6 | 每个文件只覆盖 3 年 | 所有版本都进 L1；每个日期取列出它的最新版本（L2） |
-| S7 | 是预报，不是观测；约 2022 年 7 月起才有 | 可选；只有 L1，还没使用 |
+| S7 | 是预报，不是观测；约 2022 年 7 月起才有 | 可选；已有来源级 L2，未接入 L3 |

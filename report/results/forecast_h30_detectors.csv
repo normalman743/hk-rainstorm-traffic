@@ -1,0 +1,316 @@
+detector_id,road,district,direction,slots,congested,onsets,f1_model,precision_model,recall_model,onsets_caught_model,f1_persistence,precision_persistence,recall_persistence,onsets_caught_persistence,f1_gain
+AID09116,Tai Po Road - Sha Tin near Wo Che Estate - Eastbound,Sha Tin,East,738.0,27.0,17.0,0.621,0.581,0.667,8.0,0.364,0.357,0.37,0.0,0.257
+AID08104,North Lantau Highway near Sham Shui Kok Substation - Westbound (1),Tsuen Wan,South West,1327.0,25.0,18.0,0.476,0.588,0.4,4.0,0.28,0.28,0.28,0.0,0.196
+TDS90001,"Tolo Highway near Hyatt Regency Hong Kong, Sha Tin - Southbound",Sha Tin,South,1380.0,30.0,17.0,0.644,0.655,0.633,6.0,0.464,0.5,0.433,0.0,0.18
+AID04215,Island Eastern Corridor near North Point Government Offices - Westbound,Eastern,North West,911.0,24.0,14.0,0.576,0.486,0.708,7.0,0.4,0.385,0.417,0.0,0.176
+AID08204,North Lantau Highway near Caribbean Coast Phase 3 - Eastbound,Islands,North East,1514.0,20.0,17.0,0.318,0.292,0.35,6.0,0.15,0.15,0.15,0.0,0.168
+AID04219,Connaught Road West Flyover near Sheung Wan Fire Station - Westbound,Central & Western,West,1104.0,36.0,21.0,0.603,0.595,0.611,8.0,0.448,0.484,0.417,0.0,0.155
+TDS90023,Tuen Mun Road near Ting Kau - Westbound (4),Tsuen Wan,South West,1374.0,74.0,63.0,0.289,0.197,0.541,31.0,0.141,0.147,0.135,0.0,0.148
+TDS20002,Tate's Cairn Highway near Shek Mun Riverside Garden - Southbound,Sha Tin,South,1420.0,23.0,16.0,0.435,0.435,0.435,3.0,0.292,0.28,0.304,0.0,0.143
+AID02108,Kwun Tong Bypass near Kwun Tong Ferry - Westbound,Kwun Tong,North West,1161.0,23.0,20.0,0.286,0.316,0.261,4.0,0.146,0.167,0.13,0.0,0.139
+AID09154,Fanling Highway near So Kwun Po Road - Eastbound,North,South East,1319.0,52.0,40.0,0.315,0.378,0.269,8.0,0.176,0.18,0.173,0.0,0.138
+AID08107,North Lantau Highway near Tung Yip Hang - Westbound,Tsuen Wan,South West,1321.0,20.0,14.0,0.444,0.4,0.5,5.0,0.308,0.316,0.3,0.0,0.137
+TDS91060,San Tin Highway near Pok Wai - Southbound,Yuen Long,South,1242.0,39.0,21.0,0.597,0.605,0.59,6.0,0.468,0.474,0.462,0.0,0.13
+TDS90002,Tolo Highway near The Hong Kong Jockey Club Stables - Southbound,Sha Tin,South West,1375.0,61.0,34.0,0.56,0.547,0.574,11.0,0.437,0.448,0.426,0.0,0.123
+AID04212,Island Eastern Corridor near Quarry Bay Park Phase 1 - Westbound (1),Eastern,West,909.0,20.0,16.0,0.323,0.455,0.25,1.0,0.2,0.2,0.2,0.0,0.123
+TDS90065,Yuen Long Highway near Kung Um Road - Eastbound,Yuen Long,East,1255.0,35.0,19.0,0.58,0.588,0.571,4.0,0.462,0.5,0.429,0.0,0.118
+AID02117,Tate's Cairn Highway near Chi Lin Nunnery - Northbound,Wong Tai Sin,North West,1122.0,30.0,21.0,0.423,0.5,0.367,3.0,0.305,0.31,0.3,0.0,0.118
+AID04216,Island Eastern Corridor near Vehicle Ferry Pier - Westbound,Eastern,North West,909.0,38.0,23.0,0.506,0.488,0.526,8.0,0.39,0.385,0.395,0.0,0.117
+AID09256,Fanling Highway near Choi Yuen Estate Choi Lai House - Westbound,North,North West,1347.0,82.0,55.0,0.425,0.484,0.378,16.0,0.311,0.316,0.305,0.0,0.114
+AID08106,North Lantau Highway near Sham Shui Kok Substation - Westbound (3),Tsuen Wan,South West,1317.0,25.0,17.0,0.432,0.667,0.32,3.0,0.32,0.32,0.32,0.0,0.112
+AID01117,Waterloo Road near St. George Apartments - Northbound,Kowloon City,North,1142.0,73.0,43.0,0.504,0.548,0.466,8.0,0.397,0.412,0.384,0.0,0.107
+AID10203,Shenzhen Bay Bridge - Southbound (3),Yuen Long,South East,995.0,25.0,21.0,0.226,0.214,0.24,5.0,0.12,0.12,0.12,0.0,0.106
+AID03103,Connaught Road West near Sun Yat Sen Memorial Park - Northbound (1),Central & Western,West,1108.0,59.0,33.0,0.587,0.64,0.542,12.0,0.481,0.531,0.441,0.0,0.106
+TDSTPR10013,Tai Po Road - Ma Liu Shui near University Avenue - Southbound,Sha Tin,South East,1098.0,24.0,18.0,0.27,0.385,0.208,0.0,0.167,0.167,0.167,0.0,0.104
+TDS90051,Tuen Mun Road near Fung Tei Light Rail Stop - Northbound,Tuen Mun,North,1168.0,41.0,23.0,0.518,0.5,0.537,4.0,0.416,0.444,0.39,0.0,0.102
+AID03204,West Kowloon Highway near Hing Wah Street West - Southbound,Sham Shui Po,South East,822.0,48.0,21.0,0.645,0.667,0.625,3.0,0.545,0.529,0.562,0.0,0.1
+AID05110,Gascoigne Road near Gun Club Hill Barracks - Westbound,Yau Tsim Mong,North West,991.0,131.0,58.0,0.635,0.547,0.756,29.0,0.536,0.538,0.534,0.0,0.098
+AID07105,Tseung Kwan O Road near Lin Tak Road - Westbound,Kwun Tong,South West,1042.0,40.0,23.0,0.506,0.513,0.5,3.0,0.41,0.395,0.425,0.0,0.097
+AID09258,Fanling Highway near Golf Parkview - Westbound,North,South West,1359.0,57.0,39.0,0.4,0.545,0.316,10.0,0.306,0.315,0.298,0.0,0.094
+AID07112,Kwun Tong Road near Fuk To Street - Westbound,Kwun Tong,North,1017.0,25.0,16.0,0.378,0.583,0.28,2.0,0.286,0.292,0.28,0.0,0.093
+AID04214,Island Eastern Corridor near Quarry Bay Park Phase 2 - Westbound,Eastern,North West,901.0,35.0,21.0,0.492,0.533,0.457,3.0,0.4,0.4,0.4,0.0,0.092
+AID02109,Kwun Tong Bypass near Kowloon Flour Mills - Northbound,Kwun Tong,North West,1194.0,50.0,33.0,0.449,0.513,0.4,7.0,0.358,0.378,0.34,0.0,0.092
+AID03211,West Kowloon Highway near Centenary Substation - Southbound,Yau Tsim Mong,South West,780.0,52.0,27.0,0.586,0.617,0.558,6.0,0.495,0.51,0.481,0.0,0.091
+TDSLTR10004,Long Tin Road near Tong Yan San Tsuen Interchange - Southbound,Yuen Long,South,1239.0,48.0,32.0,0.427,0.362,0.521,9.0,0.337,0.34,0.333,0.0,0.091
+AID07120,Lung Cheung Road near Tin Ma Court - Westbound,Wong Tai Sin,West,1096.0,62.0,41.0,0.425,0.471,0.387,4.0,0.336,0.333,0.339,0.0,0.089
+AID09257,Fanling Highway near Eden Manor - Westbound,North,North West,1341.0,41.0,28.0,0.312,0.333,0.293,8.0,0.225,0.231,0.22,0.0,0.087
+AID09156,Fanling Highway near Fanling Station - Eastbound,North,South East,1342.0,79.0,52.0,0.435,0.508,0.38,5.0,0.348,0.355,0.342,0.0,0.086
+AID05217,West Kowloon Corridor near West Kowloon Law Courts Building - Southbound,Sham Shui Po,South East,1060.0,24.0,20.0,0.263,0.357,0.208,2.0,0.178,0.19,0.167,0.0,0.085
+AID09102,Tuen Mun Road near Chai Wan Kok Cooked Food Market - Eastbound,Tsuen Wan,North East,1305.0,51.0,39.0,0.32,0.5,0.235,5.0,0.235,0.235,0.235,0.0,0.085
+AID01210,Princess Margaret Road near Oi Man Estate - Southbound,Kowloon City,South East,1131.0,63.0,25.0,0.667,0.613,0.73,9.0,0.583,0.578,0.587,0.0,0.084
+TDS91041,Yuen Long Highway near Kong Sham Western Highway - Westbound (2),Tuen Mun,South,1160.0,65.0,28.0,0.656,0.652,0.662,8.0,0.574,0.578,0.569,0.0,0.083
+TDS30003,Tsing Long Highway near Kam Sheung Road MTR Station - Southbound (1),Yuen Long,West,1254.0,100.0,48.0,0.601,0.545,0.67,17.0,0.52,0.52,0.52,0.0,0.081
+AID08118,North Lantau Highway near Ying Tung Estate - Westbound (2),Islands,South West,1483.0,25.0,22.0,0.204,0.208,0.2,5.0,0.125,0.13,0.12,0.0,0.079
+AID01118,Waterloo Road near Kowloon Tong Club - Northbound,Kowloon City,North,1109.0,77.0,57.0,0.32,0.417,0.26,4.0,0.243,0.254,0.234,0.0,0.077
+AID04218,Connaught Road West Flyover near Shun Tak Centre - Westbound,Central & Western,North West,1105.0,40.0,23.0,0.535,0.5,0.575,10.0,0.459,0.5,0.425,0.0,0.075
+AID10205,Shenzhen Bay Bridge - Southbound (5),Yuen Long,South East,1148.0,27.0,19.0,0.218,0.214,0.222,4.0,0.143,0.138,0.148,0.0,0.075
+AID03205,West Kowloon Highway near Nam Cheong MTR Statoin - Southbound,Sham Shui Po,South East,813.0,64.0,27.0,0.635,0.645,0.625,3.0,0.562,0.562,0.562,0.0,0.072
+TDS91011,Tuen Mun Road near Sham Tseng - Eastbound (3),Tsuen Wan,North East,1384.0,30.0,19.0,0.426,0.419,0.433,2.0,0.355,0.344,0.367,0.0,0.071
+AID05205,Tsuen Wan Road near Wing Kei Road 5-A-Side Soccer Pitch - Southbound (1),Kwai Tsing,South East,1177.0,59.0,37.0,0.45,0.481,0.424,5.0,0.379,0.386,0.373,0.0,0.071
+TDS90003,Tai Po Road - Sha Tin near Racecourse MTR Station - Southbound,Sha Tin,South West,1392.0,65.0,36.0,0.515,0.493,0.538,7.0,0.446,0.446,0.446,0.0,0.069
+AID05128,Tsuen Wan Road near Kwai Chung Park - Northbound,Kwai Tsing,North West,1180.0,71.0,46.0,0.419,0.491,0.366,5.0,0.352,0.352,0.352,0.0,0.067
+AID08122,North Lantau Highway near Tung Chung (N) - Westbound (2),Islands,North West,1516.0,29.0,21.0,0.348,0.471,0.276,5.0,0.281,0.286,0.276,0.0,0.067
+AID07121,Lung Cheung Road near RTHK - Westbound,Kowloon City,North West,1140.0,35.0,20.0,0.432,0.41,0.457,2.0,0.366,0.361,0.371,0.0,0.066
+TDS20001,Tate's Cairn Highway near Hong Kong School of Motoring - Sha Tin - Southbound,Sha Tin,West,1412.0,23.0,16.0,0.34,0.333,0.348,2.0,0.275,0.25,0.304,0.0,0.066
+TDS90066,Yuen Long Highway near Sham Chung Tsuen - Eastbound,Yuen Long,East,1234.0,36.0,19.0,0.525,0.477,0.583,6.0,0.459,0.447,0.472,0.0,0.066
+AID07209,Lung Cheung Road Beacon Heights - Eastbound (2),Sham Shui Po,North East,1049.0,26.0,17.0,0.41,0.615,0.308,0.0,0.346,0.346,0.346,0.0,0.064
+AID07104,Tseung Kwan O Tunnel Road near Tseung Kwan O Tunnel Portal - Westbound,Sai Kung,North West,1561.0,30.0,25.0,0.233,0.233,0.233,3.0,0.169,0.172,0.167,0.0,0.064
+AID07114,Kwun Tong Road near Choi Shek Lane - Westbound,Kwun Tong,North West,1193.0,33.0,25.0,0.269,0.368,0.212,1.0,0.206,0.2,0.212,0.0,0.063
+AID09118,Tai Po Road near Fo Tan Railway House - Northbound,Sha Tin,North East,1367.0,69.0,46.0,0.396,0.524,0.319,5.0,0.333,0.333,0.333,0.0,0.063
+TDS10001,Sha Tin Road near Hong Kong Jockey Club Shatin Staff Quarters - Southbound,Sha Tin,South,1407.0,30.0,24.0,0.222,0.19,0.267,5.0,0.161,0.156,0.167,0.0,0.061
+AID01213,Hong Chong Road near The Hong Kong Polytechnic University - Southbound,Kowloon City,South West,1121.0,91.0,49.0,0.538,0.5,0.582,14.0,0.477,0.494,0.462,0.0,0.061
+TDS91055,Yuen Long Highway near Long Fai Road - Westbound,Yuen Long,West,1258.0,27.0,18.0,0.4,0.342,0.481,4.0,0.34,0.346,0.333,0.0,0.06
+AID09153,Fanling Highway near Choi Yuen Estate Choi Lai House - Eastbound,North,South East,1353.0,122.0,66.0,0.514,0.598,0.451,19.0,0.454,0.466,0.443,0.0,0.06
+AID10204,Shenzhen Bay Bridge - Southbound (4),Yuen Long,South East,1179.0,21.0,19.0,0.059,0.077,0.048,1.0,0.0,0.0,0.0,0.0,0.059
+TDSLFR10001,Lung Fu Road near Wong Chu Road - Eastbound,Tuen Mun,South East,1164.0,95.0,47.0,0.579,0.521,0.653,15.0,0.522,0.539,0.505,0.0,0.058
+AID01126,Lion Rock Tunnel Road near Kak Tin Village - Northbound (1),Sha Tin,North East,1363.0,67.0,38.0,0.521,0.596,0.463,4.0,0.464,0.5,0.433,0.0,0.057
+AID09115,Tai Po Road - Sha Tin near Sha Tin MTR Station - Eastbound,Sha Tin,East,956.0,21.0,10.0,0.545,0.522,0.571,1.0,0.489,0.458,0.524,0.0,0.057
+TDS20009,"Tate's Cairn Highway near Hyatt Regency Hong Kong, Sha Tin - Southbound",Sha Tin,South,1421.0,35.0,20.0,0.479,0.472,0.486,5.0,0.423,0.417,0.429,0.0,0.056
+AID03208,West Kowloon Highway near Olympic MTR Station - Southbound,Yau Tsim Mong,South East,788.0,95.0,47.0,0.556,0.534,0.579,9.0,0.5,0.505,0.495,0.0,0.056
+AID01122,Waterloo Road near Warwick Road - Northbound,Kowloon City,North West,1144.0,26.0,14.0,0.5,0.545,0.462,1.0,0.444,0.429,0.462,0.0,0.056
+AID01202,Waterloo Road near Warwick Road - Southbound,Kowloon City,South East,1143.0,20.0,16.0,0.25,0.75,0.15,0.0,0.195,0.19,0.2,0.0,0.055
+AID07218,Lung Cheung Road near Ngau Chi Wan Village Playground - Eastbound,Wong Tai Sin,South East,1130.0,98.0,48.0,0.534,0.548,0.52,14.0,0.48,0.48,0.48,0.0,0.054
+AID07217,Lung Cheung Road near Nan Lian Garden - Eastbound,Wong Tai Sin,South East,1129.0,71.0,41.0,0.468,0.425,0.521,13.0,0.417,0.411,0.423,0.0,0.052
+AID01106,Wong Chuk Hang Road near Hong Kong Academy of Medicine - Eastbound,Southern,South East,1229.0,33.0,27.0,0.213,0.357,0.152,0.0,0.161,0.172,0.152,0.0,0.051
+TDSTPR10004,Tai Po Road - Tai Po Kau near Lai Chi Hang - Southbound,Tai Po,South East,1499.0,34.0,21.0,0.383,0.692,0.265,0.0,0.333,0.344,0.324,0.0,0.05
+TDSSPWR10001,Pok Fu Lam Road near St. Paul's College Primary School - Eastbound,Southern,South East,1221.0,73.0,40.0,0.444,0.313,0.767,24.0,0.395,0.369,0.425,0.0,0.05
+TDSLFR10002,Wong Chu Road near Hoi Wong Road - Eastbound,Tuen Mun,East,1174.0,122.0,67.0,0.5,0.404,0.656,25.0,0.451,0.451,0.451,0.0,0.049
+TDS90004,Tai Po Road Sha Tin near Plaza Ascot - Southbound,Sha Tin,South West,1038.0,41.0,24.0,0.444,0.408,0.488,7.0,0.395,0.378,0.415,0.0,0.049
+AID10101,Kong Sham Western Highway near Fuk Hang Tsuen - Northbound (1),Tuen Mun,North East,1125.0,23.0,19.0,0.129,0.25,0.087,1.0,0.08,0.074,0.087,0.0,0.049
+AID02205,Kwun Tong Bypass near Trade & Exhibition Centre - Southbound,Kwun Tong,South,1196.0,21.0,13.0,0.412,0.538,0.333,1.0,0.364,0.348,0.381,0.0,0.048
+AID05126,Kwai Chung Road near Lai King MTR Station - Nouthbound,Kwai Tsing,North East,1183.0,25.0,18.0,0.333,0.412,0.28,2.0,0.286,0.292,0.28,0.0,0.048
+AID02209,Kwun Tong Bypass near MG Tower - Southbound,Kwun Tong,South East,1193.0,46.0,33.0,0.33,0.314,0.348,4.0,0.283,0.283,0.283,0.0,0.047
+AID09105,Cheung Pei Shan Road near Tsuen Kam Interchange - Eastbound,Tsuen Wan,East,1321.0,20.0,8.0,0.647,0.786,0.55,0.0,0.6,0.6,0.6,0.0,0.047
+AID04201,Island Eastern Corridor near Chai Wan MTR Station - Northbound,Eastern,North East,1236.0,76.0,57.0,0.234,0.262,0.211,6.0,0.188,0.179,0.197,0.0,0.046
+AID08105,North Lantau Highway near Sham Shui Kok Substation - Westbound (2),Tsuen Wan,South West,1316.0,24.0,16.0,0.378,0.538,0.292,1.0,0.333,0.333,0.333,0.0,0.045
+TDS30001,Tsing Long Highway near Ho Pui - Southbound,Yuen Long,South West,1234.0,34.0,12.0,0.698,0.759,0.647,2.0,0.657,0.667,0.647,0.0,0.042
+AID01108,Wong Nai Chung Gap Flyover near Racecourse - Northbound,Wan Chai,North West,775.0,99.0,58.0,0.461,0.576,0.384,4.0,0.419,0.448,0.394,0.0,0.041
+AID01127,Lion Rock Tunnel Road near Kak Tin Village - Northbound (2),Sha Tin,North East,1356.0,55.0,33.0,0.43,0.442,0.418,3.0,0.389,0.396,0.382,0.0,0.041
+AID08121,North Lantau Highway near Tung Chung (N) - Westbound (1),Islands,West,1459.0,35.0,26.0,0.301,0.289,0.314,9.0,0.261,0.265,0.257,0.0,0.041
+AID07129,Lung Cheung Road near Monte Carlton - Westbound,Sham Shui Po,South West,1026.0,30.0,17.0,0.421,0.444,0.4,0.0,0.381,0.364,0.4,0.0,0.04
+AID03121,Tsing Long Highway near Kam Tin Road - Northbound (1),Yuen Long,North West,1103.0,29.0,20.0,0.316,0.667,0.207,1.0,0.276,0.276,0.276,0.0,0.04
+AID07216,Lung Cheung Road near Lung Poon Court Commercial Centre - Eastbound,Wong Tai Sin,South East,1129.0,37.0,25.0,0.351,0.351,0.351,3.0,0.312,0.3,0.324,0.0,0.04
+AID02110,Kwun Tong Bypass near NEO - Northbound,Kwun Tong,North West,1169.0,56.0,43.0,0.283,0.361,0.232,4.0,0.243,0.255,0.232,0.0,0.04
+AID02211,Kwun Tong Bypass near Kwun Tong Ferry - Eastbound,Kwun Tong,South East,1139.0,41.0,29.0,0.264,0.24,0.293,3.0,0.225,0.231,0.22,0.0,0.039
+TDS90067,Yuen Long Highway near Shap Pat Heung Interchange - Eastbound (1),Yuen Long,North East,1214.0,25.0,13.0,0.538,0.519,0.56,2.0,0.5,0.522,0.48,0.0,0.038
+TDS90064,Yuen Long Highway near Lam Hau Tsuen - Eastbound,Yuen Long,South East,1212.0,33.0,17.0,0.5,0.462,0.545,2.0,0.462,0.469,0.455,0.0,0.038
+TDSIEC10004,Gloucestor Road near Stewart Road - Eastbound,Wan Chai,East,1045.0,59.0,43.0,0.318,0.243,0.458,15.0,0.281,0.291,0.271,0.0,0.037
+AID07206,Lung Cheung Road near Monte Carlton - Eastbound,Sham Shui Po,North East,1035.0,23.0,15.0,0.4,0.471,0.348,2.0,0.364,0.381,0.348,0.0,0.036
+AID05109,Chatham Road North near MTR Ho Man Tin Station - Westbound,Kowloon City,South West,1137.0,182.0,87.0,0.55,0.498,0.615,31.0,0.514,0.529,0.5,0.0,0.036
+AID04213,Island Eastern Corridor near Quarry Bay Park Phase 1 - Westbound (2),Eastern,North West,913.0,58.0,37.0,0.404,0.581,0.31,3.0,0.368,0.375,0.362,0.0,0.036
+AID04102,Connaught Road West Flyover near Western Harbour Centre - Eastbound,Central & Western,North East,839.0,21.0,16.0,0.231,0.6,0.143,2.0,0.195,0.2,0.19,0.0,0.036
+AID01111,Hong Chong Road near The Hong Kong Polytechnic University - Northbound (1),Kowloon City,North East,1110.0,21.0,17.0,0.182,0.25,0.143,2.0,0.146,0.15,0.143,0.0,0.035
+AID09205,Cheung Pei Shan Road near Tsuen Kam Interchange - Westbound,Tsuen Wan,West,1284.0,71.0,39.0,0.432,0.416,0.451,5.0,0.397,0.4,0.394,0.0,0.035
+AID10209,Kong Sham Western Highway near Helipad - Southbound,Yuen Long,South East,1075.0,42.0,30.0,0.265,0.268,0.262,2.0,0.23,0.222,0.238,0.0,0.035
+AID08203,North Lantau Highway near Tung Chung (N) - Eastbound (3),Islands,East,1476.0,114.0,67.0,0.375,0.314,0.465,15.0,0.339,0.356,0.325,0.0,0.035
+TDS90048,Tuen Mun Road near San Hui Market - Northbound,Tuen Mun,North,1174.0,58.0,38.0,0.416,0.388,0.448,6.0,0.381,0.426,0.345,0.0,0.035
+TDS91063,San Tin Highway near Chun Shin Road - Southbound,Yuen Long,South,1255.0,24.0,14.0,0.435,0.455,0.417,0.0,0.4,0.385,0.417,0.0,0.035
+TDSTPR10010,Tai Po Road - Tai Po Kau near Dragon Fountain - Southbound,Tai Po,South,1517.0,55.0,27.0,0.383,0.462,0.327,3.0,0.349,0.352,0.345,0.0,0.034
+AID01119,Waterloo Road near Durham Road - Northbound,Kowloon City,North,1140.0,87.0,55.0,0.364,0.533,0.276,1.0,0.329,0.337,0.322,0.0,0.034
+AID10208,Kong Sham Western Highway near Ngau Hom Shek E&M Plant Room - Southbound,Yuen Long,South East,1208.0,47.0,32.0,0.289,0.379,0.234,4.0,0.255,0.255,0.255,0.0,0.034
+AID04217,Island Eastern Corridor near Hyatt Centric - Westbound,Eastern,West,909.0,62.0,43.0,0.342,0.364,0.323,6.0,0.309,0.311,0.306,0.0,0.033
+TDS10012,Lion Rock Tunnel Road near World-wide Gardens - Southbound,Sha Tin,South West,1421.0,47.0,31.0,0.31,0.351,0.277,3.0,0.277,0.277,0.277,0.0,0.033
+AID05132,Tsuen Wan Road near Tsuen Wan Sports Centre - Northbound,Tsuen Wan,North West,1319.0,46.0,36.0,0.25,0.444,0.174,2.0,0.217,0.217,0.217,0.0,0.033
+AID07116,Lung Cheung Road near Kam Hon House Choi Hung Estate Substation - Westbound,Wong Tai Sin,North West,1131.0,33.0,24.0,0.289,0.256,0.333,2.0,0.257,0.243,0.273,0.0,0.032
+AID05224,Gascoigne Road near Methodist College - Eastbound,Yau Tsim Mong,South East,945.0,128.0,73.0,0.458,0.402,0.531,15.0,0.426,0.438,0.414,0.0,0.032
+AID02210,Kwun Tong Bypass near Kowloon Flour Mills - Southbound,Kwun Tong,South East,1172.0,50.0,31.0,0.372,0.333,0.42,5.0,0.34,0.34,0.34,0.0,0.032
+TDS91048,Yuen Long Highway near Lam Hau Tsuen - Westbound,Yuen Long,West,1254.0,33.0,23.0,0.338,0.316,0.364,2.0,0.308,0.312,0.303,0.0,0.03
+TDS91037,Tuen Mun Road near Fung Tei Light Rail Stop - Southbound,Tuen Mun,South,1174.0,45.0,30.0,0.367,0.34,0.4,3.0,0.337,0.341,0.333,0.0,0.03
+AID08108,North Lantau Highway near HK Police Vehicle Pound - Westbound,Tsuen Wan,South West,1322.0,40.0,28.0,0.333,0.5,0.25,4.0,0.304,0.308,0.3,0.0,0.03
+AID10118,Shenzhen Bay Bridge - Northbound (5),Yuen Long,North West,1224.0,20.0,15.0,0.129,0.182,0.1,0.0,0.1,0.1,0.1,0.0,0.029
+AID05202,Tsuen Wan Road near Hoi Shing Garden - Southbound,Tsuen Wan,South East,1318.0,25.0,20.0,0.229,0.4,0.16,2.0,0.2,0.2,0.2,0.0,0.029
+AID10106,Kong Sham Western Highway near Mai Yuan Wei Lu - Northbound,Tuen Mun,North West,1136.0,35.0,30.0,0.178,0.4,0.114,1.0,0.149,0.156,0.143,0.0,0.029
+AID03109,West Kowloon Highway near Olympic MTR Station - Northbound (2),Yau Tsim Mong,North West,1006.0,59.0,31.0,0.515,0.658,0.424,0.0,0.487,0.5,0.475,0.0,0.029
+AID01116,Princess Margaret Road near St. John Ambulance Brigade Kowloon Depot - Northbound,Kowloon City,North West,904.0,25.0,14.0,0.419,0.5,0.36,0.0,0.391,0.429,0.36,0.0,0.027
+AID10201,Shenzhen Bay Bridge - Southbound (1),Yuen Long,South East,915.0,24.0,15.0,0.267,0.286,0.25,1.0,0.24,0.231,0.25,0.0,0.027
+AID08116,North Lantau Highway near Tai Ho Wan - Westbound (5),Islands,South West,1521.0,41.0,32.0,0.254,0.3,0.22,6.0,0.228,0.237,0.22,0.0,0.026
+AID08102,North Lantau Highway near Yan O Wan - Westbound (2),Tsuen Wan,South West,1298.0,30.0,17.0,0.392,0.476,0.333,1.0,0.367,0.367,0.367,0.0,0.025
+TDSTPR20005,Tai Po Road - Tai Po Kau near Japanese International School - Northbound,Tai Po,North West,1566.0,182.0,74.0,0.616,0.519,0.758,33.0,0.591,0.594,0.588,0.0,0.025
+TDSPERE20001,Prince Edward Road East near Regal Oriental Hotel - Southbound,Kowloon City,South West,1190.0,100.0,46.0,0.57,0.508,0.65,12.0,0.545,0.551,0.54,0.0,0.025
+AID08117,North Lantau Highway near Ying Tung Estate - Westbound (1),Islands,South West,1506.0,40.0,32.0,0.23,0.333,0.175,4.0,0.205,0.211,0.2,0.0,0.024
+TDS10008,Sha Tin Road near Pok Hong Estate - Southbound,Sha Tin,West,1421.0,58.0,38.0,0.33,0.333,0.328,7.0,0.306,0.321,0.293,0.0,0.024
+TDS90063,Yuen Long Highway near Tong Yan San Tsuen Interchange - Eastbound,Yuen Long,East,1251.0,23.0,12.0,0.478,0.478,0.478,0.0,0.455,0.476,0.435,0.0,0.024
+AID08109,North Lantau Highway near Siu Ho Wan Sewage Treatment Works - Westbound,Islands,South West,1517.0,68.0,42.0,0.411,0.564,0.324,9.0,0.388,0.394,0.382,0.0,0.023
+AID03207,West Kowloon Highway near Olympian City Promenade Park - Southbound,Yau Tsim Mong,South East,750.0,90.0,44.0,0.545,0.526,0.567,8.0,0.523,0.535,0.511,0.0,0.023
+AID05206,Tsuen Wan Road near Wing Kei Road 5-A-Side Soccer Pitch - Southbound (2),Kwai Tsing,South East,913.0,72.0,48.0,0.36,0.513,0.278,3.0,0.338,0.343,0.333,0.0,0.022
+AID04106,Island Eastern Corridor near Provident Centre - Eastbound,Eastern,North East,909.0,37.0,27.0,0.282,0.294,0.27,2.0,0.26,0.25,0.27,0.0,0.022
+AID07225,Kwun Tong Road near Hong Ning Road - Eastbound,Kwun Tong,South East,1173.0,43.0,31.0,0.3,0.529,0.209,1.0,0.279,0.279,0.279,0.0,0.021
+AID05203,Tsuen Wan Road near Tsuen Wan West MTR Station - Southbound,Tsuen Wan,South East,1323.0,36.0,21.0,0.41,0.381,0.444,3.0,0.39,0.366,0.417,0.0,0.021
+AID07210,Lung Cheung Road Lookout - Eastbound,Kowloon City,North East,1121.0,60.0,32.0,0.483,0.483,0.483,3.0,0.463,0.459,0.467,0.0,0.021
+AID07115,Lung Cheung Road near Ping Shek Estate - Westbound,Kwun Tong,North West,1182.0,64.0,45.0,0.299,0.372,0.25,1.0,0.279,0.277,0.281,0.0,0.02
+AID07128,Lung Cheung Road near Ching Cheung Road - Westbound,Sham Shui Po,North West,1040.0,64.0,37.0,0.451,0.605,0.359,1.0,0.432,0.443,0.422,0.0,0.019
+AID05204,Tsuen Wan Road near Tsuen Wan Sports Centre - Sorthbound,Tsuen Wan,South East,1322.0,90.0,60.0,0.348,0.415,0.3,9.0,0.33,0.326,0.333,0.0,0.019
+TDSTPR20008,Tai Po Road - Tai Po Kau near Dragon Fountain - Northbound,Tai Po,North,1288.0,84.0,24.0,0.531,0.472,0.607,7.0,0.513,0.556,0.476,0.0,0.018
+AID02213,Kwun Tong Bypass near Manulife Financial Centre - Eastbound,Kwun Tong,North East,1177.0,26.0,20.0,0.244,0.333,0.192,0.0,0.226,0.222,0.231,0.0,0.017
+TDSLFR10003,Wong Chu Road near Tuen Mun Heung Sze Wui Road - Eastbound,Tuen Mun,East,1137.0,54.0,36.0,0.34,0.269,0.463,7.0,0.324,0.316,0.333,0.0,0.016
+AID08208,North Lantau Highway near Tai Ho Wan - Eastbound (1),Islands,North East,1494.0,35.0,27.0,0.255,0.35,0.2,4.0,0.239,0.25,0.229,0.0,0.016
+AID03209,West Kowloon Highway near Hoi Fai Road Promenade - Southbound,Yau Tsim Mong,South East,750.0,79.0,36.0,0.554,0.5,0.62,8.0,0.538,0.545,0.532,0.0,0.015
+TDS91070,San Tin Highway near Man Tin Cheung Park - Southbound,Yuen Long,West,1247.0,27.0,21.0,0.233,0.312,0.185,0.0,0.218,0.214,0.222,0.0,0.014
+AID05207,Tsuen Wan Road near Kwai Chung Park - Southbound,Kwai Tsing,South East,1161.0,32.0,25.0,0.233,0.455,0.156,0.0,0.219,0.219,0.219,0.0,0.014
+AID01204,Waterloo Road near Kowloon East Barracks - Southbound,Kowloon City,South,1138.0,52.0,35.0,0.33,0.356,0.308,2.0,0.317,0.327,0.308,0.0,0.013
+TDS91061,San Tin Highway near Kam Pok Road East - Southbound,Yuen Long,South,1252.0,25.0,17.0,0.327,0.333,0.32,1.0,0.314,0.308,0.32,0.0,0.013
+TDS91059,San Tin Highway near Mo Fan Heung - Southbound,Yuen Long,South,1245.0,64.0,25.0,0.622,0.673,0.578,4.0,0.609,0.609,0.609,0.0,0.012
+AID07213,Lung Cheung Road near Meridain Hill - Eastbound,Wong Tai Sin,South East,1129.0,24.0,19.0,0.208,0.208,0.208,2.0,0.196,0.185,0.208,0.0,0.012
+AID09114,Shing Mun Tunnel Road near Hong Kong Heritage Museum - Eastbound,Sha Tin,North East,1194.0,20.0,10.0,0.488,0.476,0.5,0.0,0.476,0.455,0.5,0.0,0.012
+AID08101,North Lantau Highway near Yan O Wan - Westbound (1),Tsuen Wan,South West,1067.0,39.0,29.0,0.275,0.583,0.179,0.0,0.263,0.27,0.256,0.0,0.011
+TDS91040,Yuen Long Highway near Kong Sham Western Highway - Westbound (1),Tuen Mun,West,1174.0,108.0,50.0,0.53,0.468,0.611,9.0,0.521,0.514,0.528,0.0,0.01
+TDSTKR10004,Ting Kok Road near Ting Hing Road - Eastbound,Tai Po,East,1537.0,74.0,35.0,0.476,0.479,0.473,3.0,0.468,0.45,0.486,0.0,0.009
+AID07130,Ching Cheung Road near Caritas Medical Centre - Westbound,Sham Shui Po,South West,1051.0,41.0,24.0,0.395,0.429,0.366,0.0,0.386,0.362,0.415,0.0,0.008
+AID08120,North Lantau Highway near Caribbean Coast Phase 3 - Westbound,Islands,South West,1516.0,29.0,13.0,0.56,0.667,0.483,2.0,0.552,0.552,0.552,0.0,0.008
+TDS10007,Sha Tin Road near Sha Tin Tau - Southbound,Sha Tin,South West,1204.0,26.0,16.0,0.321,0.3,0.346,3.0,0.314,0.32,0.308,0.0,0.008
+TDSIEC10003,Gloucestor Road near Gloucester Road Garden - Eastbound,Wan Chai,East,1045.0,77.0,51.0,0.366,0.287,0.506,15.0,0.359,0.382,0.338,0.0,0.008
+AID07118,Lung Cheung Road near Po Kong Village Road - Westbound,Wong Tai Sin,West,1136.0,78.0,42.0,0.471,0.468,0.474,4.0,0.465,0.468,0.462,0.0,0.007
+AID02208,Kwun Tong Bypass near Kowloon Godown - Southbound,Kwun Tong,South East,1195.0,68.0,42.0,0.377,0.426,0.338,2.0,0.37,0.373,0.368,0.0,0.007
+AID03210,West Kowloon Highway near Olympic Plaza - Southbound,Yau Tsim Mong,South East,750.0,76.0,33.0,0.571,0.625,0.526,4.0,0.566,0.566,0.566,0.0,0.006
+AID04204,Island Eastern Corridor near Heng Fa Chuen - Northbound (1),Eastern,South West,1244.0,47.0,32.0,0.328,0.714,0.213,0.0,0.323,0.326,0.319,0.0,0.005
+AID01211,Princess Margaret Road near Oi Man Estate - Southbound(2),Kowloon City,South East,1133.0,79.0,45.0,0.435,0.471,0.405,8.0,0.43,0.43,0.43,0.0,0.005
+AID09113,Shing Mun Tunnel Road near Chung Ling Road - Eastbound,Sha Tin,South East,1276.0,60.0,36.0,0.374,0.426,0.333,3.0,0.37,0.373,0.367,0.0,0.004
+AID05127,Kwai Chung Road near Lai King Estate - Northbound,Kwai Tsing,North East,1167.0,55.0,37.0,0.34,0.41,0.291,2.0,0.336,0.346,0.327,0.0,0.004
+AID07113,Kwun Tong Road near Kowloon Bay St. John the Baptist Catholic Primary School - Westbound,Kwun Tong,North West,1185.0,55.0,48.0,0.135,0.263,0.091,2.0,0.132,0.137,0.127,0.0,0.003
+AID10120,Shenzhen Bay Bridge - Northbound (7),Yuen Long,North East,1231.0,44.0,22.0,0.481,0.543,0.432,1.0,0.478,0.458,0.5,0.0,0.003
+TDS91058,San Tin Highway near Sha Po Tsuen - Southbound,Yuen Long,South West,1204.0,57.0,22.0,0.61,0.59,0.632,2.0,0.609,0.603,0.614,0.0,0.001
+TDS91035,Tuen Mun Road near San Hui Playground - Southbound,Tuen Mun,South,1174.0,67.0,48.0,0.289,0.25,0.343,5.0,0.288,0.292,0.284,0.0,0.001
+TDSCPRLT10001,Castle Peak Rd-Lam Tei near Lam Tei Interchange - Northbound,Tuen Mun,North East,1174.0,21.0,9.0,0.615,0.667,0.571,0.0,0.615,0.667,0.571,0.0,0.0
+TDSTPR10011,Tai Po Road - Ma Liu Shui near Tai Po Mei - Southbound,Sha Tin,East,1311.0,20.0,18.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+AID09112,Shing Mun Tunnel Road near Mei Tin Road - Eastbound,Sha Tin,South East,1284.0,106.0,60.0,0.429,0.581,0.34,5.0,0.429,0.444,0.415,0.0,-0.001
+AID03202,Tsing Kwai Highway near China Resources Int'l Logistics Centre - Southbound,Kwai Tsing,South East,918.0,36.0,29.0,0.196,0.333,0.139,0.0,0.197,0.2,0.194,0.0,-0.001
+AID10207,Shenzhen Bay Bridge - Southbound (7),Yuen Long,South East,1121.0,56.0,33.0,0.224,0.235,0.214,5.0,0.226,0.22,0.232,0.0,-0.002
+AID07214,Lung Cheung Road near Temple Mall North - Eastbound,Wong Tai Sin,South East,1133.0,54.0,37.0,0.312,0.357,0.278,2.0,0.315,0.315,0.315,0.0,-0.002
+AID07133,Ching Cheung Road near Lai Chi Kok Park Sports Centre - Westbound,Sham Shui Po,North West,1054.0,52.0,36.0,0.301,0.524,0.212,1.0,0.305,0.302,0.308,0.0,-0.003
+AID07124,Lung Cheung Road Lookout - Westbound,Sham Shui Po,West,1053.0,31.0,20.0,0.367,0.5,0.29,0.0,0.373,0.393,0.355,0.0,-0.006
+TDSTKR10001,Ting Kok Road near Fortune Garden - Eastbound,Tai Po,East,1564.0,63.0,19.0,0.694,0.705,0.683,2.0,0.699,0.717,0.683,0.0,-0.006
+TDS91056,Yuen Long Highway near Tsing Long Highway - Westbound (1),Yuen Long,West,1254.0,29.0,18.0,0.379,0.379,0.379,0.0,0.386,0.393,0.379,0.0,-0.007
+AID10218,Kong Sham Western Highway near Fuk Hang Tsuen - Southbound,Tuen Mun,North East,869.0,34.0,21.0,0.254,0.276,0.235,1.0,0.261,0.257,0.265,0.0,-0.007
+AID09255,Fanling Highway near Entrance from So Kwun Po Road - Westbound,North,North West,1292.0,28.0,18.0,0.326,0.467,0.25,2.0,0.333,0.346,0.321,0.0,-0.008
+AID03206,West Kowloon Highway near Tai Kok Tsui Substation - Southbound,Sham Shui Po,South East,826.0,82.0,43.0,0.474,0.514,0.439,4.0,0.481,0.488,0.476,0.0,-0.008
+TDS91042,Yuen Long Highway near Kong Sham Western Highway - Westbound (3),Tuen Mun,South West,1170.0,33.0,11.0,0.639,0.59,0.697,1.0,0.647,0.629,0.667,0.0,-0.008
+AID01209,Princess Margaret Road near Yu Chun Keung Memorial College - Southbound,Kowloon City,South West,1088.0,32.0,23.0,0.292,0.438,0.219,2.0,0.3,0.321,0.281,0.0,-0.008
+AID07119,Lung Cheung Road near Lung On House Lower Wong Tai Sin (II) Estate - Westbound,Wong Tai Sin,West,1111.0,63.0,41.0,0.319,0.339,0.302,3.0,0.328,0.323,0.333,0.0,-0.009
+TDS90025,Tuen Mun Road near Sham Tseng - Westbound (1),Tsuen Wan,North West,1372.0,24.0,7.0,0.744,0.842,0.667,0.0,0.756,0.81,0.708,0.0,-0.011
+TDSTPR20006,Tai Po Road - Tai Po Kau near Po Leung Kuk Tin Ka Ping Millennium Primary School - Northbound,Tai Po,North West,1500.0,76.0,53.0,0.171,0.188,0.158,2.0,0.183,0.197,0.171,0.0,-0.012
+AID03108,West Kowloon Highway near Olympic MTR Station - Northbound (1),Yau Tsim Mong,North West,977.0,44.0,28.0,0.364,0.424,0.318,1.0,0.376,0.39,0.364,0.0,-0.013
+AID04222,Island Eastern Corridor near EHC - Westbound,Eastern,North West,866.0,20.0,15.0,0.133,0.2,0.1,0.0,0.146,0.143,0.15,0.0,-0.013
+AID01222,Aberdeen Praya Road near Ocean Court - Westbound,Southern,South West,897.0,133.0,76.0,0.421,0.556,0.338,8.0,0.434,0.477,0.398,0.0,-0.014
+TDSIEC10002,Harcourt Road near The Hong Kong Academy for Performing Arts - Eastbound,Wan Chai,East,1045.0,34.0,22.0,0.333,0.268,0.441,3.0,0.348,0.343,0.353,0.0,-0.014
+AID01110,Canal Road Flyover near Wan Chai Fire Station - Northbound,Wan Chai,North West,987.0,95.0,51.0,0.444,0.5,0.4,6.0,0.459,0.477,0.442,0.0,-0.015
+TDS10013,Lion Rock Tunnel Road near Union Hospital - Southbound,Sha Tin,South West,1267.0,42.0,34.0,0.156,0.171,0.143,0.0,0.171,0.175,0.167,0.0,-0.015
+AID05223,West Kowloon Corridor near Prosperous Garden - Southbound,Yau Tsim Mong,South East,945.0,179.0,85.0,0.514,0.426,0.648,29.0,0.529,0.559,0.503,0.0,-0.015
+AID07211,Lung Cheung Road near Elizabethan Court - Eastbound,Kowloon City,North East,1136.0,103.0,48.0,0.489,0.556,0.437,3.0,0.505,0.505,0.505,0.0,-0.016
+AID07101,Wan Po Road near Pung Loi Road - Westbound,Sai Kung,North West,1546.0,130.0,77.0,0.379,0.513,0.3,7.0,0.395,0.407,0.385,0.0,-0.017
+AID04119,Island Eastern Corridor near HKIVE (Chai Wan) - Southbound,Eastern,South West,1241.0,63.0,46.0,0.241,0.289,0.206,5.0,0.258,0.262,0.254,0.0,-0.017
+AID10212,Kong Sham Western Highway near Ha Tsuen Road - Southbound,Yuen Long,South East,1220.0,25.0,21.0,0.098,0.125,0.08,2.0,0.115,0.111,0.12,0.0,-0.018
+AID10206,Shenzhen Bay Bridge - Southbound (6),Yuen Long,South East,1191.0,33.0,23.0,0.179,0.217,0.152,3.0,0.197,0.214,0.182,0.0,-0.018
+TDSCPRLT10002,Castle Peak Rd-Lam Tei near Miu Fat Buddhist Monastery - Northbound,Tuen Mun,North East,1084.0,40.0,18.0,0.429,0.409,0.45,2.0,0.447,0.472,0.425,0.0,-0.019
+AID08221,North Lantau Highway near Ta Pang Po - Eastbound,Tsuen Wan,East,1305.0,62.0,37.0,0.374,0.586,0.274,3.0,0.393,0.4,0.387,0.0,-0.02
+TDSIEC20001,Gloucestor Road near Fleming Road - Westbound,Wan Chai,West,1040.0,82.0,39.0,0.535,0.476,0.61,8.0,0.555,0.589,0.524,0.0,-0.02
+AID10105,Kong Sham Western Highway Tsing Yick Road - Northbound,Tuen Mun,North West,1129.0,35.0,32.0,0.039,0.062,0.029,1.0,0.062,0.069,0.057,0.0,-0.023
+AID08217,North Lantau Highway near Refuse Transfer Station - Eastbound,Tsuen Wan,North East,1087.0,48.0,29.0,0.371,0.591,0.271,4.0,0.396,0.396,0.396,0.0,-0.024
+AID01206,Waterloo Road near Kowloon Tong Club - Southbound,Kowloon City,South,1143.0,47.0,28.0,0.384,0.365,0.404,3.0,0.409,0.413,0.404,0.0,-0.025
+AID10202,Shenzhen Bay Bridge - Southbound (2),Yuen Long,South East,1201.0,48.0,27.0,0.329,0.419,0.271,2.0,0.354,0.354,0.354,0.0,-0.025
+AID03107,West Kowloon Highway near Olympic Plaza - Northbound,Yau Tsim Mong,North West,1006.0,71.0,48.0,0.311,0.5,0.225,3.0,0.336,0.348,0.324,0.0,-0.025
+TDSTPR10007,Tai Po Road - Tai Po Kau near Japanese International School - Southbound,Tai Po,South East,1505.0,32.0,26.0,0.032,0.032,0.031,0.0,0.057,0.053,0.062,0.0,-0.025
+AID07111,Kwun Tong Road near Yan Wing Mansion - Westbound,Kwun Tong,North,1176.0,27.0,19.0,0.27,0.5,0.185,2.0,0.296,0.296,0.296,0.0,-0.026
+TDS30002,Tsing Long Highway near Pat Heung Depot - Southbound,Yuen Long,South,1247.0,26.0,12.0,0.492,0.41,0.615,3.0,0.519,0.5,0.538,0.0,-0.026
+AID07125,Lung Cheung Road Beacon Heights - Westbound (1),Sham Shui Po,South West,1060.0,74.0,42.0,0.422,0.5,0.365,2.0,0.451,0.471,0.432,0.0,-0.029
+AID01109,Canal Road Flyover near Cricket Club - Northbound,Wan Chai,North East,987.0,126.0,52.0,0.587,0.571,0.603,6.0,0.617,0.649,0.587,0.0,-0.03
+TDS10009,Sha Tin Road near Shui Chuen O Estate - Southbound,Sha Tin,West,1026.0,22.0,12.0,0.326,0.333,0.318,0.0,0.356,0.348,0.364,0.0,-0.03
+AID07110,Kwun Tong Road near Lai Yip Street - Westbound,Kwun Tong,North West,1196.0,49.0,29.0,0.378,0.56,0.286,5.0,0.409,0.432,0.388,0.0,-0.03
+AID07117,Lung Cheung Road near Diamond Hill MTR Station,Wong Tai Sin,North West,1131.0,49.0,27.0,0.404,0.367,0.449,1.0,0.436,0.423,0.449,0.0,-0.032
+AID07131,Ching Cheung Road near Dragon lndustrial Building - Westbound,Sham Shui Po,North East,1038.0,61.0,32.0,0.447,0.548,0.377,0.0,0.479,0.483,0.475,0.0,-0.033
+AID07126,Lung Cheung Road Beacon Heights - Westbound (2),Sham Shui Po,West,1052.0,30.0,21.0,0.271,0.276,0.267,1.0,0.305,0.31,0.3,0.0,-0.034
+AID05226,Gascoigne Road near Gun Club Hill Barracks - Eastbound,Yau Tsim Mong,South East,998.0,93.0,54.0,0.371,0.388,0.355,8.0,0.409,0.434,0.387,0.0,-0.038
+AID05111,Gascoigne Road near Diocesan Girls' School - Westbound,Yau Tsim Mong,North West,853.0,124.0,88.0,0.237,0.274,0.21,5.0,0.277,0.299,0.258,0.0,-0.04
+TDS91038,Tuen Mun Road near Siu Hong MTR Station - Souththbound,Tuen Mun,South,918.0,48.0,24.0,0.42,0.352,0.521,3.0,0.46,0.442,0.479,0.0,-0.04
+AID10115,Shenzhen Bay Bridge - Northbound (2),Yuen Long,North West,1216.0,24.0,17.0,0.171,0.273,0.125,0.0,0.213,0.217,0.208,0.0,-0.041
+AID01132,Sha Tin Road near Prince of Wales Hospital - Northbound,Sha Tin,North East,1358.0,33.0,25.0,0.143,0.333,0.091,2.0,0.185,0.188,0.182,0.0,-0.042
+TDS90062,Yuen Long Highway near Tong Yan San Tsuen Road - Eastbound,Yuen Long,East,1248.0,25.0,11.0,0.553,0.591,0.52,0.0,0.596,0.636,0.56,0.0,-0.043
+AID10114,Shenzhen Bay Bridge - Northbound (1),Yuen Long,North West,1213.0,42.0,30.0,0.222,0.333,0.167,1.0,0.265,0.268,0.262,0.0,-0.043
+TDSLTR20004,Long Tin Road near Tong Yan San Tsuen Interchange - Northbound,Yuen Long,North,1231.0,22.0,10.0,0.457,0.615,0.364,1.0,0.5,0.556,0.455,0.0,-0.043
+AID08115,North Lantau Highway near Tai Ho Wan - Westbound (4),Islands,South West,1517.0,40.0,31.0,0.19,0.261,0.15,4.0,0.234,0.243,0.225,0.0,-0.043
+AID05131,Tsuen Wan Road near Tsuen Wan Driving Test Centre - Northbound,Tsuen Wan,North West,1323.0,21.0,20.0,0.0,0.0,0.0,0.0,0.047,0.045,0.048,0.0,-0.047
+AID08219,North Lantau Highway near Tung Yip Hang - Eastbound (2),Tsuen Wan,North East,1303.0,34.0,18.0,0.423,0.611,0.324,2.0,0.471,0.471,0.471,0.0,-0.048
+AID10213,Kong Sham Western Highway near San Sang San Tsuen - Southbound,Yuen Long,South West,1216.0,29.0,24.0,0.133,0.188,0.103,2.0,0.182,0.192,0.172,0.0,-0.048
+TDS90005,Tai Po Road - Sha Tin near Hong Kong Jockey Club Shatin Staff Quarters - Southbound,Sha Tin,South,1418.0,64.0,41.0,0.295,0.31,0.281,6.0,0.344,0.344,0.344,0.0,-0.049
+AID01128,Lion Rock Tunnel Road near Fung Shing Court - Northbound,Sha Tin,North East,1351.0,67.0,40.0,0.336,0.45,0.269,2.0,0.385,0.382,0.388,0.0,-0.049
+TDS91014,Tuen Mun Road near Sham Tseng - Eastbound (6),Tsuen Wan,East,1373.0,38.0,26.0,0.27,0.278,0.263,2.0,0.32,0.324,0.316,0.0,-0.05
+AID02126,Tate's Cairn Highway near Marine Police Station - Northbound,Sha Tin,North West,1100.0,74.0,51.0,0.26,0.5,0.176,3.0,0.311,0.311,0.311,0.0,-0.051
+AID07221,Kwun Tong Road near Lower Ngau Tau Kok Estate - Eastbound,Kwun Tong,South,1126.0,31.0,19.0,0.308,0.381,0.258,1.0,0.361,0.367,0.355,0.0,-0.053
+AID01115,Princess Margaret Road near Yu Chun Keung Memorial College - Northbound,Kowloon City,North East,1135.0,29.0,25.0,0.103,0.2,0.069,0.0,0.16,0.19,0.138,0.0,-0.057
+TDSTPR10002,Tai Po Road - Tai Po Kau near Tai Po Kau Fresh Water Pumping Station - Souhtbound,Tai Po,South East,1531.0,29.0,23.0,0.05,0.091,0.034,1.0,0.109,0.115,0.103,0.0,-0.059
+AID07127,Lung Cheung Road Tai Woh Ping - Westbound,Sham Shui Po,South West,1060.0,31.0,19.0,0.321,0.36,0.29,3.0,0.381,0.375,0.387,0.0,-0.06
+TDSTPR10009,Tai Po Road - Tai Po Kau near Cheung Shue Tan Road - Southbound,Tai Po,South,1483.0,38.0,27.0,0.118,0.133,0.105,0.0,0.177,0.171,0.184,0.0,-0.06
+TDSTPR10006,Tai Po Road - Tai Po Kau near Tai Po Kau Park - Southbound,Tai Po,North East,1541.0,32.0,28.0,0.0,0.0,0.0,0.0,0.062,0.061,0.062,0.0,-0.062
+AID09101,Tuen Mun Road near Tsuen Wan Road - Eastbound,Tsuen Wan,North East,1285.0,81.0,54.0,0.278,0.556,0.185,5.0,0.34,0.346,0.333,0.0,-0.062
+AID04211,Island Eastern Corridor near Taikoo Shing - Westbound (2),Eastern,West,1223.0,67.0,48.0,0.193,0.5,0.119,2.0,0.258,0.262,0.254,0.0,-0.065
+AID07106,Tseung Kwan O Road near Junk Bay Road Substation - Westbound,Kwun Tong,South West,1190.0,203.0,115.0,0.35,0.553,0.256,6.0,0.415,0.421,0.409,0.0,-0.065
+AID09120,Tai Po Road near Sha Tin Racecourse - Northbound (2),Sha Tin,North East,1038.0,36.0,25.0,0.213,0.455,0.139,3.0,0.278,0.278,0.278,0.0,-0.065
+AID07208,Lung Cheung Road near Block 15 Beacon Heights Phase 2 - Eastbound,Sham Shui Po,East,1056.0,28.0,15.0,0.407,0.423,0.393,1.0,0.473,0.481,0.464,0.0,-0.065
+AID03110,West Kowloon Highway near Tai Kok Tsui Substation - Northbound,Sham Shui Po,North West,824.0,37.0,30.0,0.125,0.273,0.081,0.0,0.192,0.194,0.189,0.0,-0.067
+AID08206,North Lantau Highway near Ying Tung Estate - Eastbound (1),Islands,North East,1522.0,30.0,22.0,0.204,0.263,0.167,4.0,0.271,0.276,0.267,0.0,-0.067
+AID05219,West Kowloon Corridor near Sycamore Playground -Southbound,Yau Tsim Mong,South East,950.0,121.0,68.0,0.339,0.5,0.256,1.0,0.407,0.427,0.388,0.0,-0.068
+AID08220,North Lantau Highway near Tung Yip Hang - Eastbound (3),Tsuen Wan,North East,1320.0,28.0,15.0,0.375,0.45,0.321,0.0,0.444,0.462,0.429,0.0,-0.069
+AID05225,Gascoigne Road near Diocesan Girls' School - Eastbound,Yau Tsim Mong,South East,932.0,48.0,25.0,0.384,0.312,0.5,4.0,0.457,0.477,0.438,0.0,-0.073
+AID10102,Kong Sham Western Highway near Fuk Hang Tsuen - Northbound (2),Tuen Mun,South West,1129.0,35.0,25.0,0.196,0.312,0.143,0.0,0.269,0.281,0.257,0.0,-0.073
+AID07228,Tseung Kwan O Road near Tsui Ping (South) Estate - Eastbound,Kwun Tong,North East,1180.0,22.0,13.0,0.316,0.375,0.273,2.0,0.391,0.375,0.409,0.0,-0.076
+AID08212,North Lantau Highway near Tai Ho Wan - Eastbound (5),Islands,North East,1520.0,20.0,17.0,0.069,0.111,0.05,1.0,0.146,0.143,0.15,0.0,-0.077
+TDSTPR20009,Tai Po Road - Tai Po Kau near Tai Po Mei - Northbound,Tai Po,North,1495.0,24.0,16.0,0.1,0.125,0.083,0.0,0.178,0.19,0.167,0.0,-0.078
+AID10111,Kong Sham Western Highway near San Wai Sewage Treatment Plant - Northbound,Yuen Long,North West,1200.0,25.0,18.0,0.121,0.25,0.08,0.0,0.2,0.2,0.2,0.0,-0.079
+AID08214,North Lantau Highway near MTR Siu Ho Wan Depot - Eastbound (2),Islands,North East,1507.0,23.0,18.0,0.146,0.167,0.13,2.0,0.227,0.238,0.217,0.0,-0.081
+AID01212,Princess Margaret Road near King's Park -Southbound,Kowloon City,South East,907.0,54.0,34.0,0.267,0.333,0.222,1.0,0.349,0.345,0.352,0.0,-0.082
+AID05129,Tsuen Wan Road near Wing Kin Industrial Building - Nouthbound,Tsuen Wan,North West,1331.0,50.0,35.0,0.209,0.25,0.18,1.0,0.291,0.283,0.3,0.0,-0.082
+AID04107,Island Eastern Corridor near North Point Ferry Pier Eastbound,Eastern,North East,909.0,45.0,34.0,0.159,0.278,0.111,0.0,0.242,0.239,0.244,0.0,-0.083
+TDS90052,Tuen Mun Road near Siu Hong MTR Station - Northbound (1),Tuen Mun,North,1156.0,92.0,58.0,0.263,0.277,0.25,0.0,0.346,0.344,0.348,0.0,-0.083
+AID01107,Aberdeen Tunnel near Wong Chuk Hang Hospital - Eastbound,Southern,North East,1216.0,156.0,94.0,0.322,0.5,0.237,3.0,0.407,0.432,0.385,0.0,-0.085
+AID07109,Kwun Tong Road near The Grande Building - Westbound,Kwun Tong,North West,1152.0,25.0,23.0,0.0,0.0,0.0,0.0,0.089,0.1,0.08,0.0,-0.089
+AID05218,West Kowloon Corridor near Tung Chau Street Park - Southbound,Sham Shui Po,South East,1051.0,24.0,16.0,0.267,0.286,0.25,2.0,0.356,0.381,0.333,0.0,-0.089
+TDSTPR10008,Tai Po Road - Tai Po Kau near Po Leung Kuk Tin Ka Ping Millennium Primary School - Southbound,Tai Po,South,1528.0,22.0,12.0,0.171,0.231,0.136,0.0,0.261,0.25,0.273,0.0,-0.089
+AID07224,Kwun Tong Road near Kwun Tong Road Rest Garden - Eastbound,Kwun Tong,South East,1144.0,48.0,32.0,0.22,0.212,0.229,1.0,0.314,0.296,0.333,0.0,-0.094
+AID05102,Kai Fuk Road near Ngau Tau Kok Jockey Club Clinic - Northbound,Kwun Tong,North West,1196.0,54.0,42.0,0.066,0.286,0.037,0.0,0.16,0.174,0.148,0.0,-0.094
+AID01215,Canal Road Flyover near Wing Tak Building - Southbound,Wan Chai,South West,1004.0,49.0,36.0,0.184,0.259,0.143,1.0,0.28,0.295,0.265,0.0,-0.095
+AID07207,Lung Cheung Road near Tai Woh Ping - Eastbound,Sham Shui Po,East,1032.0,26.0,17.0,0.263,0.417,0.192,0.0,0.36,0.375,0.346,0.0,-0.097
+AID05227,Chatham Road North near MTR Ho Man Tin Station - Eastbound,Kowloon City,North East,1142.0,49.0,37.0,0.158,0.222,0.122,1.0,0.255,0.267,0.245,0.0,-0.097
+AID02111,Kwun Tong Bypass near Kowloon Godown - Northbound,Kwun Tong,North East,1181.0,28.0,23.0,0.091,0.125,0.071,0.0,0.189,0.2,0.179,0.0,-0.098
+TDSNCWBR20003,New Clear Water Bay Road near New Clear Water Bay Road Sitting-out Area - Westbound,Kwun Tong,West,1078.0,21.0,18.0,0.0,0.0,0.0,0.0,0.1,0.105,0.095,0.0,-0.1
+AID01105,Wong Chuk Hang Road Flyover near Benefit Industrial Factory Building - Eastbound,Southern,North East,1225.0,31.0,27.0,0.0,0.0,0.0,0.0,0.1,0.103,0.097,0.0,-0.1
+AID01123,Lion Rock Tunnel Road near Entrance from Kowloon - Northbound,Kowloon City,North,1131.0,67.0,52.0,0.109,0.2,0.075,1.0,0.211,0.212,0.209,0.0,-0.102
+AID04117,Island Eastern Corridor near Heng Fa Chuen - Eastbound (2),Eastern,South East,1241.0,20.0,18.0,0.0,0.0,0.0,0.0,0.103,0.105,0.1,0.0,-0.103
+AID07102,Wan Po Road near Hong Kong Velodrome - Westbound,Sai Kung,North West,1138.0,44.0,38.0,0.033,0.059,0.023,0.0,0.136,0.136,0.136,0.0,-0.104
+AID09202,Cheung Pei Shan Road near Wo Yi Hop Road Interchange - Westbound,Tsuen Wan,South West,985.0,47.0,30.0,0.237,0.583,0.149,2.0,0.344,0.348,0.34,0.0,-0.107
+AID09119,Tai Po Road near Sha Tin Racecourse - Northbound (1),Sha Tin,North East,1342.0,54.0,36.0,0.222,0.444,0.148,1.0,0.33,0.327,0.333,0.0,-0.108
+TDS90049,Tuen Mun Road near San Hui Playground - Northbound,Tuen Mun,North,1166.0,37.0,20.0,0.39,0.356,0.432,0.0,0.5,0.593,0.432,0.0,-0.11
+AID04108,Island Eastern Corridor near ICAC Headquarters - Eastbound,Eastern,South East,909.0,39.0,27.0,0.192,0.385,0.128,1.0,0.304,0.3,0.308,0.0,-0.111
+AID04209,Island Eastern Corridor near Tai On Building - Westbound,Eastern,North West,908.0,20.0,16.0,0.091,0.5,0.05,0.0,0.205,0.211,0.2,0.0,-0.114
+AID07222,Kwun Tong Road near Sheung Yee Road - Eastbound,Kwun Tong,South,1155.0,67.0,47.0,0.19,0.263,0.149,1.0,0.31,0.323,0.299,0.0,-0.12
+AID05121,West Kowloon Corridor near Lai Chi Kok MTR Station - Northbound,Sham Shui Po,South West,1053.0,41.0,34.0,0.045,0.333,0.024,0.0,0.173,0.175,0.171,0.0,-0.127
+AID02215,Kwun Tong Bypass near Sceneway Garden - Eastbound,Kwun Tong,South East,1196.0,140.0,74.0,0.33,0.593,0.229,0.0,0.459,0.46,0.457,0.0,-0.129
+AID02116,Kwun Tong Bypass near Choi Hung Estate - Northbound,Kwun Tong,North,1167.0,34.0,18.0,0.348,0.667,0.235,0.0,0.478,0.485,0.471,0.0,-0.13
+AID07132,Ching Cheung Road near CLP Substation - Westbound,Sham Shui Po,South West,826.0,66.0,34.0,0.358,0.475,0.288,1.0,0.489,0.492,0.485,0.0,-0.13
+AID02123,Tate's Cairn Highway near Shatin Hospital - Northbound,Sha Tin,North East,1350.0,26.0,21.0,0.061,0.143,0.038,0.0,0.192,0.192,0.192,0.0,-0.132
+TDS91010,Tuen Mun Road near Sham Tseng - Eastbound (2),Tsuen Wan,South East,937.0,24.0,15.0,0.154,0.143,0.167,1.0,0.286,0.28,0.292,0.0,-0.132
+AID05209,Kwai Chung Road near Lai King MTR Station - Southbound (1),Kwai Tsing,South West,1168.0,69.0,47.0,0.188,0.5,0.116,3.0,0.324,0.328,0.319,0.0,-0.135
+AID05101,Kai Fuk Road near Kwun Tong Government Primary School - Northbound,Kwun Tong,North West,1189.0,120.0,88.0,0.144,0.333,0.092,2.0,0.282,0.31,0.258,0.0,-0.138
+AID01214,Canal Road Flyover near Elizabeth House - Southbound,Wan Chai,South East,983.0,23.0,20.0,0.0,0.0,0.0,0.0,0.14,0.15,0.13,0.0,-0.14
+AID08110,North Lantau Highway near Siu Ho Wan Gov. Vehicle Centre - Westbound,Islands,South West,1161.0,31.0,18.0,0.286,0.389,0.226,2.0,0.426,0.433,0.419,0.0,-0.141
+AID05235,Kai Fuk Road near Kwun Tong Road Sitting-out Area - Eastbound,Kwun Tong,South East,1177.0,76.0,44.0,0.277,0.56,0.184,2.0,0.422,0.437,0.408,0.0,-0.145
+AID01223,Aberdeen Praya Road near Aberdeen Bus Terminus - Westbound,Southern,North West,1225.0,47.0,38.0,0.037,0.143,0.021,0.0,0.184,0.2,0.17,0.0,-0.147
+AID08111,North Lantau Highway near MTR Siu Ho Wan Depot - Westbound (2),Islands,South West,1513.0,33.0,24.0,0.125,0.2,0.091,1.0,0.273,0.273,0.273,0.0,-0.148
+AID07229,Tseung Kwan O Tunnel Road near Tseung Kwan O Tunnel Portal - Eastbound,Sai Kung,East,1559.0,27.0,21.0,0.071,1.0,0.037,0.0,0.222,0.222,0.222,0.0,-0.151
+AID07223,Kwun Tong Road near Foo Yue Building - Eastbound,Kwun Tong,South East,1188.0,70.0,45.0,0.167,0.5,0.1,0.0,0.319,0.324,0.314,0.0,-0.152
+AID09121,Tai Po Road near Sha Tin Racecourse - Northbound (3),Sha Tin,North East,1355.0,54.0,40.0,0.09,0.231,0.056,1.0,0.243,0.245,0.241,0.0,-0.153
+AID08114,North Lantau Highway near Tai Ho Wan - Westbound (3),Islands,South West,1516.0,30.0,22.0,0.113,0.13,0.1,1.0,0.267,0.267,0.267,0.0,-0.153
+AID08205,North Lantau Highway near Caribbean Coast Phase 1 - Eastbound,Islands,North East,1520.0,81.0,44.0,0.309,0.452,0.235,4.0,0.465,0.474,0.457,0.0,-0.156
+AID09103,Cheung Pei Shan Road near The Mills - Eastbound,Tsuen Wan,East,1328.0,58.0,38.0,0.174,0.545,0.103,1.0,0.33,0.333,0.328,0.0,-0.157
+AID07103,Tseung Kwan O Tunnel Road near Telephone Exchange - Westbound,Sai Kung,North West,1542.0,21.0,13.0,0.167,0.667,0.095,0.0,0.333,0.333,0.333,0.0,-0.167
+AID08215,North Lantau Highway near MTR Siu Ho Wan Depot - Eastbound (3),Islands,North East,1510.0,40.0,25.0,0.215,0.28,0.175,2.0,0.385,0.395,0.375,0.0,-0.169
+AID08216,North Lantau Highway near Siu Ho Wan Sewage Treatment Works - Eastbound,Islands,North East,1500.0,37.0,23.0,0.211,0.3,0.162,3.0,0.384,0.389,0.378,0.0,-0.173
+AID07212,Lung Cheung Road near Lung Cheung Road Park - Eastbound,Wong Tai Sin,East,1114.0,75.0,51.0,0.151,0.389,0.093,0.0,0.327,0.333,0.32,0.0,-0.176
+AID08218,North Lantau Highway near Tung Yip Hang - Eastbound (1),Tsuen Wan,North East,1291.0,48.0,24.0,0.328,0.579,0.229,2.0,0.505,0.511,0.5,0.0,-0.177
+AID08119,North Lantau Highway near Caribbean Coast Phase 1 - Westbound,Islands,South West,1521.0,66.0,38.0,0.255,0.318,0.212,8.0,0.434,0.444,0.424,0.0,-0.18
+AID05201,Tuen Mun Road near Belvedere Garden Phase 1 Car Park -Eastbound,Tsuen Wan,North East,1127.0,59.0,33.0,0.263,0.588,0.169,1.0,0.452,0.464,0.441,0.0,-0.189
+AID05118,West Kowloon Corridor near Tung Chau Street Park - Northbound,Sham Shui Po,North West,1055.0,44.0,34.0,0.043,0.333,0.023,0.0,0.241,0.256,0.227,0.0,-0.198
+AID09106,Cheung Pei Shan Road near Shek Wai Kok Estate - Eastbound,Tsuen Wan,North East,1303.0,26.0,18.0,0.118,0.25,0.077,0.0,0.32,0.333,0.308,0.0,-0.202
+AID03203,West Kln Hwy near Hoi Lai Estate - Southbound,Sham Shui Po,South East,826.0,21.0,15.0,0.077,0.2,0.048,0.0,0.293,0.3,0.286,0.0,-0.216
+AID03113,West Kowloon Highway near SKH St. Andrew's Primary School - Northbound,Sham Shui Po,North West,1056.0,55.0,41.0,0.033,0.2,0.018,0.0,0.259,0.264,0.255,0.0,-0.226
+AID01124,Lion Rock Tunnel Road near Toll Plaza - Northbound,Sha Tin,North East,1353.0,78.0,47.0,0.084,0.235,0.051,0.0,0.344,0.342,0.346,0.0,-0.26
+AID05208,Tsuen Wan Road near Kwai Shun Street Playground - Southbound,Kwai Tsing,South East,1183.0,38.0,28.0,0.0,0.0,0.0,0.0,0.263,0.263,0.263,0.0,-0.263
+AID04115,Island Eastern Corridor near Aldrich Garden - Eastbound,Eastern,North East,934.0,30.0,21.0,0.0,0.0,0.0,0.0,0.305,0.31,0.3,0.0,-0.305

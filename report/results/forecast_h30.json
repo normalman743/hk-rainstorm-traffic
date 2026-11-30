@@ -1,0 +1,1697 @@
+{
+ "horizon_minutes": 30,
+ "levels": {
+  "normal": ">= 0.85",
+  "slow": "0.7 - 0.85",
+  "congested": "< 0.7"
+ },
+ "data": {
+  "slots": 2833384,
+  "events": 22,
+  "days": 42,
+  "detectors": 784,
+  "level_share": {
+   "normal": 0.9461029638058237,
+   "slow": 0.042507828095309355,
+   "congested": 0.011389208098866939
+  },
+  "level_share_severe": {
+   "normal": 0.7660075826316937,
+   "slow": 0.194545851006211,
+   "congested": 0.03944656636209528
+  },
+  "no_recent_slot": 0.0056388403407374365,
+  "current_slot_missing": 0.010058996592060943
+ },
+ "scores": {
+  "normal": {
+   "all": {
+    "n": 2833384,
+    "accuracy": 0.9461029638058237,
+    "macro_f1": 0.32410171554870276,
+    "precision_normal": 0.9461029638058237,
+    "precision_slow": 0.0,
+    "precision_congested": 0.0,
+    "recall_normal": 1.0,
+    "recall_slow": 0.0,
+    "recall_congested": 0.0,
+    "f1_normal": 0.9723051466461083,
+    "f1_slow": 0.0,
+    "f1_congested": 0.0,
+    "confusion": [
+     [
+      2680673,
+      0,
+      0
+     ],
+     [
+      120441,
+      0,
+      0
+     ],
+     [
+      32270,
+      0,
+      0
+     ]
+    ]
+   },
+   "wet": {
+    "n": 946647,
+    "accuracy": 0.8800756776285141,
+    "macro_f1": 0.3120710115026228,
+    "precision_normal": 0.8800756776285141,
+    "precision_slow": 0.0,
+    "precision_congested": 0.0,
+    "recall_normal": 1.0,
+    "recall_slow": 0.0,
+    "recall_congested": 0.0,
+    "f1_normal": 0.9362130345078684,
+    "f1_slow": 0.0,
+    "f1_congested": 0.0,
+    "confusion": [
+     [
+      833121,
+      0,
+      0
+     ],
+     [
+      94417,
+      0,
+      0
+     ],
+     [
+      19109,
+      0,
+      0
+     ]
+    ]
+   },
+   "severe": {
+    "n": 142167,
+    "accuracy": 0.7660075826316937,
+    "macro_f1": 0.2891673437740639,
+    "precision_normal": 0.7660075826316937,
+    "precision_slow": 0.0,
+    "precision_congested": 0.0,
+    "recall_normal": 1.0,
+    "recall_slow": 0.0,
+    "recall_congested": 0.0,
+    "f1_normal": 0.8675020313221916,
+    "f1_slow": 0.0,
+    "f1_congested": 0.0,
+    "confusion": [
+     [
+      108901,
+      0,
+      0
+     ],
+     [
+      27658,
+      0,
+      0
+     ],
+     [
+      5608,
+      0,
+      0
+     ]
+    ]
+   },
+   "change": {
+    "n": 177065,
+    "accuracy": 0.4584926439443142,
+    "macro_f1": 0.20957374306867815,
+    "precision_normal": 0.4584926439443142,
+    "precision_slow": 0.0,
+    "precision_congested": 0.0,
+    "recall_normal": 1.0,
+    "recall_slow": 0.0,
+    "recall_congested": 0.0,
+    "f1_normal": 0.6287212292060345,
+    "f1_slow": 0.0,
+    "f1_congested": 0.0,
+    "confusion": [
+     [
+      81183,
+      0,
+      0
+     ],
+     [
+      75588,
+      0,
+      0
+     ],
+     [
+      20294,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "persistence": {
+   "all": {
+    "n": 2833384,
+    "accuracy": 0.9360644374359424,
+    "macro_f1": 0.558559907723587,
+    "precision_normal": 0.9688447371541546,
+    "precision_slow": 0.3574258584372597,
+    "precision_congested": 0.3519664853373351,
+    "recall_normal": 0.9692383218691724,
+    "recall_slow": 0.35503690603698074,
+    "recall_congested": 0.34886891850015495,
+    "f1_normal": 0.9690414895471926,
+    "f1_slow": 0.3562273770498632,
+    "f1_congested": 0.3504108565737052,
+    "confusion": [
+     [
+      2598211,
+      69639,
+      12823
+     ],
+     [
+      69775,
+      42761,
+      7905
+     ],
+     [
+      13776,
+      7236,
+      11258
+     ]
+    ]
+   },
+   "wet": {
+    "n": 946647,
+    "accuracy": 0.8671130843915419,
+    "macro_f1": 0.5552190943179182,
+    "precision_normal": 0.9286064403638432,
+    "precision_slow": 0.3985131937313033,
+    "precision_congested": 0.35107185177205646,
+    "recall_normal": 0.9345941345854923,
+    "recall_slow": 0.3781310569071248,
+    "recall_congested": 0.3410958187241614,
+    "f1_normal": 0.9315906662662552,
+    "f1_slow": 0.3880546724273797,
+    "f1_congested": 0.34601194426011944,
+    "confusion": [
+     [
+      778630,
+      48487,
+      6004
+     ],
+     [
+      52671,
+      35702,
+      6044
+     ],
+     [
+      7192,
+      5399,
+      6518
+     ]
+    ]
+   },
+   "severe": {
+    "n": 142167,
+    "accuracy": 0.7688422770403821,
+    "macro_f1": 0.5656439364524933,
+    "precision_normal": 0.8763862439789403,
+    "precision_slow": 0.46038100496963,
+    "precision_congested": 0.34316795780451625,
+    "recall_normal": 0.8620857476056235,
+    "recall_slow": 0.48231976281726807,
+    "recall_congested": 0.37125534950071326,
+    "f1_normal": 0.8691771785672955,
+    "f1_slow": 0.47109510188226156,
+    "f1_congested": 0.3566595289079229,
+    "confusion": [
+     [
+      93882,
+      13587,
+      1432
+     ],
+     [
+      11765,
+      13340,
+      2553
+     ],
+     [
+      1477,
+      2049,
+      2082
+     ]
+    ]
+   },
+   "change": {
+    "n": 177065,
+    "accuracy": 0.0,
+    "macro_f1": 0.0,
+    "precision_normal": 0.0,
+    "precision_slow": 0.0,
+    "precision_congested": 0.0,
+    "recall_normal": 0.0,
+    "recall_slow": 0.0,
+    "recall_congested": 0.0,
+    "f1_normal": 0.0,
+    "f1_slow": 0.0,
+    "f1_congested": 0.0,
+    "confusion": [
+     [
+      0,
+      68766,
+      12417
+     ],
+     [
+      67790,
+      0,
+      7798
+     ],
+     [
+      13155,
+      7139,
+      0
+     ]
+    ]
+   }
+  },
+  "recent_mean": {
+   "all": {
+    "n": 2833384,
+    "accuracy": 0.9384548652777033,
+    "macro_f1": 0.5228594730504038,
+    "precision_normal": 0.9645490542627883,
+    "precision_slow": 0.365583759392478,
+    "precision_congested": 0.32826843937955047,
+    "recall_normal": 0.9755777746856853,
+    "recall_slow": 0.30337675708438155,
+    "recall_congested": 0.22494577006507593,
+    "f1_normal": 0.9700320678961802,
+    "f1_slow": 0.3315879267473728,
+    "f1_congested": 0.26695842450765866,
+    "confusion": [
+     [
+      2615205,
+      55364,
+      10104
+     ],
+     [
+      79152,
+      36539,
+      4750
+     ],
+     [
+      16967,
+      8044,
+      7259
+     ]
+    ]
+   },
+   "wet": {
+    "n": 946647,
+    "accuracy": 0.8714082440445066,
+    "macro_f1": 0.5185497637826,
+    "precision_normal": 0.9192078719700044,
+    "precision_slow": 0.40843462494123967,
+    "precision_congested": 0.333711783310356,
+    "recall_normal": 0.9487109315453578,
+    "recall_slow": 0.3220818284842772,
+    "recall_congested": 0.21534355539274688,
+    "f1_normal": 0.9337264070143687,
+    "f1_slow": 0.3601544364962812,
+    "f1_congested": 0.26176844783715014,
+    "confusion": [
+     [
+      790391,
+      38161,
+      4569
+     ],
+     [
+      60360,
+      30410,
+      3647
+     ],
+     [
+      9110,
+      5884,
+      4115
+     ]
+    ]
+   },
+   "severe": {
+    "n": 142167,
+    "accuracy": 0.7592760626587042,
+    "macro_f1": 0.5174145882390543,
+    "precision_normal": 0.8533359705826823,
+    "precision_slow": 0.43795511963144595,
+    "precision_congested": 0.308648111332008,
+    "recall_normal": 0.8715622446074875,
+    "recall_slow": 0.4262057994070432,
+    "recall_congested": 0.22146932952924395,
+    "f1_normal": 0.862352812908853,
+    "f1_slow": 0.43200058635980504,
+    "f1_congested": 0.25789036544850497,
+    "confusion": [
+     [
+      94914,
+      12864,
+      1123
+     ],
+     [
+      14211,
+      11788,
+      1659
+     ],
+     [
+      2102,
+      2264,
+      1242
+     ]
+    ]
+   },
+   "change": {
+    "n": 177065,
+    "accuracy": 0.31659560048569735,
+    "macro_f1": 0.2224655905786468,
+    "precision_normal": 0.3686764082324929,
+    "precision_slow": 0.22889103270856304,
+    "precision_congested": 0.08078582575966217,
+    "recall_normal": 0.5569269428328592,
+    "recall_slow": 0.13183309520029635,
+    "recall_congested": 0.043362570217798366,
+    "f1_normal": 0.44365834392279424,
+    "f1_slow": 0.16730465733185587,
+    "f1_congested": 0.05643377048129028,
+    "confusion": [
+     [
+      45213,
+      29204,
+      6766
+     ],
+     [
+      62376,
+      9965,
+      3247
+     ],
+     [
+      15047,
+      4367,
+      880
+     ]
+    ]
+   }
+  },
+  "time+road+rain+warning": {
+   "all": {
+    "n": 2833384,
+    "accuracy": 0.9066737865393466,
+    "macro_f1": 0.479870018780927,
+    "precision_normal": 0.9663621283193777,
+    "precision_slow": 0.23657326624193484,
+    "precision_congested": 0.19257057038648973,
+    "recall_normal": 0.9385825872831188,
+    "recall_slow": 0.38723524381232305,
+    "recall_congested": 0.19470096064456152,
+    "f1_normal": 0.9522698052300728,
+    "f1_slow": 0.2937103452618984,
+    "f1_congested": 0.19362990585080975,
+    "confusion": [
+     [
+      2516033,
+      142252,
+      22388
+     ],
+     [
+      69846,
+      46639,
+      3956
+     ],
+     [
+      17734,
+      8253,
+      6283
+     ]
+    ],
+    "ap_congested": 0.12370559251738579
+   },
+   "wet": {
+    "n": 946647,
+    "accuracy": 0.813473237648247,
+    "macro_f1": 0.47374021370446434,
+    "precision_normal": 0.9237265060792826,
+    "precision_slow": 0.2769134574010327,
+    "precision_congested": 0.24107665301345815,
+    "recall_normal": 0.8714232386412057,
+    "recall_slow": 0.4362244087399515,
+    "recall_congested": 0.15092364854257156,
+    "f1_normal": 0.8968129214999484,
+    "f1_slow": 0.33877435195124056,
+    "f1_congested": 0.18563336766220392,
+    "confusion": [
+     [
+      726001,
+      100098,
+      7022
+     ],
+     [
+      51173,
+      41187,
+      2057
+     ],
+     [
+      8774,
+      7451,
+      2884
+     ]
+    ],
+    "ap_congested": 0.14219333931077774
+   },
+   "severe": {
+    "n": 142167,
+    "accuracy": 0.6706760359295758,
+    "macro_f1": 0.443448687189959,
+    "precision_normal": 0.8549024676597624,
+    "precision_slow": 0.3266808717115673,
+    "precision_congested": 0.2561038961038961,
+    "recall_normal": 0.7288270998429767,
+    "recall_slow": 0.5598741774531781,
+    "recall_congested": 0.08791012838801712,
+    "f1_normal": 0.7868465664065986,
+    "f1_slow": 0.4126087477850757,
+    "f1_congested": 0.13089074737820258,
+    "confusion": [
+     [
+      79370,
+      28506,
+      1025
+     ],
+     [
+      11766,
+      15485,
+      407
+     ],
+     [
+      1705,
+      3410,
+      493
+     ]
+    ],
+    "ap_congested": 0.14036292059216476
+   },
+   "change": {
+    "n": 177065,
+    "accuracy": 0.440815519724395,
+    "macro_f1": 0.37037840415996354,
+    "precision_normal": 0.4586878803355176,
+    "precision_slow": 0.41826100482190076,
+    "precision_congested": 0.3513353115727003,
+    "recall_normal": 0.6527105428476405,
+    "recall_slow": 0.28459543842938034,
+    "recall_congested": 0.17502710160638613,
+    "f1_normal": 0.5387634337539272,
+    "f1_slow": 0.3387183120768383,
+    "f1_congested": 0.23365346664912512,
+    "confusion": [
+     [
+      52989,
+      24592,
+      3602
+     ],
+     [
+      51120,
+      21512,
+      2956
+     ],
+     [
+      11414,
+      5328,
+      3552
+     ]
+    ],
+    "ap_congested": 0.2386188388305585
+   }
+  },
+  "time+road+rain+warning+nowcast": {
+   "all": {
+    "n": 2833384,
+    "accuracy": 0.9271069505580606,
+    "macro_f1": 0.5173453761564575,
+    "precision_normal": 0.9688488690716248,
+    "precision_slow": 0.3420908631720732,
+    "precision_congested": 0.2016706443914081,
+    "recall_normal": 0.9588942776683318,
+    "recall_slow": 0.4048704344865951,
+    "recall_congested": 0.23566780291292222,
+    "f1_normal": 0.9638458713229566,
+    "f1_slow": 0.3708424434853699,
+    "f1_congested": 0.21734781366104602,
+    "confusion": [
+     [
+      2570482,
+      85838,
+      24353
+     ],
+     [
+      65926,
+      48763,
+      5752
+     ],
+     [
+      16722,
+      7943,
+      7605
+     ]
+    ],
+    "ap_congested": 0.1593909880562943
+   },
+   "wet": {
+    "n": 946647,
+    "accuracy": 0.846252087631398,
+    "macro_f1": 0.5211569699551214,
+    "precision_normal": 0.9344425133457156,
+    "precision_slow": 0.36177840372581344,
+    "precision_congested": 0.24544876610992314,
+    "recall_normal": 0.9022038815490186,
+    "recall_slow": 0.47883326095936113,
+    "recall_congested": 0.2222512952012141,
+    "f1_normal": 0.9180402552917589,
+    "f1_slow": 0.41215590998390944,
+    "f1_congested": 0.23327474458969572,
+    "confusion": [
+     [
+      751645,
+      72142,
+      9334
+     ],
+     [
+      45485,
+      45210,
+      3722
+     ],
+     [
+      7248,
+      7614,
+      4247
+     ]
+    ],
+    "ap_congested": 0.19750834955634308
+   },
+   "severe": {
+    "n": 142167,
+    "accuracy": 0.7388986192294977,
+    "macro_f1": 0.512820939748698,
+    "precision_normal": 0.8831060170764408,
+    "precision_slow": 0.4143257723699364,
+    "precision_congested": 0.2953042328042328,
+    "recall_normal": 0.8044462401630839,
+    "recall_slow": 0.5983440595849302,
+    "recall_congested": 0.15923680456490727,
+    "f1_normal": 0.8419428933888189,
+    "f1_slow": 0.4896153846153846,
+    "f1_congested": 0.20690454124189064,
+    "confusion": [
+     [
+      87605,
+      20013,
+      1283
+     ],
+     [
+      10261,
+      16549,
+      848
+     ],
+     [
+      1335,
+      3380,
+      893
+     ]
+    ],
+    "ap_congested": 0.2422215392224702
+   },
+   "change": {
+    "n": 177065,
+    "accuracy": 0.49652387541298393,
+    "macro_f1": 0.41958416127505477,
+    "precision_normal": 0.5066622365349555,
+    "precision_slow": 0.5117353893337877,
+    "precision_congested": 0.3469964664310954,
+    "recall_normal": 0.7325548452262173,
+    "recall_slow": 0.31786791554214955,
+    "recall_congested": 0.21774908840051246,
+    "f1_normal": 0.599019948529671,
+    "f1_slow": 0.39214950220336214,
+    "f1_congested": 0.26758303309213116,
+    "confusion": [
+     [
+      59471,
+      17507,
+      4205
+     ],
+     [
+      47450,
+      24027,
+      4111
+     ],
+     [
+      10457,
+      5418,
+      4419
+     ]
+    ],
+    "ap_congested": 0.26968145485562045
+   }
+  },
+  "+traffic": {
+   "all": {
+    "n": 2833384,
+    "accuracy": 0.9366266626761498,
+    "macro_f1": 0.5746856256022269,
+    "precision_normal": 0.9702508319666735,
+    "precision_slow": 0.3744128933231005,
+    "precision_congested": 0.38053511705685616,
+    "recall_normal": 0.9675402408275833,
+    "recall_slow": 0.4050613993573617,
+    "recall_congested": 0.3525875426092346,
+    "f1_normal": 0.9688936406034006,
+    "f1_slow": 0.38913460503068903,
+    "f1_congested": 0.36602863117259127,
+    "confusion": [
+     [
+      2593659,
+      73577,
+      13437
+     ],
+     [
+      66570,
+      48786,
+      5085
+     ],
+     [
+      12955,
+      7937,
+      11378
+     ]
+    ],
+    "ap_congested": 0.3270381829750682
+   },
+   "wet": {
+    "n": 946647,
+    "accuracy": 0.868515930436583,
+    "macro_f1": 0.565985047006631,
+    "precision_normal": 0.9315164279595497,
+    "precision_slow": 0.40909226234779245,
+    "precision_congested": 0.4151597903904347,
+    "recall_normal": 0.9306331253203316,
+    "recall_slow": 0.43660569600813415,
+    "recall_congested": 0.294363912292637,
+    "f1_normal": 0.931074567144535,
+    "f1_slow": 0.42240142634642186,
+    "f1_congested": 0.34447914752893627,
+    "confusion": [
+     [
+      775330,
+      52896,
+      4895
+     ],
+     [
+      50165,
+      41223,
+      3029
+     ],
+     [
+      6836,
+      6648,
+      5625
+     ]
+    ],
+    "ap_congested": 0.31836851334246025
+   },
+   "severe": {
+    "n": 142167,
+    "accuracy": 0.7633487377520803,
+    "macro_f1": 0.5503138733722674,
+    "precision_normal": 0.8765954607414186,
+    "precision_slow": 0.44802067426289205,
+    "precision_congested": 0.4071072319201995,
+    "recall_normal": 0.8444458728569986,
+    "recall_slow": 0.5515944753778292,
+    "recall_congested": 0.23288159771754635,
+    "f1_normal": 0.8602203846441667,
+    "f1_slow": 0.4944417436396046,
+    "f1_congested": 0.2962794918330309,
+    "confusion": [
+     [
+      91961,
+      16000,
+      940
+     ],
+     [
+      11440,
+      15256,
+      962
+     ],
+     [
+      1506,
+      2796,
+      1306
+     ]
+    ],
+    "ap_congested": 0.2972821281234549
+   },
+   "change": {
+    "n": 177065,
+    "accuracy": 0.22698444074210036,
+    "macro_f1": 0.19751518235267332,
+    "precision_normal": 0.264156378600823,
+    "precision_slow": 0.1912214824398094,
+    "precision_congested": 0.14530121943820906,
+    "recall_normal": 0.31627311136568,
+    "recall_slow": 0.1603429115732656,
+    "recall_congested": 0.11801517689957623,
+    "f1_normal": 0.2878749656637684,
+    "f1_slow": 0.17442613513707994,
+    "f1_congested": 0.1302444462571716,
+    "confusion": [
+     [
+      25676,
+      45490,
+      10017
+     ],
+     [
+      59397,
+      12120,
+      4071
+     ],
+     [
+      12127,
+      5772,
+      2395
+     ]
+    ],
+    "ap_congested": 0.14146299216498553
+   }
+  },
+  "+traffic+neighbours": {
+   "all": {
+    "n": 2833384,
+    "accuracy": 0.9356532683180254,
+    "macro_f1": 0.5764320122293342,
+    "precision_normal": 0.9712692605400887,
+    "precision_slow": 0.3714484526643472,
+    "precision_congested": 0.3698387606702498,
+    "recall_normal": 0.9656735454119171,
+    "recall_slow": 0.42105263157894735,
+    "recall_congested": 0.36250387356678027,
+    "f1_normal": 0.9684633201282029,
+    "f1_slow": 0.3946981312702848,
+    "f1_congested": 0.36613458528951487,
+    "confusion": [
+     [
+      2588655,
+      77529,
+      14489
+     ],
+     [
+      64286,
+      50712,
+      5443
+     ],
+     [
+      12288,
+      8284,
+      11698
+     ]
+    ],
+    "ap_congested": 0.3337973230823583
+   },
+   "wet": {
+    "n": 946647,
+    "accuracy": 0.8614805730119042,
+    "macro_f1": 0.5642581483572454,
+    "precision_normal": 0.9348298864770794,
+    "precision_slow": 0.3882173349663631,
+    "precision_congested": 0.39659784621716165,
+    "recall_normal": 0.9194270700174404,
+    "recall_slow": 0.4632852134679136,
+    "recall_congested": 0.30257993615573814,
+    "f1_normal": 0.9270645047094883,
+    "f1_slow": 0.42244230797089205,
+    "f1_congested": 0.343267632391356,
+    "confusion": [
+     [
+      765994,
+      61583,
+      5544
+     ],
+     [
+      47422,
+      43742,
+      3253
+     ],
+     [
+      5978,
+      7349,
+      5782
+     ]
+    ],
+    "ap_congested": 0.3219948248959799
+   },
+   "severe": {
+    "n": 142167,
+    "accuracy": 0.7461576877897121,
+    "macro_f1": 0.5424902303289328,
+    "precision_normal": 0.8875012559027429,
+    "precision_slow": 0.42146085884528456,
+    "precision_congested": 0.36098351796811673,
+    "recall_normal": 0.8111312109163369,
+    "recall_slow": 0.5933183888929062,
+    "recall_congested": 0.23823109843081314,
+    "f1_normal": 0.8475994453800059,
+    "f1_slow": 0.49283719253986846,
+    "f1_congested": 0.2870340530669245,
+    "confusion": [
+     [
+      88333,
+      19333,
+      1235
+     ],
+     [
+      10118,
+      16410,
+      1130
+     ],
+     [
+      1079,
+      3193,
+      1336
+     ]
+    ],
+    "ap_congested": 0.29534696310838904
+   },
+   "change": {
+    "n": 177065,
+    "accuracy": 0.24141981758111428,
+    "macro_f1": 0.21120681481396522,
+    "precision_normal": 0.27657551280577647,
+    "precision_slow": 0.21377961992648783,
+    "precision_congested": 0.14979060294876945,
+    "recall_normal": 0.3260288484042226,
+    "recall_slow": 0.18082235275440547,
+    "recall_congested": 0.12865871686212674,
+    "f1_normal": 0.2992729616354406,
+    "f1_slow": 0.19592468625244583,
+    "f1_congested": 0.13842279655400927,
+    "confusion": [
+     [
+      26468,
+      44178,
+      10537
+     ],
+     [
+      57637,
+      13668,
+      4283
+     ],
+     [
+      11594,
+      6089,
+      2611
+     ]
+    ],
+    "ap_congested": 0.1449638669088832
+   }
+  },
+  "+traffic+neighbours+rain+warning": {
+   "all": {
+    "n": 2833384,
+    "accuracy": 0.9386366267332631,
+    "macro_f1": 0.5766225394905254,
+    "precision_normal": 0.9701574187577782,
+    "precision_slow": 0.38824157607829385,
+    "precision_congested": 0.390566641767154,
+    "recall_normal": 0.9698396633979601,
+    "recall_slow": 0.4044718991041257,
+    "recall_congested": 0.3402541059807871,
+    "f1_normal": 0.9699985150550288,
+    "f1_slow": 0.3961905846281469,
+    "f1_congested": 0.3636785187884007,
+    "confusion": [
+     [
+      2599823,
+      68524,
+      12326
+     ],
+     [
+      66919,
+      48715,
+      4807
+     ],
+     [
+      13053,
+      8237,
+      10980
+     ]
+    ],
+    "ap_congested": 0.33151483315675395
+   },
+   "wet": {
+    "n": 946647,
+    "accuracy": 0.8679211997714037,
+    "macro_f1": 0.5635790047636177,
+    "precision_normal": 0.9325384733050608,
+    "precision_slow": 0.4053587612564839,
+    "precision_congested": 0.42049219119734976,
+    "recall_normal": 0.9293259922628285,
+    "recall_slow": 0.44529057267229416,
+    "recall_congested": 0.27897849181014184,
+    "f1_normal": 0.930929461359215,
+    "f1_slow": 0.42438741262270674,
+    "f1_congested": 0.3354201403089313,
+    "confusion": [
+     [
+      774241,
+      54345,
+      4535
+     ],
+     [
+      49562,
+      42043,
+      2812
+     ],
+     [
+      6448,
+      7330,
+      5331
+     ]
+    ],
+    "ap_congested": 0.3205032947622347
+   },
+   "severe": {
+    "n": 142167,
+    "accuracy": 0.760260820021524,
+    "macro_f1": 0.5437114421706596,
+    "precision_normal": 0.8855549369511921,
+    "precision_slow": 0.43882163034705407,
+    "precision_congested": 0.4239296636085627,
+    "recall_normal": 0.8325359730397334,
+    "recall_slow": 0.5897389543712488,
+    "recall_congested": 0.19775320970042795,
+    "f1_normal": 0.858227392773639,
+    "f1_slow": 0.5032084901585735,
+    "f1_congested": 0.2696984435797665,
+    "confusion": [
+     [
+      90664,
+      17516,
+      721
+     ],
+     [
+      10561,
+      16311,
+      786
+     ],
+     [
+      1156,
+      3343,
+      1109
+     ]
+    ],
+    "ap_congested": 0.30173275638315833
+   },
+   "change": {
+    "n": 177065,
+    "accuracy": 0.258650777962895,
+    "macro_f1": 0.21582882125908162,
+    "precision_normal": 0.3017325153374233,
+    "precision_slow": 0.2155784688915256,
+    "precision_congested": 0.1406423034330011,
+    "recall_normal": 0.37863838488353474,
+    "recall_slow": 0.1706620098428322,
+    "recall_congested": 0.1063861239775303,
+    "f1_normal": 0.33583891444241715,
+    "f1_slow": 0.19050853965605086,
+    "f1_congested": 0.12113900967877683,
+    "confusion": [
+     [
+      30739,
+      41018,
+      9426
+     ],
+     [
+      58922,
+      12900,
+      3766
+     ],
+     [
+      12214,
+      5921,
+      2159
+     ]
+    ],
+    "ap_congested": 0.14525097583116856
+   }
+  },
+  "+traffic+neighbours+rain+warning+nowcast": {
+   "all": {
+    "n": 2833384,
+    "accuracy": 0.942256679645258,
+    "macro_f1": 0.5955512124364793,
+    "precision_normal": 0.9727241554995436,
+    "precision_slow": 0.4285155126689459,
+    "precision_congested": 0.38555110996386166,
+    "recall_normal": 0.9714653745533305,
+    "recall_slow": 0.44540480401192284,
+    "recall_congested": 0.3702819956616052,
+    "f1_normal": 0.9720943575225784,
+    "f1_slow": 0.43679695801391527,
+    "f1_congested": 0.3777623217729443,
+    "confusion": [
+     [
+      2604181,
+      63211,
+      13281
+     ],
+     [
+      61034,
+      53645,
+      5762
+     ],
+     [
+      11989,
+      8332,
+      11949
+     ]
+    ],
+    "ap_congested": 0.3491886485850198
+   },
+   "wet": {
+    "n": 946647,
+    "accuracy": 0.8750569113935818,
+    "macro_f1": 0.5882258613442145,
+    "precision_normal": 0.9410782060191373,
+    "precision_slow": 0.43855821019196245,
+    "precision_congested": 0.41054677030286785,
+    "recall_normal": 0.9297677048111859,
+    "recall_slow": 0.5045066036836586,
+    "recall_congested": 0.32063425610968654,
+    "f1_normal": 0.9353887656839724,
+    "f1_slow": 0.46922652586784347,
+    "f1_congested": 0.36006229248082744,
+    "confusion": [
+     [
+      774609,
+      53361,
+      5151
+     ],
+     [
+      43137,
+      47634,
+      3646
+     ],
+     [
+      5362,
+      7620,
+      6127
+     ]
+    ],
+    "ap_congested": 0.34977501711284914
+   },
+   "severe": {
+    "n": 142167,
+    "accuracy": 0.7879676718225749,
+    "macro_f1": 0.588916804646885,
+    "precision_normal": 0.903378640776699,
+    "precision_slow": 0.4886522835528159,
+    "precision_congested": 0.44147253379350015,
+    "recall_normal": 0.8544274157262101,
+    "recall_slow": 0.6305589702798468,
+    "recall_congested": 0.273716119828816,
+    "f1_normal": 0.8782214335939896,
+    "f1_slow": 0.5506093325756141,
+    "f1_congested": 0.33791964777105116,
+    "confusion": [
+     [
+      93048,
+      15067,
+      786
+     ],
+     [
+      9062,
+      17440,
+      1156
+     ],
+     [
+      890,
+      3183,
+      1535
+     ]
+    ],
+    "ap_congested": 0.35442069555985045
+   },
+   "change": {
+    "n": 177065,
+    "accuracy": 0.31947589868127524,
+    "macro_f1": 0.26811715308830625,
+    "precision_normal": 0.35790209092270076,
+    "precision_slow": 0.30287969104189405,
+    "precision_congested": 0.1542015593416113,
+    "recall_normal": 0.44171809368956555,
+    "recall_slow": 0.23863576229031064,
+    "recall_congested": 0.13156598009263823,
+    "f1_normal": 0.3954173052961219,
+    "f1_slow": 0.2669468636925331,
+    "f1_congested": 0.14198729027626367,
+    "confusion": [
+     [
+      35860,
+      35071,
+      10252
+     ],
+     [
+      53157,
+      18038,
+      4393
+     ],
+     [
+      11178,
+      6446,
+      2670
+     ]
+    ],
+    "ap_congested": 0.1579936363884973
+   }
+  },
+  "blend: full + weather-only": {
+   "all": {
+    "n": 2833384,
+    "accuracy": 0.9429159619733859,
+    "macro_f1": 0.5971730846522134,
+    "precision_normal": 0.9725578849535499,
+    "precision_slow": 0.44174851903014484,
+    "precision_congested": 0.3659375,
+    "recall_normal": 0.9723815623912353,
+    "recall_slow": 0.43278451690039105,
+    "recall_congested": 0.3991633095754571,
+    "f1_normal": 0.9724697156799469,
+    "f1_slow": 0.4372205772569808,
+    "f1_congested": 0.3818289610197125,
+    "confusion": [
+     [
+      2606637,
+      58314,
+      15722
+     ],
+     [
+      61719,
+      52125,
+      6597
+     ],
+     [
+      11831,
+      7558,
+      12881
+     ]
+    ],
+    "ap_congested": 0.345310171351073
+   },
+   "wet": {
+    "n": 946647,
+    "accuracy": 0.8769256121870137,
+    "macro_f1": 0.5931937418318359,
+    "precision_normal": 0.9408675091092332,
+    "precision_slow": 0.4495280153503486,
+    "precision_congested": 0.3906896551724138,
+    "recall_normal": 0.9323015504350508,
+    "recall_slow": 0.4937776036095195,
+    "recall_congested": 0.3557486001360615,
+    "f1_normal": 0.9365649438069474,
+    "f1_slow": 0.47061495598804814,
+    "f1_congested": 0.3724013257005122,
+    "confusion": [
+     [
+      776720,
+      50047,
+      6354
+     ],
+     [
+      43548,
+      46621,
+      4248
+     ],
+     [
+      5268,
+      7043,
+      6798
+     ]
+    ],
+    "ap_congested": 0.3504845948101371
+   },
+   "severe": {
+    "n": 142167,
+    "accuracy": 0.7896558273016945,
+    "macro_f1": 0.5931268944282446,
+    "precision_normal": 0.9027697187729682,
+    "precision_slow": 0.49382680765933124,
+    "precision_congested": 0.433077126954678,
+    "recall_normal": 0.8572005766705539,
+    "recall_slow": 0.624737869694121,
+    "recall_congested": 0.2913694721825963,
+    "f1_normal": 0.8793952097218625,
+    "f1_slow": 0.5516217596730941,
+    "f1_congested": 0.3483637138897772,
+    "confusion": [
+     [
+      93350,
+      14636,
+      915
+     ],
+     [
+      9155,
+      17279,
+      1224
+     ],
+     [
+      899,
+      3075,
+      1634
+     ]
+    ],
+    "ap_congested": 0.3529165462799664
+   },
+   "change": {
+    "n": 177065,
+    "accuracy": 0.34853867223900825,
+    "macro_f1": 0.2957564951071806,
+    "precision_normal": 0.3875219344761758,
+    "precision_slow": 0.3331370745170193,
+    "precision_congested": 0.17976522608832973,
+    "recall_normal": 0.49509133685623835,
+    "recall_slow": 0.23953537598560617,
+    "recall_congested": 0.16827633783384252,
+    "f1_normal": 0.43475156975895207,
+    "f1_slow": 0.27868675830011236,
+    "f1_congested": 0.17383115726247741,
+    "confusion": [
+     [
+      40193,
+      30342,
+      10648
+     ],
+     [
+      52548,
+      18106,
+      4934
+     ],
+     [
+      10977,
+      5902,
+      3415
+     ]
+    ],
+    "ap_congested": 0.16876888141095994
+   }
+  },
+  "+traffic+neighbours+rain+warning+nowcast [argmax]": {
+   "all": {
+    "n": 2833384,
+    "accuracy": 0.9522856767737801,
+    "macro_f1": 0.5325881885372973,
+    "precision_normal": 0.9596168874899612,
+    "precision_slow": 0.5952988934721404,
+    "precision_congested": 0.5831102907245039,
+    "recall_normal": 0.9940029985007496,
+    "recall_slow": 0.2264677310882507,
+    "recall_congested": 0.19578555934304306,
+    "f1_normal": 0.9765073240880323,
+    "f1_slow": 0.328112594731144,
+    "f1_congested": 0.29314464679271546,
+    "confusion": [
+     [
+      2664597,
+      13434,
+      2642
+     ],
+     [
+      91290,
+      27276,
+      1875
+     ],
+     [
+      20843,
+      5109,
+      6318
+     ]
+    ]
+   },
+   "wet": {
+    "n": 946647,
+    "accuracy": 0.895708748878938,
+    "macro_f1": 0.5301024829353248,
+    "precision_normal": 0.911490785036032,
+    "precision_slow": 0.595494467324964,
+    "precision_congested": 0.5696556003723239,
+    "recall_normal": 0.9845460623366834,
+    "recall_slow": 0.25421269474776786,
+    "recall_congested": 0.1921607619446334,
+    "f1_normal": 0.946610994935996,
+    "f1_slow": 0.356316293431708,
+    "f1_congested": 0.2873801604382704,
+    "confusion": [
+     [
+      820246,
+      11491,
+      1384
+     ],
+     [
+      69025,
+      24002,
+      1390
+     ],
+     [
+      10624,
+      4813,
+      3672
+     ]
+    ]
+   },
+   "severe": {
+    "n": 142167,
+    "accuracy": 0.8105115814499849,
+    "macro_f1": 0.530389209815031,
+    "precision_normal": 0.8395476062700745,
+    "precision_slow": 0.6069438216642111,
+    "precision_congested": 0.5488589818607372,
+    "recall_normal": 0.9624796833821544,
+    "recall_slow": 0.3425771928555933,
+    "recall_congested": 0.16726105563480742,
+    "f1_normal": 0.8968205075551449,
+    "f1_slow": 0.437957891330976,
+    "f1_congested": 0.2563892305589723,
+    "confusion": [
+     [
+      104815,
+      3820,
+      266
+     ],
+     [
+      17678,
+      9475,
+      505
+     ],
+     [
+      2354,
+      2316,
+      938
+     ]
+    ]
+   },
+   "change": {
+    "n": 177065,
+    "accuracy": 0.4170897692937622,
+    "macro_f1": 0.24378231250616503,
+    "precision_normal": 0.4443429397653708,
+    "precision_slow": 0.2893778302815515,
+    "precision_congested": 0.07923378319547235,
+    "recall_normal": 0.8327975068672012,
+    "recall_slow": 0.0777768958035667,
+    "recall_congested": 0.017936335862816597,
+    "f1_normal": 0.5794941244032262,
+    "f1_slow": 0.12260176843510177,
+    "f1_congested": 0.02925104468016715,
+    "confusion": [
+     [
+      67609,
+      11064,
+      2510
+     ],
+     [
+      67989,
+      5879,
+      1720
+     ],
+     [
+      16557,
+      3373,
+      364
+     ]
+    ]
+   }
+  }
+ },
+ "weights": [
+  {
+   "fold": 0,
+   "features": "time+road+rain+warning",
+   "w_slow": 6.0,
+   "w_congested": 8.0
+  },
+  {
+   "fold": 0,
+   "features": "time+road+rain+warning+nowcast",
+   "w_slow": 4.0,
+   "w_congested": 8.0
+  },
+  {
+   "fold": 0,
+   "features": "+traffic",
+   "w_slow": 4.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 0,
+   "features": "+traffic+neighbours",
+   "w_slow": 4.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 0,
+   "features": "+traffic+neighbours+rain+warning",
+   "w_slow": 4.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 0,
+   "features": "+traffic+neighbours+rain+warning+nowcast",
+   "w_slow": 3.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 0,
+   "features": "blend: full + weather-only",
+   "alpha": 0.75,
+   "w_slow": 3.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 1,
+   "features": "time+road+rain+warning",
+   "w_slow": 6.0,
+   "w_congested": 8.0
+  },
+  {
+   "fold": 1,
+   "features": "time+road+rain+warning+nowcast",
+   "w_slow": 4.0,
+   "w_congested": 8.0
+  },
+  {
+   "fold": 1,
+   "features": "+traffic",
+   "w_slow": 4.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 1,
+   "features": "+traffic+neighbours",
+   "w_slow": 4.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 1,
+   "features": "+traffic+neighbours+rain+warning",
+   "w_slow": 3.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 1,
+   "features": "+traffic+neighbours+rain+warning+nowcast",
+   "w_slow": 3.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 1,
+   "features": "blend: full + weather-only",
+   "alpha": 0.75,
+   "w_slow": 3.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 2,
+   "features": "time+road+rain+warning",
+   "w_slow": 8.0,
+   "w_congested": 8.0
+  },
+  {
+   "fold": 2,
+   "features": "time+road+rain+warning+nowcast",
+   "w_slow": 6.0,
+   "w_congested": 8.0
+  },
+  {
+   "fold": 2,
+   "features": "+traffic",
+   "w_slow": 4.0,
+   "w_congested": 4.0
+  },
+  {
+   "fold": 2,
+   "features": "+traffic+neighbours",
+   "w_slow": 4.0,
+   "w_congested": 4.0
+  },
+  {
+   "fold": 2,
+   "features": "+traffic+neighbours+rain+warning",
+   "w_slow": 4.0,
+   "w_congested": 4.0
+  },
+  {
+   "fold": 2,
+   "features": "+traffic+neighbours+rain+warning+nowcast",
+   "w_slow": 4.0,
+   "w_congested": 4.0
+  },
+  {
+   "fold": 2,
+   "features": "blend: full + weather-only",
+   "alpha": 0.75,
+   "w_slow": 4.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 3,
+   "features": "time+road+rain+warning",
+   "w_slow": 6.0,
+   "w_congested": 8.0
+  },
+  {
+   "fold": 3,
+   "features": "time+road+rain+warning+nowcast",
+   "w_slow": 4.0,
+   "w_congested": 8.0
+  },
+  {
+   "fold": 3,
+   "features": "+traffic",
+   "w_slow": 3.0,
+   "w_congested": 4.0
+  },
+  {
+   "fold": 3,
+   "features": "+traffic+neighbours",
+   "w_slow": 3.0,
+   "w_congested": 4.0
+  },
+  {
+   "fold": 3,
+   "features": "+traffic+neighbours+rain+warning",
+   "w_slow": 3.0,
+   "w_congested": 3.0
+  },
+  {
+   "fold": 3,
+   "features": "+traffic+neighbours+rain+warning+nowcast",
+   "w_slow": 3.0,
+   "w_congested": 4.0
+  },
+  {
+   "fold": 3,
+   "features": "blend: full + weather-only",
+   "alpha": 1.0,
+   "w_slow": 3.0,
+   "w_congested": 4.0
+  },
+  {
+   "fold": 4,
+   "features": "time+road+rain+warning",
+   "w_slow": 4.0,
+   "w_congested": 8.0
+  },
+  {
+   "fold": 4,
+   "features": "time+road+rain+warning+nowcast",
+   "w_slow": 3.0,
+   "w_congested": 8.0
+  },
+  {
+   "fold": 4,
+   "features": "+traffic",
+   "w_slow": 4.0,
+   "w_congested": 4.0
+  },
+  {
+   "fold": 4,
+   "features": "+traffic+neighbours",
+   "w_slow": 4.0,
+   "w_congested": 6.0
+  },
+  {
+   "fold": 4,
+   "features": "+traffic+neighbours+rain+warning",
+   "w_slow": 3.0,
+   "w_congested": 4.0
+  },
+  {
+   "fold": 4,
+   "features": "+traffic+neighbours+rain+warning+nowcast",
+   "w_slow": 3.0,
+   "w_congested": 4.0
+  },
+  {
+   "fold": 4,
+   "features": "blend: full + weather-only",
+   "alpha": 0.75,
+   "w_slow": 3.0,
+   "w_congested": 6.0
+  }
+ ],
+ "importance_gain": {
+  "ratio_0": 0.3698,
+  "ratio_mean": 0.1315,
+  "s7_target_area": 0.1102,
+  "base_occupancy": 0.0341,
+  "slot_of_day": 0.0338,
+  "rain_district": 0.0322,
+  "base_speed": 0.0268,
+  "ratio_trend": 0.0219,
+  "latitude": 0.0216,
+  "occupancy_0": 0.0208,
+  "longitude": 0.0177,
+  "terr_cong_share_0": 0.0163,
+  "ratio_1": 0.0163,
+  "terr_ratio_mean_0": 0.0144,
+  "rain_max_known": 0.0122,
+  "s7_target": 0.0122,
+  "dist_ratio_mean_0": 0.0098,
+  "nb_ratio_min_0": 0.0093,
+  "ratio_3": 0.0085,
+  "ratio_2": 0.0081,
+  "direction": 0.0079,
+  "warn_minutes_now": 0.0079,
+  "rain_known": 0.0079,
+  "s7_next": 0.0078,
+  "dist_cong_share_0": 0.0071,
+  "rain_3h": 0.0069,
+  "flow_ratio_0": 0.0058,
+  "rain_known_lag1": 0.004,
+  "n_lanes": 0.0036,
+  "flow_ratio_1": 0.0032,
+  "nb_ratio_mean_0": 0.0028,
+  "day_type": 0.0026,
+  "s7_lead": 0.0026,
+  "warn_level_now": 0.0018,
+  "holiday": 0.0006,
+  "slots_seen": 0.0001
+ }
+}

@@ -385,7 +385,7 @@ Example line: `202603	SuperT	SAUDEL	1	X	1810	31	8	2026	X	010	4	9	2026	X	7800`.
 | 5 | Direction of No. 8 signal (`NE`/`NW`/`SE`/`SW`); `X` otherwise; `*` in some old records; a compass point in `MSN` rows | see the checks below |
 | 6 | Start time `HHMM` (leading zeros dropped: `10` = 00:10; `2400` = midnight) | – |
 | 7–9 | Start day, month, year | – |
-| 10 | Flag `X` / `S` (undocumented; `S` only in old records) | – |
+| 10 | Flag `X` / `S`; the HKO database page explicitly defines `S` as Summer Time, HKT + 1 hour. Subtract one hour when converting an `S` endpoint to HKT. | `S` occurs only in historical records; verified against the saved official page, `hko/data-dictionary/hko-webpage-warndb1.shtml.html`, remark `remarks3` |
 | 11 | End time `HHMM` | – |
 | 12–14 | End day, month, year | – |
 | 15 | Flag, as column 10 | – |

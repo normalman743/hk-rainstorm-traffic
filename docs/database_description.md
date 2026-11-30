@@ -10,6 +10,11 @@ stored without a time zone, unless stated otherwise.
 
 ---
 
+Update (2026-11-16): S7 and S9–S14 now have source-level L2 products for the existing L1 range,
+with audit/quarantine and explicit version/missingness handling. They have not been integrated into L3.
+See [cleaning.md](cleaning.md#optional-sources-executed-update-2026-11-16) and the linked source contracts;
+S12 uses separate per-layer core and sparse attribute tables rather than a filled wide table.
+
 ## 1. Source inventory
 
 "Downloaded" is what was downloaded under `data/raw/` (inventory, locations and data dictionaries:
@@ -27,13 +32,13 @@ L3 is built from the L2 of the main sources.
 | S5 | [Tropical Cyclone Warning Signals DB](https://www.hko.gov.hk/en/wxinfo/climat/warndb/warndb1.shtml), `tc.dat` (HKO) | Direct download (`src.download warnings`) | Per event | since 1946 | Exclude typhoon periods | **Required**; L1, L2 |
 | S6 | [Hong Kong Public Holidays](https://data.gov.hk/en-data/dataset/hk-dpo-statistic-cal), `en.json` (1823) | Direct download + Historical Archive (`src.download holidays`) | Yearly | 2018–2027 across archived versions | Working day / weekend / holiday | **Required**; L1, L2 |
 | S8 | [Daily Total Rainfall](https://data.gov.hk/en-data/dataset/hk-hko-rss-daily-total-rainfall), `daily_HKO_RF_ALL.csv` (HKO) | Direct download (`src.download static`) | Daily | since 1884 | Day-level sanity checks | Auxiliary; L1, L2 |
-| S9 | [Smart-lamppost traffic detectors](https://data.gov.hk/en-data/dataset/hk-td-tis_33-traffic-data-traffic-detectors-installed-at-smart-lampposts), `rawSpeedVol_SLP-all.xml` (TD) | Historical Archive (`hkgovdata.download`) | 30 s periods | 2024-01 .. 2025-12 | Extra detectors (same format as S1) | Optional; L1 |
-| S10 | Smart-lamppost detector locations, CSV (TD) | Historical Archive (`hkgovdata.download`) | Versions | 2023-12, 2024-01 | Attributes of S9 detectors | Optional; L1 |
-| S11 | Traffic Speeds of Road Network Segments (Processed Data), `irnAvgSpeed-all.xml` (TD) | Historical Archive (`hkgovdata.download`) | ~1 min | 2024-01 .. 2025-12 | TD's own segment speeds, cross-check | Optional; L1 |
-| S14 | [Road Network Segments](https://static.data.gov.hk/td/traffic-data-strategic-major-roads/info/speed_segments_info.csv), `speed_segments_info.csv` (TD) | Historical Archive (`hkgovdata.download`, `src.download static-history`) | Versions | 6 versions, 2021-08 .. 2023-09 | Segment → route number for S11 | Optional; L1 |
-| S12 | [Road Network (2nd Generation)](https://data.gov.hk/en-data/dataset/hk-td-tis_15-road-network-v2), `RdNet_IRNP.gdb.zip` (TD) | Historical Archive (`hkgovdata.download`) | Versions | 2024-01 .. 2025-12 (34 versions) | Geometry of S11 segments (`ROUTE_ID`) | Optional; L1 |
-| S13 | [Special Traffic News (2nd Generation)](https://data.gov.hk/en-data/dataset/hk-td-tis_19-special-traffic-news-v2), `trafficnews.xml` (TD) | Historical Archive (`hkgovdata.download`) | Per message update | 2024-01 .. 2025-12 | Flag incidents / closures as confounders | Optional; L1 |
-| S7 | [Gridded Rainfall Nowcast](https://data.weather.gov.hk/weatherAPI/hko_data/F3/Gridded_rainfall_nowcast.csv), CSV (HKO) | Historical Archive (`hkgovdata.download`) | ~every 15 min | 2024-01 .. 2025-12 (archive from ~Jul 2022) | Local (~2 km) rainfall proxy | Optional; L1 |
+| S9 | [Smart-lamppost traffic detectors](https://data.gov.hk/en-data/dataset/hk-td-tis_33-traffic-data-traffic-detectors-installed-at-smart-lampposts), `rawSpeedVol_SLP-all.xml` (TD) | Historical Archive (`hkgovdata.download`) | 30 s periods | 2024-01 .. 2025-12 | Extra detectors (same format as S1) | Optional; L1, source-level L2 |
+| S10 | Smart-lamppost detector locations, CSV (TD) | Historical Archive (`hkgovdata.download`) | Versions | 2023-12, 2024-01 | Attributes of S9 detectors | Optional; L1, source-level L2 |
+| S11 | Traffic Speeds of Road Network Segments (Processed Data), `irnAvgSpeed-all.xml` (TD) | Historical Archive (`hkgovdata.download`) | ~1 min | 2024-01 .. 2025-12 | TD's own segment speeds, cross-check | Optional; L1, source-level L2 |
+| S14 | [Road Network Segments](https://static.data.gov.hk/td/traffic-data-strategic-major-roads/info/speed_segments_info.csv), `speed_segments_info.csv` (TD) | Historical Archive (`hkgovdata.download`, `src.download static-history`) | Versions | 6 versions, 2021-08 .. 2023-09 | Segment → route number for S11 | Optional; L1, source-level L2 |
+| S12 | [Road Network (2nd Generation)](https://data.gov.hk/en-data/dataset/hk-td-tis_15-road-network-v2), `RdNet_IRNP.gdb.zip` (TD) | Historical Archive (`hkgovdata.download`) | Versions | 2024-01 .. 2025-12 (34 versions) | Geometry of S11 segments (`ROUTE_ID`) | Optional; L1, source-level L2 |
+| S13 | [Special Traffic News (2nd Generation)](https://data.gov.hk/en-data/dataset/hk-td-tis_19-special-traffic-news-v2), `trafficnews.xml` (TD) | Historical Archive (`hkgovdata.download`) | Per message update | 2024-01 .. 2025-12 | Flag incidents / closures as confounders | Optional; L1, source-level L2 |
+| S7 | [Gridded Rainfall Nowcast](https://data.weather.gov.hk/weatherAPI/hko_data/F3/Gridded_rainfall_nowcast.csv), CSV (HKO) | Historical Archive (`hkgovdata.download`) | ~every 15 min | 2024-01 .. 2025-12 (archive from ~Jul 2022) | Local (~2 km) rainfall proxy | Optional; L1, source-level L2 |
 
 ### Sources considered and not used
 
@@ -190,4 +195,4 @@ TDS90026, TDS90036, missing S3 hours, S5 summer time).
 | S4 / S5 | `24:00` end times; provisional rows after `UUUU` | `24:00` = next day 00:00 (D20); `provisional` kept as a column |
 | S3 | Archive time ≠ bulletin time (file archived 20:02 holds the 19:02 bulletin); some bulletins are late (01:46) | The period comes from the rainfall sentence, dated by the bulletin's own time; bulletins for one period must agree (D10) |
 | S6 | Each file covers only 3 years | All versions in L1; for each date the latest version that lists it (L2) |
-| S7 | Forecast, not observation; starts ~Jul 2022 | Optional; L1 only, not used yet |
+| S7 | Forecast, not observation; starts ~Jul 2022 | Optional; source-level L2 added, not integrated into L3 |

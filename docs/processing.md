@@ -11,7 +11,7 @@ README ("Processing"); every cleaning rule, with its evidence and counts, is in
 ```
 data/raw/                     as downloaded (src.download, hkgovdata plans)
   └─ L1  src.clean.*_parse    data/interim/l1/<source>/       every file as written, strings
-      └─ L2  src.clean.l2_*   data/interim/l2/<source>/       typed and cleaned, main sources only
+      └─ L2  src.clean.l2_*   data/interim/l2/<source>/       source-level typing/cleaning; scope below
           └─ L3  src.l3       data/interim/l3/<name>.parquet  detector × 15-min analysis table
               └─ src.analysis.*   report/figures/*.pdf, report/results/*.json|csv
 ```
@@ -42,7 +42,22 @@ Counts of every step go to `data/interim/checks/`.
 | `l2_ref` | `s2/detectors.parquet` (790), `s4/rainstorm.parquet` (974), `s5/tc.parquet` (1,262), `s6/holidays.parquet` (170), `s8/daily.parquet` (49,491) | D2 S2 version 2025-10, D3, D11 S2 district → S3 district name; D20 `24:00`; D17, D18, D22 for S5; latest version per holiday date; D19 for S8 |
 
 Rows changed or made by a rule carry it in `l2_rule`. Missing 30-s periods are not filled in
-L2: they are absent rows. The optional sources (S7, S9–S14) have no L2 yet.
+L2: they are absent rows.
+
+Since 2026-11-16, the optional sources also have source-level L2 products for the existing
+L1 study range. Their rules, exact counts, quarantine and independent reviews are indexed
+in [cleaning.md](cleaning.md#optional-sources-executed-update-2026-11-16):
+
+- `src.clean.l2_s7`: typed forecasts in `l2/s7/`, known damaged rows quarantined.
+- `src.clean.l2_optional_traffic`: `l2/s9/`, versioned `l2/s10/`, online `l2/s11/`;
+  identical copies/conflicting readings/offline values retain separate audit records.
+- `src.clean.l2_network`: versioned `l2/s14/`; S12 `l2/s12/core/<LAYER>/` and
+  `l2/s12/attributes/<LAYER>/` preserve geometry and optional attributes without invented values.
+- `src.clean.l2_s13`: message versions in `l2/s13/`, all captures in `l2/s13_fetches/`.
+
+These new sources have not been integrated into the existing L3. Source-level typing,
+structural verification and reversible missingness representation do not establish semantic
+correctness, spatial matching, appropriate version selection, or prediction-time availability.
 
 ## L3: the analysis table (`src.l3`)
 

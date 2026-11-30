@@ -1,0 +1,179 @@
+{
+ "hours": 2228,
+ "counts": {
+  "TRAFFIC_ACCIDENT": 1224,
+  "VEHICLE_BREAKDOWN": 360
+ },
+ "results": {
+  "TRAFFIC_ACCIDENT_rain_bin": [
+   {
+    "level": "0",
+    "hours": 1420,
+    "count": 753,
+    "per_hour": 0.53,
+    "rate_ratio": 1.0,
+    "ci_low": NaN,
+    "ci_high": NaN
+   },
+   {
+    "level": "0-2",
+    "hours": 582,
+    "count": 325,
+    "per_hour": 0.558,
+    "rate_ratio": 1.063,
+    "ci_low": 0.931,
+    "ci_high": 1.215
+   },
+   {
+    "level": "2-5",
+    "hours": 96,
+    "count": 59,
+    "per_hour": 0.615,
+    "rate_ratio": 1.164,
+    "ci_low": 0.889,
+    "ci_high": 1.523
+   },
+   {
+    "level": "5-10",
+    "hours": 71,
+    "count": 52,
+    "per_hour": 0.732,
+    "rate_ratio": 1.443,
+    "ci_low": 1.082,
+    "ci_high": 1.925
+   },
+   {
+    "level": ">10",
+    "hours": 59,
+    "count": 35,
+    "per_hour": 0.593,
+    "rate_ratio": 0.932,
+    "ci_low": 0.659,
+    "ci_high": 1.316
+   }
+  ],
+  "TRAFFIC_ACCIDENT_warn": [
+   {
+    "level": "0",
+    "hours": 2077,
+    "count": 1103,
+    "per_hour": 0.531,
+    "rate_ratio": 1.0,
+    "ci_low": NaN,
+    "ci_high": NaN
+   },
+   {
+    "level": "1",
+    "hours": 88,
+    "count": 75,
+    "per_hour": 0.852,
+    "rate_ratio": 1.29,
+    "ci_low": 1.019,
+    "ci_high": 1.634
+   },
+   {
+    "level": "2",
+    "hours": 39,
+    "count": 31,
+    "per_hour": 0.795,
+    "rate_ratio": 1.303,
+    "ci_low": 0.907,
+    "ci_high": 1.873
+   },
+   {
+    "level": "3",
+    "hours": 24,
+    "count": 15,
+    "per_hour": 0.625,
+    "rate_ratio": 0.772,
+    "ci_low": 0.459,
+    "ci_high": 1.3
+   }
+  ],
+  "VEHICLE_BREAKDOWN_rain_bin": [
+   {
+    "level": "0",
+    "hours": 1420,
+    "count": 234,
+    "per_hour": 0.165,
+    "rate_ratio": 1.0,
+    "ci_low": NaN,
+    "ci_high": NaN
+   },
+   {
+    "level": "0-2",
+    "hours": 582,
+    "count": 97,
+    "per_hour": 0.167,
+    "rate_ratio": 1.013,
+    "ci_low": 0.795,
+    "ci_high": 1.291
+   },
+   {
+    "level": "2-5",
+    "hours": 96,
+    "count": 10,
+    "per_hour": 0.104,
+    "rate_ratio": 0.674,
+    "ci_low": 0.356,
+    "ci_high": 1.277
+   },
+   {
+    "level": "5-10",
+    "hours": 71,
+    "count": 9,
+    "per_hour": 0.127,
+    "rate_ratio": 0.859,
+    "ci_low": 0.437,
+    "ci_high": 1.691
+   },
+   {
+    "level": ">10",
+    "hours": 59,
+    "count": 10,
+    "per_hour": 0.169,
+    "rate_ratio": 1.013,
+    "ci_low": 0.53,
+    "ci_high": 1.935
+   }
+  ],
+  "VEHICLE_BREAKDOWN_warn": [
+   {
+    "level": "0",
+    "hours": 2077,
+    "count": 335,
+    "per_hour": 0.161,
+    "rate_ratio": 1.0,
+    "ci_low": NaN,
+    "ci_high": NaN
+   },
+   {
+    "level": "1",
+    "hours": 88,
+    "count": 21,
+    "per_hour": 0.239,
+    "rate_ratio": 1.208,
+    "ci_low": 0.774,
+    "ci_high": 1.887
+   },
+   {
+    "level": "2",
+    "hours": 39,
+    "count": 3,
+    "per_hour": 0.077,
+    "rate_ratio": 0.446,
+    "ci_low": 0.142,
+    "ci_high": 1.402
+   },
+   {
+    "level": "3",
+    "hours": 24,
+    "count": 1,
+    "per_hour": 0.042,
+    "rate_ratio": 0.198,
+    "ci_low": 0.027,
+    "ci_high": 1.427
+   }
+  ]
+ }
+}

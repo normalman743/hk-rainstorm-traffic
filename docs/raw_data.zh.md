@@ -368,7 +368,7 @@ Between 6:45 and 7:45 a.m., lightning was detected over all regions. The rainfal
 | 5 | 8 号信号的方向（`NE`/`NW`/`SE`/`SW`）；其他信号为 `X`；部分旧记录为 `*`；`MSN` 行是罗盘方位 | 见下面的检查 |
 | 6 | 开始时间 `HHMM`（省略了开头的 0：`10` = 00:10；`2400` = 午夜） | – |
 | 7–9 | 开始日、月、年 | – |
-| 10 | 标记 `X` / `S`（官方没有说明；`S` 只出现在旧记录） | – |
+| 10 | 标记 `X` / `S`；天文台数据库网页明确说明 `S` 表示夏令时间 HKT + 1 小时，转为 HKT 时该端点减 1 小时 | `S` 只出现在旧记录；已核对本地官方网页 `hko/data-dictionary/hko-webpage-warndb1.shtml.html` 的 `remarks3` |
 | 11 | 结束时间 `HHMM` | – |
 | 12–14 | 结束日、月、年 | – |
 | 15 | 标记，同第 10 列 | – |

@@ -390,19 +390,27 @@ def test_l2_s1_applies_the_rules():
 
     a = l2[l2.detector_id == "AID00001"].sort_values(["time", "lane_id"])
     assert str(a.time.iloc[0]) == "2025-07-01 00:00:00" and set(a.direction) == {"North"}
-    assert a.occupancy.iloc[0] == 0 and a.l2_rule.iloc[0] == "D21"
+    assert "l2_rule" not in l2.columns
+    assert a.occupancy.iloc[0] == 0
     assert "2025-07-01 00:10:30" not in set(a.time.astype(str))
     t26 = l2[l2.detector_id == "TDS90026"]
     assert set(t26.lane_id) == {"Fast Lane", "Middle Lane 1", "Middle Lane 2", "Slow Lane"}
     assert len(t26) == 8
-    slow = l2[(l2.detector_id == "TDS90036") & (l2.l2_rule == "D13")]
+    slow = l2[(l2.detector_id == "TDS90036") & (l2.lane_id == "Slow Lane")
+              & l2.time.astype(str).str.startswith("2025-07-01 00:11")]
     assert len(slow) == 1 and slow.lane_id.iloc[0] == "Slow Lane"
     # volume: 20 x (2 / 20); occupancy: 20 x (4 / 20); speed: 80 x median(40/80, 64/80); sd: 4 x 0.5
     assert slow[["volume", "occupancy", "speed", "sd"]].iloc[0].tolist() == pytest.approx([2, 4, 52, 2])
     assert not slow.valid.iloc[0]
-    d5 = l2[(l2.detector_id == "AID02215") & (l2.l2_rule == "D5")].set_index("lane_id")
+    d5 = l2[(l2.detector_id == "AID02215")
+            & l2.time.astype(str).str.startswith("2024-05-30 08:25")].set_index("lane_id")
     assert d5.loc["Fast Lane", "speed"] == 94.5 and d5.loc["Slow Lane", "volume"] == 4
     assert set(l2[l2.detector_id == "AID09115"].direction) == {"East"}
+    changed = set(con.sql("select rule, detector_id, lane_id from changed_rows").fetchall())
+    assert ("D21", "AID00001", "Fast Lane") in changed
+    assert ("D13", "TDS90036", "Slow Lane") in changed
+    assert {("D5", "AID02215", "Fast Lane"), ("D5", "AID02215", "Slow Lane")} <= changed
+    assert {("D16", "AID09115", "Fast Lane"), ("D16", "AID09115", "Slow Lane")} <= changed
     assert counts[("D16", "rows with direction filled")] == 2
     assert counts[("D14", "blocks dropped")] == 1 and counts[("D12", "blocks dropped")] == 1
     assert counts[("D6", "rows re-dated (00:00:00, 00:00:30)")] == 2
