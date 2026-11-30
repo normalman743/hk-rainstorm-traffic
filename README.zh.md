@@ -249,8 +249,7 @@ cd report && latexmk -pdf main.tex
 │       ├── common.py            # 输出目录、L3 连接、标签、绘图样式
 │       ├── eda.py               # 覆盖率、事件、车速 / 车流与雨量和警告的关系、2025-08-05
 │       ├── rq1.py               # RQ1：每个探测器和每区的敏感度、暴露量、稳定性、地图
-│       ├── rq2.py               # RQ2：按事件留出的预测（基线、线性模型、LightGBM）
-│       └── rq3.py               # RQ3：消融实验，每次只换一个预处理备选
+│       └── rq2.py               # RQ2：按事件留出的预测（基线、线性模型、LightGBM）
 ├── tests/
 │   ├── test_download.py         # src.download 的测试
 │   └── test_clean.py            # L1 / L2 / L3 规则的测试

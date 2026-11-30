@@ -272,7 +272,7 @@ and the Black Rainstorm of 4–5 Aug 2025.
 │       ├── eda.py               # coverage, events, speed / flow vs rain and warning, 2025-08-05
 │       ├── rq1.py               # RQ1 sensitivity per detector and district, exposure, stability, map
 │       ├── rq2.py               # RQ2 event-held-out prediction (baseline, linear, LightGBM)
-│       └── rq3.py               # RQ3 ablation: one preprocessing alternative at a time
+│       └── preprocessing_experiment.py               # preprocessing ablation: one preprocessing alternative at a time
 ├── tests/
 │   ├── test_download.py         # src.download
 │   └── test_clean.py            # L1 / L2 / L3 rules
